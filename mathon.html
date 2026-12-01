@@ -5936,7 +5936,7 @@ function examItemHtml(it, pts, essayNo) {
 function examBodyHtml(items, sch, p, def, foot) {
   const choice = [], essays = [];
   items.forEach(function (it, i) { (it.essay ? essays : choice).push({ it: it, i: i }); });
-  let h = '<div class="exam-body' + (essays.length ? ' bal-last' : '') + '">' + choice.map(function (r) { return examItemHtml(r.it, sch.list[r.i], 0); }).join('') + (essays.length ? '' : (foot || '')) + '</div>';
+  let h = '<div class="exam-body' + (essays.length ? ' bal-last' : '') + '">' + choice.map(function (r) { return examItemHtml(r.it, sch.list[r.i], 0); }).join('') + '</div>';
   if (essays.length) {
     const t = examTerm();
     const ptitle = String((def && def.title) || p.name || '');
@@ -5958,7 +5958,9 @@ function examSheetHtml(p, items) {
   let h = '<div class="sheet exam">';
   h += examHeaderHtml(p, def, sch);
   h += examBodyHtml(items, sch, p, def, foot);
-  /* 논술형이 없으면 단 안쪽 끝에 넣는다. 단(멀티컬럼) 뒤에 두면 빈 쪽이 한 장 더 생긴다. */
+  /* 논술형이 있을 때만 바닥글을 붙인다.
+     논술형이 없는 한 쪽짜리 시험지에서는 2단 본문이 쪽 높이를 다 차지해
+     바닥글이 다음 쪽으로 넘어가 빈 종이가 한 장 더 나온다. */
   if (hasEssay) h += foot;
   h += '</div>';
   return h;
