@@ -231,9 +231,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 .exam-body.essay-block{column-fill:balance}
 /* 논술형이 있는 시험지: 마지막 쪽의 두 단을 고르게 채운다 */
 .exam-body.bal-last{column-fill:balance}
-/* 논술형이 없는 한 쪽짜리 시험지: 바닥글은 자리만 남기고 보이지 않게 한다.
-   지우면 2단 본문이 다음 쪽에서 시작하고, 그대로 두면 바닥글 때문에 빈 쪽이 한 장 더 생긴다. */
-.sheet.exam.foot-zero .sh-foot{height:0;margin:0;padding:0;border:0;overflow:hidden;font-size:0;line-height:0;visibility:hidden}
+
 .essay-top{break-before:page;break-after:avoid;border-bottom:1.3pt solid #000;padding-bottom:1mm;margin-bottom:4.5mm;font-size:8.8pt;font-weight:700;display:flex;justify-content:space-between;letter-spacing:.02em}
 .essay-block .qfig svg{max-width:50mm}
 .essay-block .qfig svg text{font-size:13.5px}
@@ -5957,8 +5955,7 @@ function examBodyHtml(items, sch, p, def) {
 function examSheetHtml(p, items) {
   const def = paperByCode(p.defCode || p.code);
   const sch = examScheme(items);
-  const hasEssay = items.some(function (it) { return it.essay; });
-  let h = '<div class="sheet exam' + (hasEssay ? '' : ' foot-zero') + '">';
+  let h = '<div class="sheet exam">';
   h += examHeaderHtml(p, def, sch);
   h += examBodyHtml(items, sch, p, def);
   h += '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · ' + esc((def && def.title) || p.name) + ' · ' + sch.count + '문항/' + sch.total + '점</span><span>' + esc(p.code) + '</span></div>';
