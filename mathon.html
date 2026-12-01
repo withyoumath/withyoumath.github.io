@@ -814,6 +814,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
     <div class="row" style="margin-top:10px">
       <label class="btn primary" for="omrFile" style="margin:0">사진 찍기 / 사진 고르기</label>
       <input type="file" id="omrFile" accept="image/*" style="display:none">
+      <button class="btn" id="btnOmrCam" type="button" title="PC에 연결된 웹캠으로 바로 찍습니다">웹캠으로 찍기</button>
       <select class="inp" id="omrCount" style="max-width:170px">
         <option value="18">카드 18문항</option>
         <option value="20" selected>카드 20문항</option>
@@ -842,6 +843,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
     <div class="row" style="margin-top:10px">
       <label class="btn primary" for="ocrFile" style="margin:0">사진 찍기 / 사진 고르기</label>
       <input type="file" id="ocrFile" accept="image/*" style="display:none">
+      <button class="btn" id="btnOcrCam" type="button" title="PC에 연결된 웹캠으로 바로 찍습니다">웹캠으로 찍기</button>
       <button class="btn" id="btnOcrClose">닫기</button>
       <span class="hint" style="margin:0" id="ocrState"></span>
     </div>
@@ -6078,5 +6080,134 @@ function selfTest() {
 
 if (typeof document !== 'undefined' && document.getElementById('nameList')) init();
 </script>
+<!-- MATHON-WEBCAM-PATCH -->
+<div class="modal" id="camModal" style="z-index:60">
+  <div class="box" style="max-width:720px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 class="h" style="font-size:16px" id="camTitle">웹캠으로 답안카드 찍기</h2>
+      <span class="tag" id="camTag">실시간 카메라</span>
+    </div>
+    <p class="p" id="camNote">답안카드의 검은 모서리 네 개가 모두 화면 안에 들어오게 맞춘 뒤 <b>[촬영]</b>을 누르세요.</p>
+    <div style="border-radius:12px;overflow:hidden;background:#111;line-height:0">
+      <video id="camVideo" playsinline muted autoplay style="display:block;width:100%;max-height:62vh;object-fit:contain;background:#111"></video>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="btnCamShot" type="button" disabled>촬영</button>
+      <button class="btn" id="btnCamSwitch" type="button" style="display:none">다른 카메라</button>
+      <button class="btn" id="btnCamClose" type="button">닫기</button>
+      <span class="hint" style="margin:0" id="camState"></span>
+    </div>
+    <p class="hint">카메라가 켜지지 않으면 주소창의 자물쇠(사이트 설정)에서 카메라를 <b>허용</b>으로 바꿔 주세요.
+    https 주소에서만 카메라가 열립니다.</p>
+  </div>
+</div>
+<script>
+/* 매쓰온 웹캠 촬영 추가분(배포본 패치) — 촬영한 한 장을 기존 사진 인식으로 넘긴다 */
+(function () {
+  var g = function (id) { return document.getElementById(id); };
+  var camModal = g('camModal'); if (!camModal) return;
+  var video = g('camVideo'), stateEl = g('camState'), noteEl = g('camNote'), titleEl = g('camTitle');
+  var targetId = 'omrFile', stream = null, devices = [], devIdx = 0;
+
+  function setState(t) { if (stateEl) stateEl.textContent = t || ''; }
+  function secure() { return !!window.isSecureContext || location.protocol === 'https:'; }
+
+  function errText(e) {
+    var n = (e && e.name) || '';
+    if (n === 'NotAllowedError' || n === 'SecurityError')
+      return '카메라 사용이 막혀 있습니다. 주소창 왼쪽의 자물쇠(사이트 설정)에서 카메라를 "허용"으로 바꾼 뒤 다시 눌러 주세요.';
+    if (n === 'NotFoundError' || n === 'OverconstrainedError')
+      return '연결된 카메라를 찾지 못했습니다. 웹캠이 PC에 꽂혀 있는지 확인해 주세요.';
+    if (n === 'NotReadableError' || n === 'AbortError')
+      return '카메라를 다른 프로그램이 쓰고 있습니다. 줌·카톡 같은 프로그램을 끄고 다시 눌러 주세요.';
+    return '카메라를 열지 못했습니다(' + (n || e) + '). [사진 찍기 / 사진 고르기]로 사진을 골라 주세요.';
+  }
+
+  function stopCam() {
+    if (stream) { try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {} stream = null; }
+    try { video.srcObject = null; } catch (e) {}
+  }
+  function closeCam() { stopCam(); camModal.classList.remove('on'); setState(''); }
+
+  function startDevice(idx) {
+    stopCam();
+    var c = { audio: false, video: { width: { ideal: 1920 }, height: { ideal: 1440 } } };
+    if (devices.length && devices[idx]) c.video.deviceId = { exact: devices[idx].deviceId };
+    else c.video.facingMode = { ideal: 'environment' };
+    return navigator.mediaDevices.getUserMedia(c).then(function (s) {
+      stream = s;
+      video.srcObject = s;
+      var p = video.play(); if (p && p.catch) p.catch(function () {});
+      var t = s.getVideoTracks()[0] || {};
+      var st = (t.getSettings ? t.getSettings() : {}) || {};
+      setState(st.width ? ('카메라 ' + st.width + '×' + st.height + ' · 맞춘 뒤 [촬영]을 누르세요') : '맞춘 뒤 [촬영]을 누르세요');
+      return navigator.mediaDevices.enumerateDevices().then(function (ds) {
+        devices = ds.filter(function (d) { return d.kind === 'videoinput' && d.deviceId; });
+        g('btnCamSwitch').style.display = devices.length > 1 ? '' : 'none';
+      }).catch(function () {});
+    });
+  }
+
+  function openCam(target) {
+    targetId = target || 'omrFile';
+    titleEl.textContent = targetId === 'ocrFile' ? '웹캠으로 답안 사진 찍기' : '웹캠으로 답안카드 찍기';
+    noteEl.innerHTML = targetId === 'ocrFile'
+      ? '답안이 한 줄로 이어진 부분이 화면 가운데 오게 맞춘 뒤 <b>[촬영]</b>을 누르세요.'
+      : '답안카드의 검은 모서리 네 개가 모두 화면 안에 들어오게 맞춘 뒤 <b>[촬영]</b>을 누르세요.';
+    camModal.classList.add('on');
+    g('btnCamShot').disabled = true;
+    setState('카메라를 켜는 중…');
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      setState('이 브라우저는 실시간 카메라를 지원하지 않습니다. [사진 찍기 / 사진 고르기]를 써 주세요.');
+      return;
+    }
+    if (!secure()) {
+      setState('카메라는 https 주소에서만 열립니다. https://withyoumath.github.io/mathon.html 로 접속해 주세요.');
+      return;
+    }
+    devIdx = 0;
+    startDevice(devIdx).then(function () {
+      g('btnCamShot').disabled = false;
+    }).catch(function (e) {
+      setState(errText(e));
+    });
+  }
+
+  function shoot() {
+    if (!video.videoWidth) { setState('카메라 화면이 아직 준비되지 않았습니다. 잠시 뒤 다시 눌러 주세요.'); return; }
+    var cv = document.createElement('canvas');
+    cv.width = video.videoWidth; cv.height = video.videoHeight;
+    cv.getContext('2d').drawImage(video, 0, 0, cv.width, cv.height);
+    var input = g(targetId);
+    cv.toBlob(function (blob) {
+      if (!blob) { setState('사진을 만들지 못했습니다. 다시 눌러 주세요.'); return; }
+      var file = new File([blob], 'webcam-' + Date.now() + '.jpg', { type: 'image/jpeg' });
+      try {
+        var dt = new DataTransfer(); dt.items.add(file); input.files = dt.files;
+      } catch (e) {
+        setState('이 브라우저에서는 웹캠 사진을 넘길 수 없습니다. 사진 파일로 골라 주세요.');
+        return;
+      }
+      closeCam();
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    }, 'image/jpeg', 0.92);
+  }
+
+  var b1 = g('btnOmrCam'); if (b1) b1.addEventListener('click', function () { openCam('omrFile'); });
+  var b2 = g('btnOcrCam'); if (b2) b2.addEventListener('click', function () { openCam('ocrFile'); });
+  g('btnCamShot').addEventListener('click', shoot);
+  g('btnCamClose').addEventListener('click', closeCam);
+  g('btnCamSwitch').addEventListener('click', function () {
+    if (devices.length < 2) return;
+    devIdx = (devIdx + 1) % devices.length;
+    setState('카메라를 바꾸는 중…');
+    startDevice(devIdx).then(function () { g('btnCamShot').disabled = false; }).catch(function (e) { setState(errText(e)); });
+  });
+  camModal.addEventListener('click', function (e) { if (e.target === camModal) closeCam(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && camModal.classList.contains('on')) closeCam(); });
+  window.__mathonCam = { open: openCam, close: closeCam, shoot: shoot };  /* 검증용 */
+})();
+</script>
+
 </body>
 </html>
