@@ -108,6 +108,12 @@ h2.h .sub{font-weight:600;font-size:12.5px;color:var(--muted);margin-left:8px}
 .abtn:hover{border-color:var(--sage)}
 .abtn.on{background:var(--sage);border-color:var(--sage);color:#fff}
 .arow.blank .num{color:#9a958a}
+/* 서술형 직접 채점 */
+.arow.essay{align-items:center}
+.arow.essay .essay-lab{display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;background:var(--sage);border-radius:8px;padding:4px 8px;white-space:nowrap}
+.arow.essay .essay-inp{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:#4a504a;white-space:nowrap}
+.einp{width:74px;text-align:center;font-size:16px;font-weight:800;border:2px solid var(--sage);border-radius:10px;padding:8px 6px;color:#2a312b;background:#fff}
+.einp:focus{outline:none;border-color:var(--sage-d);box-shadow:0 0 0 3px rgba(92,107,94,.15)}
 .progress{height:9px;border-radius:6px;background:#e9e4d8;overflow:hidden;margin:14px 0 6px}
 .progress > i{display:block;height:100%;background:var(--sage);width:0;transition:.2s}
 
@@ -185,7 +191,7 @@ table.t td.r{text-align:right}
 .write-lines{margin-top:6px}
 .write-lines i{display:block;border-bottom:1px solid #000;height:22px}
 .sh-foot{margin-top:10px;border-top:1px solid #000;padding-top:6px;display:flex;justify-content:space-between;font-size:8.5pt}
-.two-col{column-count:2;column-gap:12mm}
+.two-col{column-count:2;column-gap:10mm;column-rule:.6pt solid #000;word-break:keep-all;overflow-wrap:break-word}
 /* 수학 표기: 교과서식 세로 분수 · 근호 (2026-12-01) */
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:-.45em;line-height:1.08;text-align:center;margin:0 .12em;font-size:.95em}
 .fr>span{padding:0 .16em;white-space:nowrap}
@@ -213,29 +219,30 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 .exam-note{font-size:8.2pt;line-height:1.55;margin:0 0 3.2mm;border:.7pt solid #000;padding:1.8mm 2.6mm}
 .exam-note div{text-indent:-3.6mm;padding-left:3.6mm}
 .exam-note b{font-weight:700}
-.exam-body{column-count:2;column-gap:8mm;column-rule:.6pt solid #000;column-fill:auto}
+.exam-body{column-count:2;column-gap:8mm;column-rule:.6pt solid #000;column-fill:auto;word-break:keep-all;overflow-wrap:break-word;line-break:strict}
 .exam-body .qitem{padding:2.1mm 0 2.3mm;border-bottom:.5pt dotted #000}
 .exam-body .qitem:first-child{padding-top:0}
 .exam-body .qhead{gap:2mm}
 .exam-body .qn{font-size:10.6pt;min-width:14px}
-.exam-body .qitem .qs{font-size:10.2pt;line-height:1.6}
+.exam-body .qitem .qs{font-size:10.2pt;line-height:1.62;word-break:keep-all;overflow-wrap:break-word}
 .exam-body .qfig{margin:1.6mm 0 .8mm}
 .exam-body .qfig svg{max-width:44mm}
 .exam-body .qfig svg text{font-size:13px}
 .exam-body.essay-block{column-fill:balance}
-.essay-top{break-before:page;break-after:avoid;border-bottom:1.3pt solid #000;padding-bottom:1mm;margin-bottom:3mm;font-size:8.8pt;font-weight:700;display:flex;justify-content:space-between;letter-spacing:.02em}
+.essay-top{break-before:page;break-after:avoid;border-bottom:1.3pt solid #000;padding-bottom:1mm;margin-bottom:4.5mm;font-size:8.8pt;font-weight:700;display:flex;justify-content:space-between;letter-spacing:.02em}
 .essay-block .qfig svg{max-width:50mm}
 .essay-block .qfig svg text{font-size:13.5px}
 .essay-block .qitem .qs{font-size:10.4pt}
 .exam-body .choices{display:grid;grid-template-columns:1fr;gap:.2mm;padding-left:5.4mm;font-size:10pt;margin-top:.8mm}
 .exam-body .choices.c2{grid-template-columns:1fr 1fr;column-gap:3mm}
+.exam-body .choices.c2>span{white-space:nowrap}
 .exam-body .choices .cn{margin-right:2px}
 .exam-body .qt{font-size:8.2pt;white-space:nowrap;text-align:right;line-height:1.4;font-weight:700}
 .exam-body .qt .ansbl{display:inline-block;width:7mm;border-bottom:.6pt solid #000}
 .essay-head{font-weight:800;font-size:10.4pt;border:.9pt solid #000;padding:.5mm 2.2mm;display:inline-block;margin:.5mm 0 1.2mm;letter-spacing:.02em}
 .exam-body .essay-head{break-after:avoid}
 .exam-body .subq{font-size:10pt;padding-left:5.4mm;line-height:1.55;margin-top:.6mm}
-.exam-body .subq .subp{font-size:8.2pt;font-weight:700}
+.exam-body .subq .subp{font-size:8.2pt;font-weight:700;white-space:nowrap}
 .exam-body .write-lines i{height:6.8mm;border-bottom:.5pt solid #000}
 .exam-body .qitem.essay{break-inside:avoid}
 .sheet.exam .sh-foot{break-inside:avoid}
@@ -311,7 +318,10 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 .badge{height:60mm;border:1px solid #000;padding:6mm 7mm;display:flex;justify-content:space-between;align-items:center;gap:5mm;break-inside:avoid}
 .badge .l{flex:1;min-width:0}
 .badge .acad{font-size:7.6pt;letter-spacing:.04em;font-weight:700;white-space:nowrap}
-.badge .nm{font-size:24pt;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:3mm 0 1mm;word-break:keep-all}
+.badge .scode-big{font-size:19pt;font-weight:900;letter-spacing:.02em;line-height:1.05;margin:2mm 0 0;font-variant-numeric:tabular-nums}
+.name-chip .scode{font-size:10.5px;font-weight:800;color:var(--sage-d);font-style:normal;margin-left:5px;letter-spacing:.02em}
+.codeedit{display:flex;align-items:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.badge .nm{font-size:21pt;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:1.5mm 0 1mm;word-break:keep-all}
 .badge .gr{font-size:11pt;font-weight:700}
 .badge .code{font-size:7.5pt;margin-top:2mm;letter-spacing:.02em;word-break:break-all}
 .badge .r{text-align:center;flex:none}
@@ -470,13 +480,16 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
       <h2 class="h">누구인가요? <span class="sub">이름을 누르세요</span></h2>
       <div class="names" id="nameList"></div>
       <div class="row" style="margin-top:14px">
-        <input class="inp" id="newStudentName" placeholder="새 학생 이름" style="max-width:240px">
+        <input class="inp" id="newStudentName" placeholder="새 학생 이름" style="max-width:200px">
         <button class="btn" id="btnAddStudent">학생 추가</button>
+        <input class="inp" id="stuCodeInput" placeholder="학생 번호 (예: W001)" style="max-width:200px" inputmode="text" autocomplete="off">
+        <button class="btn primary" id="btnFindStuCode">번호로 찾기</button>
         <button class="btn primary" id="btnScanStudent">QR 찍기 (이름 → 시험지)</button>
         <button class="btn" id="btnPrintBadges">학생 명찰 인쇄</button>
+        <button class="btn" id="btnScanOmrStart">답안카드 사진으로 채점</button>
         <button class="btn" id="btnGradeNext1" disabled>다음</button>
       </div>
-      <p class="hint">아이 명찰의 QR을 찍으면 <b>이름이 자동으로</b> 선택되고, 이어서 시험지 QR을 찍으면 <b>시험지 번호까지</b> 들어갑니다.</p>
+      <p class="hint">아이 명찰의 QR을 찍으면 <b>이름이 자동으로</b> 선택되고, 이어서 시험지 QR을 찍으면 <b>시험지 번호까지</b> 들어갑니다. QR 없이 <b>학생 고유번호(W001)</b>만 입력해도 됩니다. 답안카드 사진 한 장으로도 시작할 수 있습니다.</p>
     </div>
 
     <div class="card" id="stepPaper" style="display:none">
@@ -508,7 +521,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <button class="btn" id="btnClearAns">모두 지우기</button>
         <button class="btn" id="btnAnsPhoto">답안카드 사진으로 채우기</button>
         <button class="btn" id="btnGradeBack2">시험지 다시 고르기</button>
-        <span class="hint" style="margin:0">비운 문항은 틀린 것으로 계산됩니다.</span>
+        <span class="hint" style="margin:0">비운 문항은 0점 처리됩니다. <b>서술형은 배점 안에서 점수를 직접 넣으세요.</b></span>
       </div>
     </div>
 
@@ -907,6 +920,9 @@ function fr(a, b) {
   }
   return s + '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
 }
+function frRaw(a, b) {                 // 약분하지 않는 분수 (문제 본문용)
+  return '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+}
 function piFrac(num, den) {           // (num/den)·π
   if (num === 0) return '0';
   const g = gcd(num, den); num /= g; den /= g;
@@ -954,7 +970,13 @@ function makeChoices(correct, wrongs) {
 const U = {
   m1: { poly: '다각형', sector: '원과 부채꼴', solid: '다면체·회전체', vol: '겉넓이·부피', stat: '자료 정리' },
   g1: { set: '집합', prop: '명제', abs: '절대부등식', func: '함수', rat: '유리함수', irr: '무리함수' },
-  m2: { para: '평행사변형', quad: '여러 가지 사각형', sim: '도형의 닮음', par: '삼각형과 평행선', pyth: '피타고라스', prob: '경우의 수와 확률' }
+  m2: { para: '평행사변형', quad: '여러 가지 사각형', sim: '도형의 닮음', par: '삼각형과 평행선', pyth: '피타고라스', prob: '경우의 수와 확률' },
+  e3: { num: '수와 연산', frac: '분수', geo: '원', meas: '들이와 무게', stat: '자료의 정리' },
+  e4: { num: '큰 수와 곱셈·나눗셈', ang: '각도', frac: '분수의 덧셈·뺄셈', dec: '소수의 덧셈·뺄셈', quad: '사각형', pat: '규칙 찾기', stat: '꺾은선그래프' },
+  e5: { num: '혼합 계산과 약수·배수', frac: '약분·통분과 분수의 계산', geo: '다각형의 둘레와 넓이', pat: '규칙과 대응', stat: '평균' },
+  e6: { num: '분수와 소수의 나눗셈', prop: '비와 비율·비례식', geo: '입체도형과 원의 넓이', meas: '원기둥·원뿔·구' },
+  m3: { sq: '제곱근과 실수', poly: '다항식의 곱셈과 인수분해', eq: '이차방정식', fn: '이차함수', trig: '삼각비', circle: '원의 성질', stat: '대푯값과 산포도' },
+  g1c: { poly: '다항식', eq: '방정식과 부등식', cases: '경우의 수' }
 };
 
 const PAPERS = [
@@ -1029,7 +1051,110 @@ const PAPERS = [
       ['9', U.m2.sim, 'm2-right-altitude'], ['10', U.m2.par, 'm2-parallel-ratio'], ['11', U.m2.par, 'm2-centroid'], ['12', U.m2.pyth, 'm2-pyth-check'],
       ['13', U.m2.pyth, 'm2-square-diagonal'], ['14', U.m2.pyth, 'm2-pyth-hypotenuse'], ['15', U.m2.prob, 'm2-prob-balls'], ['16', U.m2.prob, 'm2-prob-dice'],
       ['17', U.m2.sim, 'm2-essay-altitude'], ['18', U.m2.par, 'm2-essay-centroid']
+    ] },
+  /* ---------- 초3 ---------- */
+  { code: 'WY-E3-01', grade: '초3', round: 1, subject: '초3 수학 (2학기)', title: '2학기 기말대비 실전 1회', range: 'Ⅲ. 곱셈 · 나눗셈 ~ Ⅵ. 자료의 정리',
+    items: [
+      ['1', U.e3.num, 'e3-add3'], ['2', U.e3.num, 'e3-sub3'], ['3', U.e3.num, 'e3-mul2x1'], ['4', U.e3.num, 'e3-mul3x1'],
+      ['5', U.e3.num, 'e3-div-qr'], ['6', U.e3.num, 'e3-div-back'], ['7', U.e3.frac, 'e3-frac-compare'], ['8', U.e3.frac, 'e3-frac-add'],
+      ['9', U.e3.frac, 'e3-frac-sub'], ['10', U.e3.frac, 'e3-frac-unit'], ['11', U.e3.geo, 'e3-circle-r'], ['12', U.e3.geo, 'e3-circle-d'],
+      ['13', U.e3.meas, 'e3-length'], ['14', U.e3.meas, 'e3-volume'], ['15', U.e3.meas, 'e3-weight'], ['16', U.e3.stat, 'e3-table'],
+      ['17', U.e3.frac, 'e3-essay-frac'], ['18', U.e3.meas, 'e3-essay-meas']
+    ] },
+  { code: 'WY-E3-02', grade: '초3', round: 2, subject: '초3 수학 (2학기)', title: '2학기 기말대비 실전 2회', range: 'Ⅲ. 곱셈 · 나눗셈 ~ Ⅵ. 자료의 정리',
+    items: [
+      ['1', U.e3.num, 'e3-mul2x1'], ['2', U.e3.num, 'e3-add3'], ['3', U.e3.num, 'e3-div-back'], ['4', U.e3.num, 'e3-sub3'],
+      ['5', U.e3.num, 'e3-mul3x1'], ['6', U.e3.num, 'e3-div-qr'], ['7', U.e3.frac, 'e3-frac-add'], ['8', U.e3.frac, 'e3-frac-compare'],
+      ['9', U.e3.frac, 'e3-frac-unit'], ['10', U.e3.frac, 'e3-frac-sub'], ['11', U.e3.geo, 'e3-circle-d'], ['12', U.e3.geo, 'e3-circle-r'],
+      ['13', U.e3.meas, 'e3-volume'], ['14', U.e3.meas, 'e3-weight'], ['15', U.e3.meas, 'e3-length'], ['16', U.e3.stat, 'e3-graph'],
+      ['17', U.e3.frac, 'e3-essay-frac'], ['18', U.e3.meas, 'e3-essay-meas']
+    ] },
+  /* ---------- 초4 ---------- */
+  { code: 'WY-E4-01', grade: '초4', round: 1, subject: '초4 수학 (2학기)', title: '2학기 기말대비 실전 1회', range: 'Ⅳ. 분수의 덧셈과 뺄셈 ~ Ⅵ. 꺾은선그래프',
+    items: [
+      ['1', U.e4.num, 'e4-place'], ['2', U.e4.num, 'e4-mul3x2'], ['3', U.e4.num, 'e4-div2'], ['4', U.e4.ang, 'e4-angle-sum'],
+      ['5', U.e4.ang, 'e4-tri-angle'], ['6', U.e4.frac, 'e4-frac-add'], ['7', U.e4.frac, 'e4-frac-sub'], ['8', U.e4.frac, 'e4-frac-mixed'],
+      ['9', U.e4.dec, 'e4-dec-add'], ['10', U.e4.dec, 'e4-dec-sub'], ['11', U.e4.dec, 'e4-dec-compare'], ['12', U.e4.quad, 'e4-quad-prop'],
+      ['13', U.e4.quad, 'e4-move'], ['14', U.e4.pat, 'e4-pattern'], ['15', U.e4.stat, 'e4-line-graph'], ['16', U.e4.quad, 'e4-perimeter'],
+      ['17', U.e4.frac, 'e4-essay-frac'], ['18', U.e4.ang, 'e4-essay-angle']
+    ] },
+  { code: 'WY-E4-02', grade: '초4', round: 2, subject: '초4 수학 (2학기)', title: '2학기 기말대비 실전 2회', range: 'Ⅳ. 분수의 덧셈과 뺄셈 ~ Ⅵ. 꺾은선그래프',
+    items: [
+      ['1', U.e4.num, 'e4-mul3x2'], ['2', U.e4.num, 'e4-place'], ['3', U.e4.ang, 'e4-tri-angle'], ['4', U.e4.num, 'e4-div2'],
+      ['5', U.e4.ang, 'e4-angle-sum'], ['6', U.e4.frac, 'e4-frac-sub'], ['7', U.e4.frac, 'e4-frac-add'], ['8', U.e4.dec, 'e4-dec-add'],
+      ['9', U.e4.frac, 'e4-frac-mixed'], ['10', U.e4.dec, 'e4-dec-sub'], ['11', U.e4.quad, 'e4-quad-prop'], ['12', U.e4.dec, 'e4-dec-compare'],
+      ['13', U.e4.pat, 'e4-pattern'], ['14', U.e4.quad, 'e4-move'], ['15', U.e4.quad, 'e4-perimeter'], ['16', U.e4.stat, 'e4-line-graph'],
+      ['17', U.e4.ang, 'e4-essay-angle'], ['18', U.e4.frac, 'e4-essay-frac']
+    ] },
+  /* ---------- 초5 ---------- */
+  { code: 'WY-E5-01', grade: '초5', round: 1, subject: '초5 수학 (1학기 총정리)', title: '1학기 총정리 실전 1회', range: 'Ⅲ. 약수와 배수 ~ Ⅵ. 다각형의 둘레와 넓이', term: '1학기', kind: '총정리',
+    items: [
+      ['1', U.e5.num, 'e5-mixed'], ['2', U.e5.num, 'e5-divisor-count'], ['3', U.e5.num, 'e5-gcd'], ['4', U.e5.num, 'e5-lcm'],
+      ['5', U.e5.num, 'e5-multiple'], ['6', U.e5.frac, 'e5-reduce'], ['7', U.e5.frac, 'e5-common-denom'], ['8', U.e5.frac, 'e5-frac-add'],
+      ['9', U.e5.frac, 'e5-frac-sub'], ['10', U.e5.frac, 'e5-mixed-frac'], ['11', U.e5.geo, 'e5-area-tri'], ['12', U.e5.geo, 'e5-area-trap'],
+      ['13', U.e5.geo, 'e5-area-rhombus'], ['14', U.e5.pat, 'e5-correspond'], ['15', U.e5.stat, 'e5-avg'], ['16', U.e5.stat, 'e5-avg-back'],
+      ['17', U.e5.num, 'e5-essay-gcd-lcm'], ['18', U.e5.geo, 'e5-essay-area']
+    ] },
+  { code: 'WY-E5-02', grade: '초5', round: 2, subject: '초5 수학 (1학기 총정리)', title: '1학기 총정리 실전 2회', range: 'Ⅲ. 약수와 배수 ~ Ⅵ. 다각형의 둘레와 넓이', term: '1학기', kind: '총정리',
+    items: [
+      ['1', U.e5.num, 'e5-divisor-count'], ['2', U.e5.num, 'e5-gcd'], ['3', U.e5.num, 'e5-mixed'], ['4', U.e5.num, 'e5-multiple'],
+      ['5', U.e5.num, 'e5-lcm'], ['6', U.e5.frac, 'e5-common-denom'], ['7', U.e5.frac, 'e5-reduce'], ['8', U.e5.frac, 'e5-frac-sub'],
+      ['9', U.e5.frac, 'e5-frac-add'], ['10', U.e5.frac, 'e5-mixed-frac'], ['11', U.e5.geo, 'e5-area-trap'], ['12', U.e5.geo, 'e5-area-rhombus'],
+      ['13', U.e5.geo, 'e5-area-tri'], ['14', U.e5.stat, 'e5-avg'], ['15', U.e5.pat, 'e5-correspond'], ['16', U.e5.stat, 'e5-avg-back'],
+      ['17', U.e5.geo, 'e5-essay-area'], ['18', U.e5.num, 'e5-essay-gcd-lcm']
+    ] },
+  /* ---------- 초6 ---------- */
+  { code: 'WY-E6-01', grade: '초6', round: 1, subject: '초6 수학 (2학기)', title: '2학기 기말대비 실전 1회', range: 'Ⅳ. 비례식과 비례배분 ~ Ⅵ. 원기둥, 원뿔, 구',
+    items: [
+      ['1', U.e6.num, 'e6-frac-div'], ['2', U.e6.num, 'e6-frac-div-nat'], ['3', U.e6.num, 'e6-dec-div'], ['4', U.e6.num, 'e6-dec-div-dec'],
+      ['5', U.e6.geo, 'e6-prism'], ['6', U.e6.geo, 'e6-pyramid'], ['7', U.e6.prop, 'e6-ratio'], ['8', U.e6.prop, 'e6-percent'],
+      ['9', U.e6.prop, 'e6-proportion'], ['10', U.e6.prop, 'e6-share'], ['11', U.e6.geo, 'e6-circle-area'], ['12', U.e6.geo, 'e6-circle-circum'],
+      ['13', U.e6.meas, 'e6-cylinder-vol'], ['14', U.e6.meas, 'e6-cylinder-surf'], ['15', U.e6.meas, 'e6-cone-vol'], ['16', U.e6.geo, 'e6-cube-stack'],
+      ['17', U.e6.geo, 'e6-essay-circle'], ['18', U.e6.meas, 'e6-essay-cylinder']
+    ] },
+  { code: 'WY-E6-02', grade: '초6', round: 2, subject: '초6 수학 (2학기)', title: '2학기 기말대비 실전 2회', range: 'Ⅳ. 비례식과 비례배분 ~ Ⅵ. 원기둥, 원뿔, 구',
+    items: [
+      ['1', U.e6.num, 'e6-frac-div-nat'], ['2', U.e6.num, 'e6-frac-div'], ['3', U.e6.num, 'e6-dec-div-dec'], ['4', U.e6.num, 'e6-dec-div'],
+      ['5', U.e6.geo, 'e6-pyramid'], ['6', U.e6.geo, 'e6-prism'], ['7', U.e6.prop, 'e6-percent'], ['8', U.e6.prop, 'e6-ratio'],
+      ['9', U.e6.prop, 'e6-share'], ['10', U.e6.prop, 'e6-proportion'], ['11', U.e6.geo, 'e6-circle-circum'], ['12', U.e6.geo, 'e6-circle-area'],
+      ['13', U.e6.meas, 'e6-cylinder-surf'], ['14', U.e6.meas, 'e6-cylinder-vol'], ['15', U.e6.geo, 'e6-cube-stack'], ['16', U.e6.meas, 'e6-cone-vol'],
+      ['17', U.e6.meas, 'e6-essay-cylinder'], ['18', U.e6.geo, 'e6-essay-circle']
+    ] },
+  /* ---------- 중3 ---------- */
+  { code: 'WY-M3-01', grade: '중3', round: 1, subject: '중3 수학 (2학기)', title: '2학기 기말대비 실전 1회', range: 'Ⅲ. 이차방정식 ~ Ⅵ. 원의 성질',
+    items: [
+      ['1', U.m3.sq, 'm3-sqrt-simplify'], ['2', U.m3.sq, 'm3-sqrt-mul'], ['3', U.m3.sq, 'm3-sqrt-add'], ['4', U.m3.sq, 'm3-rationalize'],
+      ['5', U.m3.poly, 'm3-expand'], ['6', U.m3.poly, 'm3-factor-common'], ['7', U.m3.poly, 'm3-factor-quad'], ['8', U.m3.poly, 'm3-factor-formula'],
+      ['9', U.m3.eq, 'm3-quad-equation'], ['10', U.m3.eq, 'm3-quad-formula'], ['11', U.m3.eq, 'm3-root-relation'], ['12', U.m3.fn, 'm3-parabola-vertex'],
+      ['13', U.m3.fn, 'm3-parabola-max'], ['14', U.m3.trig, 'm3-trig'], ['15', U.m3.circle, 'm3-circle-angle'], ['16', U.m3.stat, 'm3-stats-var'],
+      ['17', U.m3.poly, 'm3-essay-factor'], ['18', U.m3.fn, 'm3-essay-parabola']
+    ] },
+  { code: 'WY-M3-02', grade: '중3', round: 2, subject: '중3 수학 (2학기)', title: '2학기 기말대비 실전 2회', range: 'Ⅲ. 이차방정식 ~ Ⅵ. 원의 성질',
+    items: [
+      ['1', U.m3.sq, 'm3-sqrt-mul'], ['2', U.m3.sq, 'm3-sqrt-simplify'], ['3', U.m3.sq, 'm3-rationalize'], ['4', U.m3.sq, 'm3-sqrt-add'],
+      ['5', U.m3.poly, 'm3-factor-quad'], ['6', U.m3.poly, 'm3-expand'], ['7', U.m3.poly, 'm3-factor-formula'], ['8', U.m3.poly, 'm3-factor-common'],
+      ['9', U.m3.eq, 'm3-quad-formula'], ['10', U.m3.eq, 'm3-quad-equation'], ['11', U.m3.fn, 'm3-parabola-vertex'], ['12', U.m3.eq, 'm3-root-relation'],
+      ['13', U.m3.trig, 'm3-trig'], ['14', U.m3.fn, 'm3-parabola-max'], ['15', U.m3.stat, 'm3-stats-var'], ['16', U.m3.circle, 'm3-circle-angle'],
+      ['17', U.m3.fn, 'm3-essay-parabola'], ['18', U.m3.poly, 'm3-essay-factor']
+    ] },
+  /* ---------- 고1 공통수학1 ---------- */
+  { code: 'WY-GC-01', grade: '고1', round: 1, subject: '고1 공통수학1 (미래엔)', title: '공통수학1 총정리 실전 1회', range: 'Ⅰ. 다항식 ~ Ⅲ. 경우의 수', term: '1학기', kind: '총정리',
+    items: [
+      ['1', U.g1c.poly, 'g1c-poly-add'], ['2', U.g1c.poly, 'g1c-poly-mul'], ['3', U.g1c.poly, 'g1c-remainder'], ['4', U.g1c.poly, 'g1c-factor-theorem'],
+      ['5', U.g1c.poly, 'g1c-identity'], ['6', U.g1c.poly, 'g1c-remainder-twice'], ['7', U.g1c.eq, 'g1c-quad-formula'], ['8', U.g1c.eq, 'g1c-discriminant'],
+      ['9', U.g1c.eq, 'g1c-root-relation'], ['10', U.g1c.eq, 'g1c-quad-ineq'], ['11', U.g1c.eq, 'g1c-abs-ineq'], ['12', U.g1c.cases, 'g1c-perm'],
+      ['13', U.g1c.cases, 'g1c-comb'], ['14', U.g1c.cases, 'g1c-cases-digits'], ['15', U.g1c.cases, 'g1c-cases-path'], ['16', U.g1c.cases, 'g1c-cases-dice'],
+      ['17', U.g1c.poly, 'g1c-essay-poly'], ['18', U.g1c.cases, 'g1c-essay-cases']
+    ] },
+  { code: 'WY-GC-02', grade: '고1', round: 2, subject: '고1 공통수학1 (미래엔)', title: '공통수학1 총정리 실전 2회', range: 'Ⅰ. 다항식 ~ Ⅲ. 경우의 수', term: '1학기', kind: '총정리',
+    items: [
+      ['1', U.g1c.poly, 'g1c-poly-mul'], ['2', U.g1c.poly, 'g1c-poly-add'], ['3', U.g1c.poly, 'g1c-identity'], ['4', U.g1c.poly, 'g1c-remainder'],
+      ['5', U.g1c.poly, 'g1c-factor-theorem'], ['6', U.g1c.eq, 'g1c-quad-formula'], ['7', U.g1c.poly, 'g1c-remainder-twice'], ['8', U.g1c.eq, 'g1c-root-relation'],
+      ['9', U.g1c.eq, 'g1c-discriminant'], ['10', U.g1c.eq, 'g1c-abs-ineq'], ['11', U.g1c.eq, 'g1c-quad-ineq'], ['12', U.g1c.cases, 'g1c-comb'],
+      ['13', U.g1c.cases, 'g1c-perm'], ['14', U.g1c.cases, 'g1c-cases-path'], ['15', U.g1c.cases, 'g1c-cases-digits'], ['16', U.g1c.cases, 'g1c-cases-dice'],
+      ['17', U.g1c.cases, 'g1c-essay-cases'], ['18', U.g1c.poly, 'g1c-essay-poly']
     ] }
+
 ];
 
 /* types registry */
@@ -3483,7 +3608,12 @@ function loadDB() {
     } catch (e) { /* 깨진 저장값은 무시하고 기본값으로 시작 */ }
   }
   if (!DB.papers.length) DB.papers = seedPapers();
-  if (!DB.students.length) DB.students = [{ id: 'st1', name: '김하준', grade: '중1' }, { id: 'st2', name: '이서연', grade: '중1' }, { id: 'st3', name: '박지훈', grade: '고1' }];
+  if (!DB.students.length) DB.students = [
+    { id: 'st1', name: '김하준', grade: '중1', code: 'W001' },
+    { id: 'st2', name: '이서연', grade: '중1', code: 'W002' },
+    { id: 'st3', name: '박지훈', grade: '고1', code: 'W003' }
+  ];
+  ensureStuCodes();
 }
 
 /* ---------------- 기본 시험지 목록 ---------------- */
@@ -3527,6 +3657,1404 @@ function seedPapers() {
   });
   return list;
 }
+
+/* =========================================================================
+   학년별 문제은행 확장 (2026-12-01) — 초3 · 초4 · 초5 · 초6 · 중3 · 고1 공통수학1
+   ========================================================================= */
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 초3
+   18유형: 수와 연산 · 분수 · 원 · 들이와 무게 · 자료의 정리
+   ========================================================================= */
+Object.assign(U, {
+  e3: { num: '수와 연산', frac: '분수', geo: '원', meas: '들이와 무게', stat: '자료의 정리' }
+});
+
+/* 보조: 검정 표 만들기 */
+function mtbl(head, rows) {
+  return '<table class="mt"><tr>' + head.map(function (h) { return '<th>' + h + '</th>'; }).join('') + '</tr>' +
+    rows.map(function (r) { return '<tr>' + r.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') +
+    '</table>';
+}
+function remainNum(n, d) { return n - Math.floor(n / d) * d; }
+function tryMake(n, fn) { for (let i = 0; i < n; i++) { const r = fn(); if (r) return r; } const last = fn(); if (last) return last; throw new Error('tryMake failed'); }
+
+DEF('e3-add3', U.e3.num, '세 자리 수의 덧셈', '같은 자리끼리 더합니다', function () {
+  const a = ri(135, 648), b = ri(126, 299), s = a + b;
+  return {
+    stem: a + ' + ' + b + '의 값을 구하시오.',
+    correct: String(s),
+    wrongs: [String(s + 100), String(s - 100), String(s + 10), String(s - 10)],
+    sol: ['일의 자리부터 차례로 계산합니다.', a + ' + ' + b + ' = ' + s]
+  };
+});
+DEF('e3-sub3', U.e3.num, '세 자리 수의 뺄셈', '받아내림에 주의합니다', function () {
+  const a = ri(420, 950), b = ri(128, 389), s = a - b;
+  return {
+    stem: a + ' - ' + b + '의 값을 구하시오.',
+    correct: String(s),
+    wrongs: [String(s + 100), String(s - 100), String(s + 10), String(s - 10)],
+    sol: ['일의 자리부터 차례로 계산합니다.', a + ' - ' + b + ' = ' + s]
+  };
+});
+DEF('e3-mul2x1', U.e3.num, '두 자리 수 × 한 자리 수', '십의 자리와 일의 자리를 따로 곱합니다', function () {
+  const a = ri(12, 49), b = ri(3, 9), p = a * b;
+  const t = Math.floor(a / 10) * 10, o = a % 10;
+  return {
+    stem: a + ' × ' + b + '의 값을 구하시오.',
+    correct: String(p),
+    wrongs: [String(p + b), String(p - b), String(p + 10), String(p - 10)],
+    sol: [a + ' = ' + t + ' + ' + o + '이므로', t + ' × ' + b + ' = ' + (t * b) + ', ' + o + ' × ' + b + ' = ' + (o * b) + '입니다.', '따라서 ' + (t * b) + ' + ' + (o * b) + ' = ' + p + '입니다.']
+  };
+});
+DEF('e3-mul3x1', U.e3.num, '세 자리 수 × 한 자리 수', '각 자리를 차례로 곱합니다', function () {
+  const a = ri(112, 398), b = ri(2, 8), p = a * b;
+  return {
+    stem: a + ' × ' + b + '의 값을 구하시오.',
+    correct: String(p),
+    wrongs: [String(p + b), String(p - b), String(p + 100), String(p - 100)],
+    sol: ['일의 자리부터 차례로 곱합니다.', a + ' × ' + b + ' = ' + p]
+  };
+});
+DEF('e3-div-qr', U.e3.num, '나눗셈의 몫과 나머지', '나머지는 나누는 수보다 작습니다', function () {
+  const d = ri(4, 9), q = ri(4, 9), r = ri(1, d - 1), n = d * q + r;
+  return {
+    stem: n + ' ÷ ' + d + '의 몫과 나머지를 바르게 구한 것은?',
+    correct: '몫 ' + q + ', 나머지 ' + r,
+    wrongs: ['몫 ' + (q + 1) + ', 나머지 ' + r, '몫 ' + q + ', 나머지 ' + (r + d), '몫 ' + (q - 1) + ', 나머지 ' + (r + 1), '몫 ' + q + ', 나머지 ' + (r + 1)],
+    sol: [d + ' × ' + q + ' = ' + (d * q) + '이고 ' + n + ' - ' + (d * q) + ' = ' + r + '입니다.', '따라서 몫은 ' + q + ', 나머지는 ' + r + '입니다.']
+  };
+});
+DEF('e3-div-back', U.e3.num, '나머지가 있는 나눗셈', '(나누는 수)×(몫)+나머지', function () {
+  const d = ri(3, 9), q = ri(4, 9), r = ri(1, d - 1), n = d * q + r;
+  return {
+    stem: '어떤 수를 ' + d + '으로 나누었더니 몫이 ' + q + '이고 나머지가 ' + r + '이었습니다. 어떤 수는 얼마입니까?',
+    correct: String(n),
+    wrongs: [String(d * q), String(n + d), String(n - r), String(d * q + r + 1)],
+    sol: ['(어떤 수) = (나누는 수) × (몫) + (나머지)입니다.', d + ' × ' + q + ' + ' + r + ' = ' + n + '입니다.']
+  };
+});
+DEF('e3-frac-compare', U.e3.frac, '분수의 크기 비교', '분모가 같으면 분자가 큰 분수가 큽니다', function () {
+  const d = pick([7, 11, 13]);
+  const a = ri(1, d - 3), b = Math.min(a + ri(2, 3), d - 1);
+  return {
+    stem: fr(a, d) + '와 ' + fr(b, d) + ' 중에서 더 큰 분수는?',
+    correct: fr(b, d),
+    wrongs: [fr(a, d), fr(b, d + 2), fr(a, d + 2), fr(b - 1, d)],
+    sol: ['분모가 같으므로 분자가 큰 분수가 더 큽니다.', '분자 ' + a + '보다 ' + b + '가 크므로 ' + fr(b, d) + '가 더 큽니다.']
+  };
+});
+DEF('e3-frac-add', U.e3.frac, '분모가 같은 분수의 덧셈', '분모는 그대로, 분자끼리 더합니다', function () {
+  const d = pick([7, 11, 13]);
+  const a = ri(1, 3), b = ri(1, 3), s = a + b;
+  return {
+    stem: fr(a, d) + ' + ' + fr(b, d) + '의 값을 구하시오.',
+    correct: fr(s, d),
+    wrongs: [fr(s, d + d), fr(s + 1, d), fr(s - 1, d), fr(a + b, d + 1)],
+    sol: ['분모는 그대로 두고 분자끼리 더합니다.', fr(a, d) + ' + ' + fr(b, d) + ' = ' + fr(s, d)]
+  };
+});
+DEF('e3-frac-sub', U.e3.frac, '분모가 같은 분수의 뺄셈', '분자끼리 뺍니다', function () {
+  const d = pick([7, 11, 13]);
+  const a = ri(4, d - 1), b = ri(1, 3), s = a - b;
+  return {
+    stem: fr(a, d) + ' - ' + fr(b, d) + '의 값을 구하시오.',
+    correct: fr(s, d),
+    wrongs: [fr(s, d - b), fr(s + 1, d), fr(a + b, d), fr(s, d + 1)],
+    sol: ['분모는 그대로 두고 분자끼리 뺍니다.', fr(a, d) + ' - ' + fr(b, d) + ' = ' + fr(s, d)]
+  };
+});
+DEF('e3-frac-unit', U.e3.frac, '단위분수의 크기', '1/d이 몇 개인지 셉니다', function () {
+  const d = pick([7, 11, 13]), k = ri(2, d - 2);
+  return {
+    stem: frRaw(1, d) + '이 ' + k + '개인 수는?',
+    correct: fr(k, d),
+    wrongs: [fr(1, d * k), fr(k + 1, d), fr(k, d + 1), fr(d, k)],
+    sol: ['같은 단위분수가 ' + k + '개이면 분자가 ' + k + '인 분수입니다.', '따라서 ' + fr(k, d) + '입니다.']
+  };
+});
+DEF('e3-circle-r', U.e3.geo, '원의 지름', '지름 = 반지름 × 2', function () {
+  const r = ri(2, 9);
+  return {
+    stem: '반지름의 길이가 ' + r + 'cm인 원의 지름의 길이는 몇 cm입니까?',
+    correct: (r * 2) + 'cm',
+    wrongs: [r + 'cm', (r * 4) + 'cm', (r + 2) + 'cm', (r * 2 + 1) + 'cm'],
+    sol: ['한 원에서 지름의 길이는 반지름의 길이의 2배입니다.', r + ' × 2 = ' + (r * 2) + 'cm']
+  };
+});
+DEF('e3-circle-d', U.e3.geo, '원의 반지름', '반지름 = 지름 ÷ 2', function () {
+  const r = ri(2, 9);
+  return {
+    stem: '지름의 길이가 ' + (r * 2) + 'cm인 원의 반지름의 길이는 몇 cm입니까?',
+    correct: r + 'cm',
+    wrongs: [(r * 2) + 'cm', (r * 4) + 'cm', (r + 1) + 'cm', (r > 2 ? r - 1 : r + 2) + 'cm'],
+    sol: ['반지름의 길이는 지름의 길이를 2로 나눈 것과 같습니다.', (r * 2) + ' ÷ 2 = ' + r + 'cm']
+  };
+});
+DEF('e3-length', U.e3.meas, '길이의 단위', '1km = 1000m', function () {
+  const k = ri(2, 9);
+  if (pick([true, false])) {
+    return {
+      stem: k + 'km는 몇 m입니까?',
+      correct: (k * 1000) + 'm',
+      wrongs: [(k * 100) + 'm', (k * 10) + 'm', (k * 1000 + 100) + 'm', (k * 1000 - 100) + 'm'],
+      sol: ['1km = 1000m입니다.', k + ' × 1000 = ' + (k * 1000) + 'm']
+    };
+  }
+  return {
+    stem: (k * 1000) + 'm는 몇 km입니까?',
+    correct: k + 'km',
+    wrongs: [(k * 10) + 'km', (k * 100) + 'km', (k + 1) + 'km', (k * 1000) + 'km'],
+    sol: ['1000m = 1km입니다.', (k * 1000) + ' ÷ 1000 = ' + k + 'km']
+  };
+});
+DEF('e3-volume', U.e3.meas, '들이의 단위', '1L = 1000mL', function () {
+  const k = ri(2, 9);
+  if (pick([true, false])) {
+    return {
+      stem: (k * 1000) + 'mL는 몇 L입니까?',
+      correct: k + 'L',
+      wrongs: [(k * 10) + 'L', (k * 100) + 'L', (k + 1) + 'L', (k * 1000) + 'L'],
+      sol: ['1000mL = 1L입니다.', (k * 1000) + ' ÷ 1000 = ' + k + 'L']
+    };
+  }
+  const a = ri(2, 5), b = ri(1, 9), tot = a * 1000 + b * 100;
+  return {
+    stem: a + 'L ' + (b * 100) + 'mL는 몇 mL입니까?',
+    correct: tot + 'mL',
+    wrongs: [((a + b) * 1000) + 'mL', (a * 1000 + b * 10) + 'mL', (a * 100 + b * 100) + 'mL', (tot + 100) + 'mL'],
+    sol: ['1L = 1000mL이므로 ' + a + 'L = ' + (a * 1000) + 'mL입니다.', (a * 1000) + ' + ' + (b * 100) + ' = ' + tot + 'mL']
+  };
+});
+DEF('e3-weight', U.e3.meas, '무게의 단위', '1kg = 1000g', function () {
+  const a = ri(2, 5), b = ri(1, 9), tot = a * 1000 + b * 100;
+  if (pick([true, false])) {
+    return {
+      stem: a + 'kg ' + (b * 100) + 'g은 몇 g입니까?',
+      correct: tot + 'g',
+      wrongs: [((a + b) * 1000) + 'g', (a * 1000 + b * 10) + 'g', (a * 100 + b * 100) + 'g', (tot + 10) + 'g'],
+      sol: ['1kg = 1000g이므로 ' + a + 'kg = ' + (a * 1000) + 'g입니다.', (a * 1000) + ' + ' + (b * 100) + ' = ' + tot + 'g']
+    };
+  }
+  const k = ri(2, 9);
+  return {
+    stem: (k * 1000) + 'g은 몇 kg입니까?',
+    correct: k + 'kg',
+    wrongs: [(k * 10) + 'kg', (k * 100) + 'kg', (k + 1) + 'kg', (k * 1000) + 'kg'],
+    sol: ['1000g = 1kg입니다.', (k * 1000) + ' ÷ 1000 = ' + k + 'kg']
+  };
+});
+DEF('e3-table', U.e3.stat, '표에서 알 수 있는 것', '수를 세어 비교합니다', function () {
+  const names = shuffle(['연필', '공책', '색연필', '지우개']);
+  const nums = shuffle([12, 15, 9, 18]);
+  const rows = names.map(function (n, i) { return [n, nums[i] + '개']; });
+  const mx = Math.max.apply(null, nums), idx = nums.indexOf(mx);
+  return {
+    stem: '학용품의 수를 조사하여 나타낸 표입니다. 수가 가장 많은 학용품은?' + mtbl(['학용품', '수'], rows),
+    correct: names[idx],
+    wrongs: names.filter(function (n, i) { return i !== idx; }).concat(['모두 같다']),
+    sol: ['표에서 수를 비교하면 ' + nums.join(', ') + '개입니다.', '가장 큰 수는 ' + mx + '이므로 ' + names[idx] + '입니다.']
+  };
+});
+DEF('e3-graph', U.e3.stat, '그림그래프 읽기', '한 칸이 몇 개인지 봅니다', function () {
+  const names = shuffle(['사과', '배', '감', '귤']);
+  const unit = pick([1, 2]);
+  const nums = [ri(3, 6), ri(3, 6), ri(3, 6), ri(3, 6)];
+  const rows = names.map(function (n, i) { return [n, new Array(nums[i]).fill('●').join('')]; });
+  const cnt = nums.reduce(function (a, b) { return a + b; }, 0), tot = cnt * unit;
+  return {
+    stem: '한 칸이 ' + unit + '개를 나타내는 그림그래프입니다. 네 가지 과일은 모두 몇 개입니까?' + mtbl(['과일', '그림'], rows),
+    correct: tot + '개',
+    wrongs: [(tot + unit) + '개', (tot - unit) + '개', (tot + 2 * unit) + '개', (cnt) + '개'],
+    sol: ['그림의 칸 수를 모두 세면 ' + cnt + '칸입니다.', '한 칸이 ' + unit + '개이므로 ' + cnt + ' × ' + unit + ' = ' + tot + '개입니다.']
+  };
+});
+DEF('e3-essay-frac', U.e3.frac, '분모가 같은 분수의 덧셈·뺄셈', '분자끼리 계산하는 까닭', function () {
+  const d = pick([7, 11, 13]);
+  const a = ri(1, 3), b = ri(1, 3), s = a + b;
+  const c = ri(6, d - 1), e = ri(1, 3);
+  return {
+    essay: true,
+    stem: '분모가 같은 분수의 계산에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: fr(a, d) + ' + ' + fr(b, d) + '의 값을 구하시오.', pts: 3, ans: fr(s, d) },
+      { q: fr(c, d) + ' - ' + fr(e, d) + '의 값을 구하시오.', pts: 3, ans: fr(c - e, d) },
+      { q: '분모가 같은 분수끼리 더할 때 분모는 그대로 두고 분자끼리 더하는 까닭을 ' + fr(1, d) + '이 몇 개인지 생각하여 설명하시오.', pts: 4, ans: fr(1, d) + '이 ' + a + '개와 ' + b + '개를 합하면 ' + s + '개이므로 ' + fr(s, d) }
+    ],
+    sol: ['분모가 같으면 ' + fr(1, d) + '이 몇 개인지만 세면 됩니다.', fr(a, d) + ' + ' + fr(b, d) + ' = ' + fr(s, d) + '입니다.', fr(c, d) + ' - ' + fr(e, d) + ' = ' + fr(c - e, d) + '입니다.'],
+    answerText: '(1) ' + fr(s, d) + ' (2) ' + fr(c - e, d) + ' (3) ' + fr(1, d) + '이 ' + s + '개이므로 ' + fr(s, d)
+  };
+});
+DEF('e3-essay-meas', U.e3.meas, '들이와 무게 단위', '1L=1000mL, 1kg=1000g', function () {
+  const a = ri(1, 3), b = ri(1, 9), tot = a * 1000 + b * 100;
+  const k1 = ri(1, 3), g1 = ri(1, 9) * 100, k2 = ri(1, 3), g2 = ri(1, 9) * 100;
+  let sg = k1 * 1000 + g1 + k2 * 1000 + g2;
+  const m1 = ri(5, 9), m2 = ri(5, 9);
+  const msum = m1 * 100 + m2 * 100;
+  return {
+    essay: true,
+    stem: '들이와 무게의 단위에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: a + 'L ' + (b * 100) + 'mL는 몇 mL인지 풀이 과정과 함께 쓰시오.', pts: 3, ans: tot + 'mL' },
+      { q: k1 + 'kg ' + g1 + 'g과 ' + k2 + 'kg ' + g2 + 'g을 합하면 몇 kg 몇 g인지 풀이 과정과 함께 쓰시오.', pts: 4, ans: Math.floor(sg / 1000) + 'kg ' + remainNum(sg, 1000) + 'g' },
+      { q: '물 ' + (m1 * 100) + 'mL와 ' + (m2 * 100) + 'mL를 한 통에 부으면 모두 몇 L 몇 mL인지 풀이 과정과 함께 쓰시오.', pts: 3, ans: (msum >= 1000 ? Math.floor(msum / 1000) + 'L ' + remainNum(msum, 1000) + 'mL' : msum + 'mL') }
+    ],
+    sol: ['1L = 1000mL이므로 ' + a + ' × 1000 + ' + (b * 100) + ' = ' + tot + 'mL입니다.', '무게를 모두 g으로 바꾸면 ' + (k1 * 1000 + g1) + 'g + ' + (k2 * 1000 + g2) + 'g = ' + sg + 'g이고, 1000g = 1kg이므로 ' + Math.floor(sg / 1000) + 'kg ' + remainNum(sg, 1000) + 'g입니다.', (m1 * 100) + ' + ' + (m2 * 100) + ' = ' + msum + 'mL이므로 ' + Math.floor(msum / 1000) + 'L ' + remainNum(msum, 1000) + 'mL입니다.'],
+    answerText: '(1) ' + tot + 'mL (2) ' + Math.floor(sg / 1000) + 'kg ' + remainNum(sg, 1000) + 'g (3) ' + Math.floor(msum / 1000) + 'L ' + remainNum(msum, 1000) + 'mL'
+  };
+});
+
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 초4
+   18유형: 큰 수·곱셈과 나눗셈 · 각도 · 분수 · 소수 · 사각형 · 규칙 · 그래프
+   ========================================================================= */
+Object.assign(U, {
+  e4: { num: '큰 수와 곱셈·나눗셈', ang: '각도', frac: '분수의 덧셈·뺄셈', dec: '소수의 덧셈·뺄셈', quad: '사각형', pat: '규칙 찾기', stat: '꺾은선그래프' }
+});
+
+DEF('e4-place', U.e4.num, '큰 수의 자릿값', '각 자리의 수와 자릿값을 구분합니다', function () {
+  const d = pick([3, 4, 5]);
+  const n = ri(Math.pow(10, d - 1) + 1, Math.pow(10, d) - 1);
+  const pos = ri(1, d);                          // 1의 자리부터
+  const digit = Math.floor(n / Math.pow(10, pos - 1)) % 10;
+  const val = digit * Math.pow(10, pos - 1);
+  return {
+    stem: n + '에서 ' + digit + '의 자릿값은?',
+    correct: String(val),
+    wrongs: [String(digit), String(Math.pow(10, pos - 1)), String(val * 10), String(val / 10)],
+    sol: ['왼쪽부터 ' + n.toString().split('').join(', ') + '의 자리입니다.', '각 자리의 수 × 자리값으로 값을 정합니다.', '따라서 ' + digit + '의 자릿값은 ' + val + '입니다.']
+  };
+});
+DEF('e4-mul3x2', U.e4.num, '세 자리 수 × 두 자리 수', '두 자리 수를 십의 자리와 일의 자리로 나누어 곱합니다', function () {
+  const a = ri(112, 386), b = ri(12, 49), p = a * b;
+  const t = Math.floor(b / 10) * 10, o = b % 10;
+  return {
+    stem: a + ' × ' + b + '의 값을 구하시오.',
+    correct: String(p),
+    wrongs: [String(p + 10 * o), String(p - 10 * o), String(p + 100), String(p - 100)],
+    sol: [a + ' × ' + t + ' = ' + (a * t) + '이고 ' + a + ' × ' + o + ' = ' + (a * o) + '입니다.', (a * t) + ' + ' + (a * o) + ' = ' + p + '입니다.']
+  };
+});
+DEF('e4-div2', U.e4.num, '나눗셈의 몫과 나머지', '몫을 어림해서 계산합니다', function () {
+  const q = ri(5, 19), d = ri(12, 29), r = ri(1, d - 1), n = d * q + r;
+  return {
+    stem: n + ' ÷ ' + d + '의 몫과 나머지를 바르게 구한 것은?',
+    correct: '몫 ' + q + ', 나머지 ' + r,
+    wrongs: ['몫 ' + (q + 1) + ', 나머지 ' + r, '몫 ' + q + ', 나머지 ' + (r + d), '몫 ' + (q - 1) + ', 나머지 ' + (r + 1), '몫 ' + q + ', 나머지 ' + (r + 1)],
+    sol: [d + ' × ' + q + ' = ' + (d * q) + '이고 ' + n + ' - ' + (d * q) + ' = ' + r + '입니다.', '따라서 몫은 ' + q + ', 나머지는 ' + r + '입니다.']
+  };
+});
+DEF('e4-angle-sum', U.e4.ang, '각의 크기 계산', '직각 90°, 평각 180°', function () {
+  const a = ri(25, 75), b = 90 - a;
+  return {
+    stem: '한 직각을 두 각으로 나누었더니 한 각의 크기가 ' + a + '°입니다. 다른 한 각의 크기는?',
+    correct: b + '°',
+    wrongs: [(a + 10) + '°', (90 + b) + '°', (b + 5) + '°', (180 - b) + '°'],
+    sol: ['직각의 크기는 90°입니다.', '90° - ' + a + '° = ' + b + '°']
+  };
+});
+DEF('e4-tri-angle', U.e4.ang, '삼각형 세 각의 합', '삼각형의 세 각의 합은 180°', function () {
+  const a = ri(35, 80), b = ri(30, 180 - a - 30), c = 180 - a - b;
+  return {
+    stem: '삼각형의 두 각의 크기가 ' + a + '°와 ' + b + '°일 때, 나머지 한 각의 크기는?',
+    correct: c + '°',
+    wrongs: [(c + 10) + '°', (360 - a - b) + '°', (c - 10) + '°', (a + b) + '°'],
+    sol: ['삼각형의 세 각의 크기의 합은 180°입니다.', '180° - ' + a + '° - ' + b + '° = ' + c + '°']
+  };
+});
+DEF('e4-frac-add', U.e4.frac, '분모가 다른 분수의 덧셈', '분모의 최소공배수로 통분합니다', function () {
+  const r = tryMake(20, function () {
+    const d1 = ri(2, 5), k = ri(2, 3), d2 = d1 * k;
+    const a = ri(1, d1 - 1), b = ri(1, d2 - 1);
+    const s = a * k + b;
+    if (s >= d2 || gcd(s, d2) !== 1) return null;
+    return { d1: d1, d2: d2, a: a, b: b, s: s, k: k };
+  });
+  return {
+    stem: frRaw(r.a, r.d1) + ' + ' + frRaw(r.b, r.d2) + '의 값을 구하시오.',
+    correct: fr(r.s, r.d2),
+    wrongs: [fr(r.a + r.b, r.d1 + r.d2), fr(r.s + 1, r.d2), fr(r.s - 1, r.d2), fr(r.a + r.b, r.d2)],
+    sol: ['분모 ' + r.d1 + '과 ' + r.d2 + '의 최소공배수는 ' + r.d2 + '입니다.', frRaw(r.a, r.d1) + ' = ' + frRaw(r.a * r.k, r.d2) + '이므로 ' + frRaw(r.a * r.k, r.d2) + ' + ' + frRaw(r.b, r.d2) + ' = ' + fr(r.s, r.d2) + '입니다.']
+  };
+});
+DEF('e4-frac-sub', U.e4.frac, '분모가 다른 분수의 뺄셈', '통분한 뒤 분자끼리 뺍니다', function () {
+  const r = tryMake(20, function () {
+    const d1 = ri(2, 5), k = ri(2, 3), d2 = d1 * k;
+    const a = ri(1, d1 - 1), b = ri(1, d2 - 1);
+    const s = a * k - b;
+    if (s <= 0 || gcd(s, d2) !== 1) return null;
+    return { d1: d1, d2: d2, a: a, b: b, s: s, k: k };
+  });
+  return {
+    stem: frRaw(r.a, r.d1) + ' - ' + frRaw(r.b, r.d2) + '의 값을 구하시오.',
+    correct: fr(r.s, r.d2),
+    wrongs: [fr(r.s + 1, r.d2), fr(r.s - 1 > 0 ? r.s - 1 : r.s + 2, r.d2), fr(r.a * r.k + r.b, r.d2), fr(r.s, r.d1 + r.d2)],
+    sol: ['분모의 최소공배수 ' + r.d2 + '로 통분합니다.', frRaw(r.a, r.d1) + ' = ' + frRaw(r.a * r.k, r.d2) + '이므로 ' + frRaw(r.a * r.k, r.d2) + ' - ' + frRaw(r.b, r.d2) + ' = ' + fr(r.s, r.d2) + '입니다.']
+  };
+});
+DEF('e4-frac-mixed', U.e4.frac, '대분수와 가분수', '대분수를 가분수로 바꿉니다', function () {
+  const d = ri(3, 9), w = ri(1, 4), a = ri(1, d - 1);
+  const n = w * d + a;
+  return {
+    stem: w + '과 ' + frRaw(a, d) + '을 가분수로 바르게 나타낸 것은?',
+    correct: fr(n, d),
+    wrongs: [fr(w + a, d), fr(n + d, d), fr(w * a, d), fr(n, d + 1)],
+    sol: ['대분수는 (자연수) × (분모) + (분자)를 분자로 합니다.', w + ' × ' + d + ' + ' + a + ' = ' + n + '이므로 ' + fr(n, d) + '입니다.']
+  };
+});
+DEF('e4-dec-add', U.e4.dec, '소수의 덧셈', '소수점의 자리를 맞추어 더합니다', function () {
+  const a = ri(12, 89) / 10, b = ri(105, 899) / 100;
+  const s = Math.round((a + b) * 100) / 100;
+  return {
+    stem: a.toFixed(1) + ' + ' + b.toFixed(2) + '의 값을 구하시오.',
+    correct: s.toFixed(2),
+    wrongs: [(s + 0.1).toFixed(2), (s - 0.1).toFixed(2), (s + 1).toFixed(2), (s - 1).toFixed(2)],
+    sol: ['소수점의 자리를 맞추어 세로로 쓴 뒤 같은 자리끼리 더합니다.', a.toFixed(1) + ' + ' + b.toFixed(2) + ' = ' + s.toFixed(2)]
+  };
+});
+DEF('e4-dec-sub', U.e4.dec, '소수의 뺄셈', '받아내림에 주의합니다', function () {
+  const r = tryMake(20, function () {
+    const b = ri(400, 950) / 100, df = ri(105, 399) / 100;
+    const s = Math.round((b - df) * 100) / 100;
+    if (s <= 0) return null;
+    return { big: b, sm: df, s: s };
+  });
+  return {
+    stem: r.big.toFixed(2) + ' - ' + r.sm.toFixed(2) + '의 값을 구하시오.',
+    correct: r.s.toFixed(2),
+    wrongs: [(r.s + 0.1).toFixed(2), (r.s - 0.1 > 0 ? r.s - 0.1 : r.s + 0.2).toFixed(2), (r.s + 0.01).toFixed(2), (r.s + 1).toFixed(2)],
+    sol: ['소수점의 자리를 맞추어 같은 자리끼리 뺍니다.', r.big.toFixed(2) + ' - ' + r.sm.toFixed(2) + ' = ' + r.s.toFixed(2)]
+  };
+});
+DEF('e4-dec-compare', U.e4.dec, '소수의 크기 비교', '소수점 아래 자리 수를 맞추어 비교합니다', function () {
+  const base = ri(10, 89);
+  const a = base / 10, b = (base + ri(1, 20)) / 10 + ri(1, 9) / 100;
+  const big = Math.max(a, b), small = Math.min(a, b);
+  return {
+    stem: a.toFixed(1) + '과 ' + b.toFixed(2) + ' 중에서 더 큰 수는?',
+    correct: big.toFixed(2),
+    wrongs: [small.toFixed(2), (big + 0.1).toFixed(2), (big - 0.01).toFixed(2), (small - 0.1).toFixed(2)],
+    sol: [a.toFixed(1) + ' = ' + a.toFixed(2) + '이므로 자연수 부분부터 차례로 비교합니다.', '따라서 ' + big.toFixed(2) + '가 더 큽니다.']
+  };
+});
+DEF('e4-quad-prop', U.e4.quad, '사각형의 성질', '평행사변형·마름모·사다리꼴의 성질', function () {
+  const sets = [
+    ['마름모', '네 변의 길이가 모두 같다.'],
+    ['직사각형', '네 각의 크기가 모두 같다.'],
+    ['사다리꼴', '한 쌍의 대변이 평행하다.'],
+    ['평행사변형', '두 쌍의 대변이 각각 평행하다.']
+  ];
+  const i = ri(0, 3);
+  const others = sets.filter(function (x, k) { return k !== i; }).map(function (x) { return x[1]; });
+  return {
+    stem: sets[i][0] + '의 성질로 옳은 것은?',
+    correct: sets[i][1],
+    wrongs: others.concat(['네 변의 길이가 모두 다르다.', '네 각의 크기가 모두 다르다.']),
+    sol: [sets[i][0] + '의 성질을 확인합니다.', sets[i][0] + '은 ' + sets[i][1] + '는 성질이 있습니다.']
+  };
+});
+DEF('e4-move', U.e4.quad, '평면도형의 이동', '밀기·뒤집기·돌리기', function () {
+  const k = ri(0, 2);
+  const q = [
+    ['도형을 한 방향으로 일정한 거리만큼 옮기는 것은?', '밀기', ['뒤집기', '돌리기', '자르기', '늘리기']],
+    ['도형을 한 직선을 기준으로 접어 포개는 것은?', '뒤집기', ['밀기', '돌리기', '늘리기', '자르기']],
+    ['도형을 한 점을 중심으로 일정한 각도만큼 회전시키는 것은?', '돌리기', ['밀기', '뒤집기', '늘리기', '자르기']]
+  ][k];
+  return {
+    stem: q[0],
+    correct: q[1],
+    wrongs: q[2],
+    sol: ['도형을 움직이는 방법에는 밀기, 뒤집기, 돌리기가 있습니다.', '질문에 해당하는 것은 ' + q[1] + '입니다.']
+  };
+});
+DEF('e4-pattern', U.e4.pat, '규칙 찾기', '이웃한 두 수의 차를 봅니다', function () {
+  const a = ri(2, 9), d = ri(3, 9), n = 5;
+  const arr = [];
+  for (let i = 0; i < n; i++) arr.push(a + d * i);
+  const ans = a + d * n;
+  return {
+    stem: '수 배열에서 빈칸에 알맞은 수는? <br>' + arr.join(', ') + ', □, …',
+    correct: String(ans),
+    wrongs: [String(ans + d), String(ans - 1), String(ans + 1), String(arr[n - 1] + 1)],
+    sol: ['이웃한 두 수의 차가 ' + d + '로 일정합니다.', arr[n - 1] + ' + ' + d + ' = ' + ans + '입니다.']
+  };
+});
+DEF('e4-line-graph', U.e4.stat, '꺾은선그래프 읽기', '가로축과 세로축을 차례로 봅니다', function () {
+  const months = ['3월', '4월', '5월', '6월', '7월'];
+  const vals = [ri(20, 35), ri(20, 35), ri(20, 35), ri(20, 35), ri(20, 35)];
+  const rows = months.map(function (m, i) { return [m, vals[i] + '권']; });
+  const mx = Math.max.apply(null, vals), mi = vals.indexOf(mx);
+  return {
+    stem: '도서관에서 월별로 빌려 간 책의 수를 조사한 표입니다. 가장 많이 빌려 간 달은?' + mtbl(['달', '책 수'], rows),
+    correct: months[mi],
+    wrongs: months.filter(function (m, i) { return i !== mi; }).concat(['모두 같다']),
+    sol: ['책 수를 비교하면 ' + vals.join(', ') + '권입니다.', '가장 큰 수는 ' + mx + '권이므로 ' + months[mi] + '입니다.']
+  };
+});
+DEF('e4-perimeter', U.e4.quad, '직사각형의 둘레', '(가로 + 세로) × 2', function () {
+  const w = ri(5, 18), h = ri(3, 12);
+  const p = 2 * (w + h);
+  return {
+    stem: '가로가 ' + w + 'cm, 세로가 ' + h + 'cm인 직사각형의 둘레는 몇 cm입니까?',
+    correct: p + 'cm',
+    wrongs: [(w + h) + 'cm', (w * h) + 'cm', (p + 2) + 'cm', (p - 2) + 'cm'],
+    sol: ['직사각형의 둘레는 (가로 + 세로) × 2입니다.', '(' + w + ' + ' + h + ') × 2 = ' + p + 'cm']
+  };
+});
+DEF('e4-essay-frac', U.e4.frac, '분모가 다른 분수의 계산', '통분의 원리 설명', function () {
+  const r = tryMake(20, function () {
+    const d1 = ri(2, 4), k = ri(2, 3), d2 = d1 * k;
+    const a = ri(1, d1 - 1), b = ri(1, d2 - 1);
+    const s = a * k + b;
+    if (s >= d2 || gcd(s, d2) !== 1) return null;
+    const c = ri(2, 3), e = ri(1, c * d1 - 1);
+    const s2 = c * d1 - e;
+    if (s2 <= 0 || gcd(s2, d1) !== 1) return null;
+    return { d1: d1, d2: d2, a: a, b: b, s: s, k: k, c: c, e: e, s2: s2 };
+  });
+  const [w, rem] = [Math.floor(r.s / r.d2), r.s % r.d2];
+  return {
+    essay: true,
+    stem: '분모가 다른 분수의 계산에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: fr(r.a, r.d1) + ' + ' + fr(r.b, r.d2) + '의 값을 구하시오.', pts: 3, ans: fr(r.s, r.d2) },
+      { q: fr(r.c, 1) + ' - ' + fr(r.e, r.d1) + '의 값을 구하시오.', pts: 3, ans: fr(r.s2, r.d1) },
+      { q: '분모가 다른 분수를 더할 때 분모를 같게 만들어야 하는 까닭을 ' + fr(1, r.d1) + '과 ' + fr(1, r.d2) + '의 크기가 다르기 때문이라고 설명할 수 있다. 두 분모의 최소공배수를 구하는 과정을 쓰시오.', pts: 4, ans: '최소공배수 ' + r.d2 }
+    ],
+    sol: [fr(r.a, r.d1) + ' = ' + fr(r.a * r.k, r.d2) + '이므로 ' + fr(r.a * r.k, r.d2) + ' + ' + fr(r.b, r.d2) + ' = ' + fr(r.s, r.d2) + '입니다.', r.c + ' = ' + fr(r.c * r.d1, r.d1) + '이므로 ' + fr(r.c * r.d1, r.d1) + ' - ' + fr(r.e, r.d1) + ' = ' + fr(r.s2, r.d1) + '입니다.', '분모 ' + r.d1 + '과 ' + r.d2 + '의 최소공배수는 ' + r.d2 + '입니다. 분모가 다르면 ' + fr(1, r.d1) + '과 ' + fr(1, r.d2) + '의 크기가 달라 그대로 더할 수 없습니다.'],
+    answerText: '(1) ' + fr(r.s, r.d2) + ' (2) ' + fr(r.s2, r.d1) + ' (3) 최소공배수 ' + r.d2
+  };
+});
+DEF('e4-essay-angle', U.e4.ang, '각도의 계산', '직각·평각·삼각형의 각', function () {
+  const a = ri(30, 70), b = 90 - a;
+  const c = ri(40, 80), d = ri(40, 180 - c - 40), e = 180 - c - d;
+  return {
+    essay: true,
+    stem: '각도에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: '직각을 두 각으로 나눈 한 각의 크기가 ' + a + '°일 때, 다른 한 각의 크기를 구하시오.', pts: 3, ans: b + '°' },
+      { q: '평각을 세 각으로 나눈 두 각의 크기가 ' + (a + 10) + '°와 ' + (b + 5) + '°일 때, 나머지 한 각의 크기를 구하시오.', pts: 3, ans: (180 - (a + 10) - (b + 5)) + '°' },
+      { q: '삼각형의 두 각의 크기가 ' + c + '°와 ' + d + '°일 때, 나머지 한 각의 크기를 구하는 과정과 답을 쓰시오.', pts: 4, ans: e + '°' }
+    ],
+    sol: ['직각은 90°이므로 90° - ' + a + '° = ' + b + '°입니다.', '평각은 180°이므로 180° - ' + (a + 10) + '° - ' + (b + 5) + '° = ' + (180 - (a + 10) - (b + 5)) + '°입니다.', '삼각형의 세 각의 합은 180°이므로 180° - ' + c + '° - ' + d + '° = ' + e + '°입니다.'],
+    answerText: '(1) ' + b + '° (2) ' + (180 - (a + 10) - (b + 5)) + '° (3) ' + e + '°'
+  };
+});
+
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 초5
+   18유형: 혼합 계산·약수와 배수 · 약분과 통분 · 분수의 덧셈·뺄셈 · 넓이 · 규칙 · 평균
+   ========================================================================= */
+Object.assign(U, {
+  e5: { num: '혼합 계산과 약수·배수', frac: '약분·통분과 분수의 계산', geo: '다각형의 둘레와 넓이', pat: '규칙과 대응', stat: '평균' }
+});
+
+DEF('e5-mixed', U.e5.num, '자연수의 혼합 계산', '곱셈과 나눗셈을 먼저, 괄호 안을 먼저', function () {
+  const a = ri(4, 12), b = ri(2, 9), c = ri(2, 8);
+  const withParen = pick([true, false]);
+  if (withParen) {
+    const s = (a + b) * c;
+    return {
+      stem: '(' + a + ' + ' + b + ') × ' + c + '의 값을 구하시오.',
+      correct: String(s),
+      wrongs: [String(a + b * c), String(s + 1), String(a + b + c), String(s - c)],
+      sol: ['괄호 안을 먼저 계산합니다.', a + ' + ' + b + ' = ' + (a + b) + '이고 ' + (a + b) + ' × ' + c + ' = ' + s + '입니다.']
+    };
+  }
+  const s = a + b * c;
+  return {
+    stem: a + ' + ' + b + ' × ' + c + '의 값을 구하시오.',
+    correct: String(s),
+    wrongs: [String((a + b) * c), String(s + 1), String(s - 1), String(a * b + c)],
+    sol: ['곱셈을 먼저 계산합니다.', b + ' × ' + c + ' = ' + (b * c) + '이고 ' + a + ' + ' + (b * c) + ' = ' + s + '입니다.']
+  };
+});
+DEF('e5-divisor-count', U.e5.num, '약수의 개수', '짝을 지어 약수를 찾습니다', function () {
+  const n = pick([12, 16, 18, 20, 24, 28, 30, 36, 40, 45]);
+  const ds = [];
+  for (let i = 1; i <= n; i++) if (n % i === 0) ds.push(i);
+  return {
+    stem: n + '의 약수는 모두 몇 개입니까?',
+    correct: ds.length + '개',
+    wrongs: [(ds.length + 1) + '개', (ds.length - 1) + '개', (ds.length + 2) + '개', Math.round(n / 2) + '개'],
+    sol: ['약수를 작은 것부터 짝을 지어 찾습니다.', n + '의 약수: ' + ds.join(', '), '따라서 모두 ' + ds.length + '개입니다.']
+  };
+});
+DEF('e5-gcd', U.e5.num, '최대공약수', '공통인 소인수의 곱', function () {
+  const g = ri(2, 9), a = g * ri(2, 5), b = g * ri(6, 9);
+  const G = gcd(a, b);
+  return {
+    stem: a + '과 ' + b + '의 최대공약수는?',
+    correct: String(G),
+    wrongs: [String(G * 2), String(G - 1 > 0 ? G - 1 : G + 2), String(a * b), String(Math.min(a, b)), String(G + 1), String(G * 3)],
+    sol: ['두 수의 공약수 중에서 가장 큰 수가 최대공약수입니다.', a + '과 ' + b + '의 공약수를 찾으면 ' + G + '가 가장 큽니다.', '따라서 최대공약수는 ' + G + '입니다.']
+  };
+});
+DEF('e5-lcm', U.e5.num, '최소공배수', '공통인 배수 중 가장 작은 수', function () {
+  const a = ri(2, 9), b = ri(3, 9);
+  if (a === b) return { stem: a + '과 ' + (b + 1) + '의 최소공배수는?', correct: String(a * (b + 1)), wrongs: [String(a + b + 1), String(a * (b + 1) * 2), String((b + 1)), String(a * 2)], sol: ['서로소인 두 수의 최소공배수는 두 수의 곱입니다.', '최소공배수는 ' + (a * (b + 1)) + '입니다.'] };
+  const L = a * b / gcd(a, b);
+  return {
+    stem: a + '과 ' + b + '의 최소공배수는?',
+    correct: String(L),
+    wrongs: [String(a * b), String(L + a), String(L * 2), String(Math.max(a, b)), String(L + 1), String(L - 1)],
+    sol: [a + '과 ' + b + '의 배수를 작은 것부터 차례로 구합니다.', '공통인 배수 중 가장 작은 수는 ' + L + '입니다.']
+  };
+});
+DEF('e5-reduce', U.e5.frac, '약분하여 기약분수로', '분자와 분모의 공약수로 나눕니다', function () {
+  const r = tryMake(40, function () {
+    const g = ri(2, 6), a = g * ri(1, 5), b = g * ri(2, 7);
+    if (a === b) return null;
+    if (gcd(a, b) === 1) return null;
+    const A = a / gcd(a, b), B = b / gcd(a, b);
+    if (B < 2) return null;                 // 약분해서 자연수가 되면 문항이 성립하지 않음
+    return { g: g, a: a, b: b, A: A, B: B };
+  });
+  const a = r.a, b = r.b, A = r.A, B = r.B, g = gcd(a, b);
+  return {
+    stem: frRaw(a, b) + '를 기약분수로 나타내면?',
+    correct: fr(A, B),
+    wrongs: [frRaw(a, b), fr(A + 1, B), fr(A, B + 1), fr(A, B * 2)],
+    sol: ['분자와 분모의 최대공약수 ' + gcd(a, b) + '로 나눕니다.', frRaw(a, b) + ' = ' + fr(A, B)]
+  };
+});
+DEF('e5-common-denom', U.e5.frac, '통분', '분모의 최소공배수로 통분합니다', function () {
+  const d1 = ri(2, 7), d2 = ri(3, 9);
+  if (d1 === d2) return { stem: '분모 ' + d1 + '와 ' + (d2 + 2) + '의 최소공배수는?', correct: String(((d1) * (d2 + 2)) / gcd(d1, d2 + 2)), wrongs: [String(d1 + d2 + 2), String(d1 * (d2 + 2)), String(d1 * 2), String(d2 + 2)], sol: ['두 분모의 최소공배수를 구하면 통분할 수 있습니다.', '최소공배수는 ' + (((d1) * (d2 + 2)) / gcd(d1, d2 + 2)) + '입니다.'] };
+  const L = d1 * d2 / gcd(d1, d2);
+  return {
+    stem: '분모가 ' + d1 + '인 분수와 ' + d2 + '인 분수를 통분할 때, 공통인 분모로 알맞은 것은?',
+    correct: String(L),
+    wrongs: [String(d1 * d2), String(d1 + d2), String(L * 2), String(Math.max(d1, d2))],
+    sol: ['두 분모 ' + d1 + ', ' + d2 + '의 최소공배수를 구합니다.', '최소공배수는 ' + L + '이므로 공통인 분모로 쓸 수 있습니다.']
+  };
+});
+DEF('e5-frac-add', U.e5.frac, '분모가 다른 분수의 덧셈', '통분한 뒤 분자끼리 더합니다', function () {
+  const d1 = pick([2, 3, 4, 5, 6]), d2 = pick([3, 4, 5, 6, 7, 8]);
+  const a = ri(1, d1 - 1), b = ri(1, d2 - 1);
+  const L = d1 * d2 / gcd(d1, d2);
+  const s = a * (L / d1) + b * (L / d2);
+  return {
+    stem: frRaw(a, d1) + ' + ' + frRaw(b, d2) + '의 값을 기약분수로 나타내시오.',
+    correct: fr(s, L),
+    wrongs: [fr(a + b, d1 + d2), fr(s + 1, L), fr(a * (L / d1) + b, L), fr(s, L + 1)],
+    sol: ['분모의 최소공배수 ' + L + '로 통분합니다.', frRaw(a, d1) + ' = ' + frRaw(a * (L / d1), L) + ', ' + frRaw(b, d2) + ' = ' + frRaw(b * (L / d2), L), frRaw(a * (L / d1), L) + ' + ' + frRaw(b * (L / d2), L) + ' = ' + fr(s, L)]
+  };
+});
+DEF('e5-frac-sub', U.e5.frac, '분모가 다른 분수의 뺄셈', '통분한 뒤 분자끼리 뺍니다', function () {
+  const r = (function () {
+    for (let i = 0; i < 20; i++) {
+      const d1 = pick([2, 3, 4, 5, 6]), d2 = pick([3, 4, 5, 6, 8]);
+      const a = ri(1, d1 - 1), b = ri(1, d2 - 1);
+      const L = d1 * d2 / gcd(d1, d2);
+      const s = a * (L / d1) - b * (L / d2);
+      if (s > 0) return { d1: d1, d2: d2, a: a, b: b, L: L, s: s };
+    }
+    return { d1: 3, d2: 4, a: 2, b: 1, L: 12, s: 5 };
+  })();
+  return {
+    stem: frRaw(r.a, r.d1) + ' - ' + frRaw(r.b, r.d2) + '의 값을 구하시오.',
+    correct: fr(r.s, r.L),
+    wrongs: [fr(r.s + 1, r.L), fr(r.a * (r.L / r.d1) + r.b * (r.L / r.d2), r.L), fr(r.s, r.L + 1), fr(r.s - 1 > 0 ? r.s - 1 : r.s + 2, r.L)],
+    sol: ['분모의 최소공배수 ' + r.L + '로 통분합니다.', frRaw(r.a, r.d1) + ' = ' + frRaw(r.a * (r.L / r.d1), r.L) + ', ' + frRaw(r.b, r.d2) + ' = ' + frRaw(r.b * (r.L / r.d2), r.L), frRaw(r.a * (r.L / r.d1), r.L) + ' - ' + frRaw(r.b * (r.L / r.d2), r.L) + ' = ' + fr(r.s, r.L)]
+  };
+});
+DEF('e5-mixed-frac', U.e5.frac, '대분수의 덧셈', '자연수끼리, 분수끼리 더합니다', function () {
+  const d = pick([3, 4, 5, 6, 7, 8]);
+  const w1 = ri(1, 3), w2 = ri(1, 3), a = ri(1, d - 1), b = ri(1, d - 1);
+  const n = (w1 + w2) * d + a + b;
+  return {
+    stem: w1 + '과 ' + frRaw(a, d) + ' + ' + w2 + '과 ' + frRaw(b, d) + '의 값을 구하시오.',
+    correct: fr(n, d),
+    wrongs: [fr(n + 1, d), fr(w1 + w2, d), fr(n, d + 1), fr(w1 + w2 + a + b, d)],
+    sol: ['자연수 부분끼리, 분수 부분끼리 더합니다.', (w1 + w2) + '과 ' + frRaw(a + b, d) + '이고 분수 부분을 가분수로 바꾸면 ' + fr(n, d) + '입니다.']
+  };
+});
+DEF('e5-avg', U.e5.stat, '평균 구하기', '전체의 합 ÷ 자료의 수', function () {
+  const n = ri(3, 5);
+  const base = ri(50, 90);
+  const vals = [];
+  for (let i = 0; i < n; i++) vals.push(base + ri(-6, 6));
+  const sum = vals.reduce(function (a, b) { return a + b; }, 0);
+  const avg = Math.round((sum / n) * 10) / 10;
+  return {
+    stem: '어느 학생이 ' + n + '일 동안 공부한 시간은 ' + vals.join('분, ') + '분입니다. 하루 평균 공부한 시간은 몇 분입니까?',
+    correct: avg + '분',
+    wrongs: [(Math.round(avg) + 2) + '분', (Math.round(avg) - 2) + '분', (sum) + '분', (Math.round((avg + 5) * 10) / 10) + '분'],
+    sol: ['(평균) = (전체의 합) ÷ (자료의 수)입니다.', '합은 ' + sum + '분이고 ' + sum + ' ÷ ' + n + ' = ' + avg + '분입니다.']
+  };
+});
+DEF('e5-avg-back', U.e5.stat, '평균에서 빠진 값', '합을 먼저 구합니다', function () {
+  const n = ri(4, 5);
+  const avg = ri(60, 80);
+  const total = avg * n;
+  const known = [];
+  let left = total;
+  for (let i = 0; i < n - 1; i++) {
+    const remain = n - 1 - i;
+    const v = Math.max(30, Math.min(left - remain * 40, avg + ri(-8, 8)));
+    known.push(v); left -= v;
+  }
+  return {
+    stem: '네 학생의 키의 평균은 ' + avg + 'cm입니다. 세 학생의 키가 ' + known.slice(0, 3).join('cm, ') + 'cm일 때, 나머지 한 학생의 키는 몇 cm입니까?',
+    correct: (total - known.slice(0, 3).reduce(function (a, b) { return a + b; }, 0)) + 'cm',
+    wrongs: [(total - known.slice(0, 3).reduce(function (a, b) { return a + b; }, 0) + 2) + 'cm', avg + 'cm', (total - known.slice(0, 3).reduce(function (a, b) { return a + b; }, 0) - 2) + 'cm', (avg * 3) + 'cm'],
+    sol: ['네 학생 키의 합은 ' + avg + ' × 4 = ' + total + 'cm입니다.', '나머지 학생의 키는 ' + total + ' - (' + known.slice(0, 3).join(' + ') + ') = ' + (total - known.slice(0, 3).reduce(function (a, b) { return a + b; }, 0)) + 'cm입니다.']
+  };
+});
+DEF('e5-area-tri', U.e5.geo, '삼각형의 넓이', '밑변 × 높이 ÷ 2', function () {
+  const b = ri(4, 9) * 2, h = ri(3, 12);
+  const a = b * h / 2;
+  return {
+    stem: '밑변이 ' + b + 'cm, 높이가 ' + h + 'cm인 삼각형의 넓이는 몇 cm²입니까?',
+    correct: a + 'cm²',
+    wrongs: [(b * h) + 'cm²', (a + b) + 'cm²', (a + 2) + 'cm²', (a - 2) + 'cm²'],
+    sol: ['삼각형의 넓이 = 밑변 × 높이 ÷ 2입니다.', b + ' × ' + h + ' ÷ 2 = ' + a + 'cm²']
+  };
+});
+DEF('e5-area-trap', U.e5.geo, '사다리꼴의 넓이', '(윗변 + 아랫변) × 높이 ÷ 2', function () {
+  const a = ri(3, 8), b = a + ri(2, 8), h = ri(2, 8) * 2;
+  const ar = (a + b) * h / 2;
+  return {
+    stem: '윗변이 ' + a + 'cm, 아랫변이 ' + b + 'cm, 높이가 ' + h + 'cm인 사다리꼴의 넓이는?',
+    correct: ar + 'cm²',
+    wrongs: [(a + b) * h + 'cm²', (ar + 2) + 'cm²', (ar - 2) + 'cm²', (a * b) + 'cm²'],
+    sol: ['사다리꼴의 넓이 = (윗변 + 아랫변) × 높이 ÷ 2입니다.', '(' + a + ' + ' + b + ') × ' + h + ' ÷ 2 = ' + ar + 'cm²']
+  };
+});
+DEF('e5-area-rhombus', U.e5.geo, '마름모의 넓이', '두 대각선의 곱 ÷ 2', function () {
+  const d1 = ri(3, 10) * 2, d2 = ri(3, 10) * 2;
+  const ar = d1 * d2 / 2;
+  return {
+    stem: '두 대각선의 길이가 각각 ' + d1 + 'cm, ' + d2 + 'cm인 마름모의 넓이는?',
+    correct: ar + 'cm²',
+    wrongs: [(d1 * d2) + 'cm²', (ar + 4) + 'cm²', (ar - 4) + 'cm²', (d1 + d2) + 'cm²'],
+    sol: ['마름모의 넓이 = (한 대각선) × (다른 대각선) ÷ 2입니다.', d1 + ' × ' + d2 + ' ÷ 2 = ' + ar + 'cm²']
+  };
+});
+DEF('e5-correspond', U.e5.pat, '규칙과 대응', '두 양 사이의 관계식', function () {
+  const a = ri(2, 5), b = ri(1, 6);
+  const xs = [1, 2, 3, 4], ys = xs.map(function (x) { return a * x + b; });
+  const k = ri(5, 9);
+  return {
+    stem: '두 양 □와 △ 사이의 대응 관계를 나타낸 표입니다. □가 ' + k + '일 때 △는 얼마입니까?' +
+      mtbl(['□', '1', '2', '3', '4'], [['△'].concat(ys)]),
+    correct: String(a * k + b),
+    wrongs: [String(a * k), String(a * k + b + 1), String(k + b), String(a + k + b)],
+    sol: ['△는 □의 ' + a + '배보다 ' + b + '만큼 큽니다. (△ = ' + a + ' × □ + ' + b + ')', a + ' × ' + k + ' + ' + b + ' = ' + (a * k + b) + '입니다.']
+  };
+});
+DEF('e5-essay-gcd-lcm', U.e5.num, '최대공약수와 최소공배수', '나누어떨어지는 수, 공통인 배수', function () {
+  const g = ri(2, 6), a = g * ri(2, 4), b = g * ri(5, 8);
+  const G = gcd(a, b), L = a * b / G;
+  return {
+    essay: true,
+    stem: '최대공약수와 최소공배수에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: a + '과 ' + b + '의 최대공약수를 구하시오.', pts: 3, ans: String(G) },
+      { q: a + '과 ' + b + '의 최소공배수를 구하시오.', pts: 3, ans: String(L) },
+      { q: '길이가 ' + a + 'cm인 끈과 ' + b + 'cm인 끈을 자르지 않고 똑같은 길이로 나누려고 합니다. 나눌 수 있는 길이 중 가장 긴 것은 몇 cm인지 풀이 과정과 함께 쓰시오.', pts: 4, ans: G + 'cm' }
+    ],
+    sol: [a + ' = ' + a + ', ' + b + ' = ' + b + '의 공통인 약수 중 가장 큰 수는 ' + G + '입니다.', '최소공배수 = (두 수의 곱) ÷ (최대공약수) = ' + (a * b) + ' ÷ ' + G + ' = ' + L + '입니다.', '똑같은 길이로 나눌 수 있는 가장 긴 길이는 최대공약수이므로 ' + G + 'cm입니다.'],
+    answerText: '(1) ' + G + ' (2) ' + L + ' (3) ' + G + 'cm'
+  };
+});
+DEF('e5-essay-area', U.e5.geo, '다각형의 넓이', '넓이 구하는 과정', function () {
+  const w = ri(5, 12), h = ri(3, 9), b = ri(4, 9) * 2;
+  const rect = w * h, tri = b * h / 2;
+  return {
+    essay: true,
+    stem: '넓이에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: '가로가 ' + w + 'cm, 세로가 ' + h + 'cm인 직사각형의 넓이를 구하시오.', pts: 3, ans: rect + 'cm²' },
+      { q: '밑변이 ' + b + 'cm, 높이가 ' + h + 'cm인 삼각형의 넓이를 구하시오.', pts: 3, ans: tri + 'cm²' },
+      { q: '직사각형과 삼각형 중 어느 것의 넓이가 더 넓은지 그 까닭과 함께 쓰시오.', pts: 4, ans: (rect > tri ? '직사각형' : '삼각형') + '이 ' + Math.abs(rect - tri) + 'cm² 더 넓습니다.' }
+    ],
+    sol: ['직사각형의 넓이 = 가로 × 세로 = ' + w + ' × ' + h + ' = ' + rect + 'cm²입니다.', '삼각형의 넓이 = 밑변 × 높이 ÷ 2 = ' + b + ' × ' + h + ' ÷ 2 = ' + tri + 'cm²입니다.', Math.abs(rect - tri) + 'cm²만큼 ' + (rect > tri ? '직사각형' : '삼각형') + '이 더 넓습니다.'],
+    answerText: '(1) ' + rect + 'cm² (2) ' + tri + 'cm² (3) ' + (rect > tri ? '직사각형' : '삼각형') + '이 ' + Math.abs(rect - tri) + 'cm² 더 넓음'
+  };
+});
+
+DEF('e5-multiple', U.e5.num, '배수 찾기', 'n의 배수는 n×1, n×2, …', function () {
+  const n = ri(3, 9), base = ri(30, 90);
+  const q = Math.floor(base / n) + 1;
+  const ans = n * q;
+  return {
+    stem: base + '보다 큰 수 중에서 ' + n + '의 배수인 가장 작은 수는?',
+    correct: String(ans),
+    wrongs: [String(ans + n), String(ans - n), String(base + 1), String(ans + 1), String(ans + n * 2)],
+    sol: [n + ' × ' + (q - 1) + ' = ' + (ans - n) + '은 ' + base + '보다 크지 않습니다.', n + ' × ' + q + ' = ' + ans + '이므로 답은 ' + ans + '입니다.']
+  };
+});
+
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 초6
+   18유형: 분수·소수의 나눗셈 · 비와 비율 · 비례식 · 각기둥과 각뿔 ·
+           원의 넓이 · 원기둥·원뿔·구 · 쌓기나무
+   ========================================================================= */
+Object.assign(U, {
+  e6: { num: '분수와 소수의 나눗셈', prop: '비와 비율·비례식', geo: '입체도형과 원의 넓이', meas: '원기둥·원뿔·구' }
+});
+
+DEF('e6-frac-div', U.e6.num, '분모가 다른 분수의 나눗셈', '나누는 수의 역수를 곱합니다', function () {
+  const d1 = pick([2, 3, 4, 5, 6, 7]), d2 = pick([2, 3, 4, 5, 6, 7]);
+  const a = ri(1, d1 - 1) + (d1 > 1 ? 0 : 1), b = ri(1, d2 - 1) + (d2 > 1 ? 0 : 1);
+  const A = (a || 1), B = (b || 1);
+  const num = A * d2, den = d1 * B;
+  return {
+    stem: frRaw(A, d1) + ' ÷ ' + frRaw(B, d2) + '의 값을 기약분수로 나타내시오.',
+    correct: fr(num, den),
+    wrongs: [fr(A * B, d1 * d2), fr(num, den + 1), fr(num + 1, den), fr(d1, A * d2)],
+    sol: ['나누는 수의 분모와 분자를 바꾸어 곱합니다.', frRaw(A, d1) + ' × ' + frRaw(d2, B) + ' = ' + fr(num, den)]
+  };
+});
+DEF('e6-frac-div-nat', U.e6.num, '분수 ÷ 자연수', '자연수의 역수를 곱합니다', function () {
+  const d = pick([3, 4, 5, 6, 7, 8]), a = ri(1, d - 1), n = ri(2, 6);
+  return {
+    stem: frRaw(a, d) + ' ÷ ' + n + '의 값을 구하시오.',
+    correct: fr(a, d * n),
+    wrongs: [fr(a * n, d), fr(a, d + n), fr(a + n, d), fr(d, a * n)],
+    sol: [n + '의 역수는 ' + frRaw(1, n) + '이므로 ' + frRaw(a, d) + ' × ' + frRaw(1, n) + ' = ' + fr(a, d * n) + '입니다.']
+  };
+});
+DEF('e6-dec-div', U.e6.num, '소수 ÷ 자연수', '소수점의 위치에 주의합니다', function () {
+  const q = ri(11, 89) / 10, n = ri(2, 9);
+  const p = Math.round(q * n * 10) / 10;
+  return {
+    stem: p.toFixed(1) + ' ÷ ' + n + '의 값을 구하시오.',
+    correct: q.toFixed(1),
+    wrongs: [(q * 10).toFixed(1), (q / 10).toFixed(2), (q + 0.1).toFixed(1), (q - 0.1 > 0 ? q - 0.1 : q + 0.3).toFixed(1)],
+    sol: ['소수를 자연수로 나눌 때는 자연수 나눗셈과 같이 계산하고 소수점의 위치를 맞춥니다.', p.toFixed(1) + ' ÷ ' + n + ' = ' + q.toFixed(1)]
+  };
+});
+DEF('e6-dec-div-dec', U.e6.num, '소수 ÷ 소수', '나누는 수를 자연수로 만듭니다', function () {
+  const n = ri(2, 9), q = ri(11, 40) / 10;
+  const a = Math.round(q * n / 10 * 100) / 100, b = n / 10;
+  return {
+    stem: a.toFixed(2) + ' ÷ ' + b.toFixed(1) + '의 값을 구하시오.',
+    correct: q.toFixed(1),
+    wrongs: [(q * 10).toFixed(1), (q + 1).toFixed(1), (q + 0.1).toFixed(1), (q - 0.1 > 0 ? q - 0.1 : q + 0.4).toFixed(1)],
+    sol: ['나누는 수 ' + b.toFixed(1) + '을 10배 하여 자연수 ' + n + '으로 만들고 나뉘는 수도 10배 합니다.', a.toFixed(2) + ' ÷ ' + b.toFixed(1) + ' = ' + (a * 10).toFixed(1) + ' ÷ ' + n + ' = ' + q.toFixed(1)]
+  };
+});
+DEF('e6-prism', U.e6.geo, '각기둥의 구성 요소', 'n각기둥: 면 n+2, 모서리 3n, 꼭짓점 2n', function () {
+  const n = ri(3, 8);
+  const which = pick(['면', '모서리', '꼭짓점']);
+  const val = which === '면' ? n + 2 : which === '모서리' ? 3 * n : 2 * n;
+  return {
+    stem: n + '각기둥의 ' + which + '의 수는?',
+    correct: String(val),
+    wrongs: [String(val + 1), String(val - 1), String(which === '모서리' ? 2 * n : val + 2), String(n)],
+    sol: [n + '각기둥은 밑면 2개와 옆면 ' + n + '개로 이루어집니다.', '따라서 ' + which + '의 수는 ' + val + '입니다.']
+  };
+});
+DEF('e6-pyramid', U.e6.geo, '각뿔의 구성 요소', 'n각뿔: 면 n+1, 모서리 2n, 꼭짓점 n+1', function () {
+  const n = ri(3, 8);
+  const which = pick(['면', '모서리', '꼭짓점']);
+  const val = which === '모서리' ? 2 * n : n + 1;
+  return {
+    stem: n + '각뿔의 ' + which + '의 수는?',
+    correct: String(val),
+    wrongs: [String(val + 1), String(val - 1), String(which === '모서리' ? n + 1 : 2 * n), String(n + 2)],
+    sol: [n + '각뿔은 밑면 1개와 옆면 ' + n + '개로 이루어집니다.', '따라서 ' + which + '의 수는 ' + val + '입니다.']
+  };
+});
+DEF('e6-ratio', U.e6.prop, '비율과 백분율', '비율 × 100 = 백분율', function () {
+  const tot = pick([20, 25, 40, 50, 80, 100]);
+  const pct = pick([10, 20, 25, 40, 60, 75, 80]);
+  const part = tot * pct / 100;
+  if (!Number.isInteger(part)) return { stem: '비율 ' + fr(1, 4) + '을 백분율로 나타내면?', correct: '25%', wrongs: ['4%', '40%', '20%', '2.5%', '14%'], sol: ['비율에 100을 곱하면 백분율입니다.', '1/4 × 100 = 25%입니다.'] };
+  return {
+    stem: '전체 ' + tot + '명 중 ' + part + '명이 안경을 썼습니다. 안경을 쓴 학생의 비율을 백분율로 나타내면?',
+    correct: pct + '%',
+    wrongs: [(pct / 10) + '%', (100 - pct) + '%', (pct + 5) + '%', (pct * 10) + '%', (pct + 1) + '%'],
+    sol: ['비율 = 비교하는 양 ÷ 기준량 = ' + part + ' ÷ ' + tot + ' = ' + (part / tot), '백분율은 비율에 100을 곱합니다. → ' + pct + '%']
+  };
+});
+DEF('e6-percent', U.e6.prop, '백분율만큼의 양', '기준량 × (백분율 ÷ 100)', function () {
+  const tot = pick([40, 50, 60, 80, 200, 400]);
+  const pct = pick([10, 20, 25, 30, 40, 75]);
+  const part = tot * pct / 100;
+  return {
+    stem: '정가가 ' + tot + '원인 물건을 ' + pct + '% 할인하여 팔 때, 할인 금액은?',
+    correct: part + '원',
+    wrongs: [(part * 10) + '원', (part + 100) + '원', (tot - part) + '원', (part / 10) + '원', (part + 10) + '원'],
+    sol: ['할인 금액 = 정가 × (할인율 ÷ 100)입니다.', tot + ' × ' + (pct / 100) + ' = ' + part + '원']
+  };
+});
+DEF('e6-proportion', U.e6.prop, '비례식 풀기', '외항의 곱 = 내항의 곱', function () {
+  const k = ri(2, 6), a = ri(2, 9), b = ri(2, 9);
+  const x = k * a;
+  return {
+    stem: '비례식 □ : ' + (k * b) + ' = ' + a + ' : ' + b + '에서 □의 값은?',
+    correct: String(x),
+    wrongs: [String(a + k), String(k * b + a), String(a * b), String(x + k), String(x - 1)],
+    sol: ['비례식에서 외항의 곱과 내항의 곱은 같습니다.', '□ × ' + b + ' = ' + (k * b) + ' × ' + a + ' = ' + (k * b * a) + '이므로 □ = ' + x + '입니다.']
+  };
+});
+DEF('e6-share', U.e6.prop, '비례배분', '전체를 비의 합으로 나눈 만큼', function () {
+  const a = ri(1, 4), b = ri(2, 6), tot = (a + b) * ri(5, 12);
+  const first = tot * a / (a + b);
+  return {
+    stem: '사탕 ' + tot + '개를 ' + a + ' : ' + b + '로 나누어 가질 때, 앞 사람이 가지는 사탕은 몇 개입니까?',
+    correct: first + '개',
+    wrongs: [(tot * b / (a + b)) + '개', (tot / 2) + '개', (first + a) + '개', (tot - a) + '개', (first + 2) + '개'],
+    sol: ['비의 합은 ' + (a + b) + '입니다.', '전체를 ' + (a + b) + '로 나눈 ' + (tot / (a + b)) + '개씩 ' + a + '묶음이므로 ' + first + '개입니다.']
+  };
+});
+DEF('e6-circle-area', U.e6.geo, '원의 넓이', '반지름 × 반지름 × 원주율', function () {
+  const r = ri(2, 10);
+  return {
+    stem: '반지름의 길이가 ' + r + 'cm인 원의 넓이는? (원주율은 π)',
+    correct: (r * r) + 'πcm²',
+    wrongs: [(2 * r) + 'πcm²', (r * r * 2) + 'πcm²', (r * 2 * 2) + 'πcm²', (r * r + r) + 'πcm²', (r * r / 2) + 'πcm²'],
+    sol: ['원의 넓이 = 반지름 × 반지름 × π입니다.', r + ' × ' + r + ' × π = ' + (r * r) + 'πcm²']
+  };
+});
+DEF('e6-circle-circum', U.e6.geo, '원주', '지름 × 원주율', function () {
+  const r = ri(2, 10);
+  return {
+    stem: '지름의 길이가 ' + (2 * r) + 'cm인 원의 원주는? (원주율은 π)',
+    correct: (2 * r) + 'πcm',
+    wrongs: [(r) + 'πcm', (4 * r) + 'πcm', (2 * r * 2) + 'πcm', (2 * r + 1) + 'πcm', (r * r) + 'πcm'],
+    sol: ['원주 = 지름 × π입니다.', (2 * r) + ' × π = ' + (2 * r) + 'πcm']
+  };
+});
+DEF('e6-cylinder-vol', U.e6.meas, '원기둥의 부피', '밑넓이 × 높이', function () {
+  const r = ri(2, 6), h = ri(3, 10);
+  return {
+    stem: '밑면의 반지름이 ' + r + 'cm, 높이가 ' + h + 'cm인 원기둥의 부피는? (원주율은 π)',
+    correct: (r * r * h) + 'πcm³',
+    wrongs: [(r * r) + 'πcm³', (2 * r * h) + 'πcm³', (r * h) + 'πcm³', (r * r * h + r) + 'πcm³', (r * r * h * 2) + 'πcm³'],
+    sol: ['원기둥의 부피 = 밑넓이 × 높이입니다.', '밑넓이 = ' + r + ' × ' + r + ' × π = ' + (r * r) + 'πcm²이므로 ' + (r * r) + 'π × ' + h + ' = ' + (r * r * h) + 'πcm³입니다.']
+  };
+});
+DEF('e6-cylinder-surf', U.e6.meas, '원기둥의 겉넓이', '밑넓이 × 2 + 옆넓이', function () {
+  const r = ri(2, 6), h = ri(3, 9);
+  const tot = 2 * r * r + 2 * r * h;
+  return {
+    stem: '밑면의 반지름이 ' + r + 'cm, 높이가 ' + h + 'cm인 원기둥의 겉넓이는? (원주율은 π)',
+    correct: tot + 'πcm²',
+    wrongs: [(2 * r * h) + 'πcm²', (r * r + 2 * r * h) + 'πcm²', (2 * r * r) + 'πcm²', (tot + 2) + 'πcm²', (r * r * h) + 'πcm²'],
+    sol: ['겉넓이 = (밑넓이) × 2 + (옆넓이)입니다.', '밑넓이 = ' + (r * r) + 'πcm², 옆넓이 = ' + (2 * r) + 'π × ' + h + ' = ' + (2 * r * h) + 'πcm²', '따라서 ' + (2 * r * r) + 'π + ' + (2 * r * h) + 'π = ' + tot + 'πcm²입니다.']
+  };
+});
+DEF('e6-cone-vol', U.e6.meas, '원뿔의 부피', '원기둥 부피의 1/3', function () {
+  const tri = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [9, 12, 15]];
+  const t = pick(tri);
+  const r = t[0], h = t[1];
+  const v = r * r * h / 3;
+  return {
+    stem: '밑면의 반지름이 ' + r + 'cm, 높이가 ' + h + 'cm인 원뿔의 부피는? (원주율은 π)',
+    correct: fmt(v) + 'πcm³',
+    wrongs: [(r * r * h) + 'πcm³', (r * r * h / 2) + 'πcm³', (r * h / 3) + 'πcm³', (v * 3) + 'πcm³', (v + 1) + 'πcm³'],
+    sol: ['원뿔의 부피 = (밑넓이) × 높이 ÷ 3입니다.', r + ' × ' + r + ' × π × ' + h + ' ÷ 3 = ' + fmt(v) + 'πcm³']
+  };
+});
+DEF('e6-cube-stack', U.e6.geo, '쌓기나무의 개수', '층별로 세어 더합니다', function () {
+  const a = ri(3, 6), b = ri(1, a), c = ri(0, Math.max(0, b - 1));
+  const tot = a + b + c;
+  return {
+    stem: '쌓기나무를 1층에 ' + a + '개, 2층에 ' + b + '개, 3층에 ' + c + '개 쌓았습니다. 쌓기나무는 모두 몇 개입니까?' + (c === 0 ? ' (3층은 없습니다)' : ''),
+    correct: tot + '개',
+    wrongs: [(tot + 1) + '개', (tot - 1) + '개', (a * b + c) + '개', (a + b) + '개', (tot + 3) + '개'],
+    sol: ['층별로 쌓인 나무의 수를 더합니다.', a + ' + ' + b + (c ? ' + ' + c : '') + ' = ' + tot + '개']
+  };
+});
+DEF('e6-essay-circle', U.e6.geo, '원의 넓이와 원주', '지름과 반지름의 관계', function () {
+  const r = ri(3, 10);
+  return {
+    essay: true,
+    stem: '원에 대하여 다음 물음에 답하시오. (원주율은 π)',
+    subs: [
+      { q: '지름의 길이가 ' + (2 * r) + 'cm인 원의 원주를 구하시오.', pts: 3, ans: (2 * r) + 'πcm' },
+      { q: '반지름의 길이가 ' + r + 'cm인 원의 넓이를 구하시오.', pts: 3, ans: (r * r) + 'πcm²' },
+      { q: '반지름의 길이가 ' + r + 'cm인 원 모양 종이를 한 번 접어 반원을 만들었을 때, 반원의 넓이를 구하는 과정과 답을 쓰시오.', pts: 4, ans: fmt(r * r / 2) + 'πcm²' }
+    ],
+    sol: ['원주 = 지름 × π = ' + (2 * r) + 'πcm입니다.', '원의 넓이 = 반지름 × 반지름 × π = ' + (r * r) + 'πcm²입니다.', '반원의 넓이는 원의 넓이의 절반이므로 ' + (r * r) + 'π ÷ 2 = ' + fmt(r * r / 2) + 'πcm²입니다.'],
+    answerText: '(1) ' + (2 * r) + 'πcm (2) ' + (r * r) + 'πcm² (3) ' + fmt(r * r / 2) + 'πcm²'
+  };
+});
+DEF('e6-essay-cylinder', U.e6.meas, '원기둥의 부피와 겉넓이', '밑넓이와 옆넓이', function () {
+  const r = ri(2, 6), h = ri(3, 9);
+  return {
+    essay: true,
+    stem: '밑면의 반지름이 ' + r + 'cm, 높이가 ' + h + 'cm인 원기둥에 대하여 다음 물음에 답하시오. (원주율은 π)',
+    subs: [
+      { q: '이 원기둥의 옆넓이를 구하시오.', pts: 3, ans: (2 * r * h) + 'πcm²' },
+      { q: '이 원기둥의 부피를 구하시오.', pts: 3, ans: (r * r * h) + 'πcm³' },
+      { q: '이 원기둥의 겉넓이를 구하는 과정과 답을 쓰시오.', pts: 4, ans: (2 * r * r + 2 * r * h) + 'πcm²' }
+    ],
+    sol: ['옆넓이 = (밑면의 둘레) × 높이 = ' + (2 * r) + 'π × ' + h + ' = ' + (2 * r * h) + 'πcm²입니다.', '부피 = 밑넓이 × 높이 = ' + (r * r) + 'π × ' + h + ' = ' + (r * r * h) + 'πcm³입니다.', '겉넓이 = 밑넓이 × 2 + 옆넓이 = ' + (2 * r * r) + 'π + ' + (2 * r * h) + 'π = ' + (2 * r * r + 2 * r * h) + 'πcm²입니다.'],
+    answerText: '(1) ' + (2 * r * h) + 'πcm² (2) ' + (r * r * h) + 'πcm³ (3) ' + (2 * r * r + 2 * r * h) + 'πcm²'
+  };
+});
+
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 중3
+   18유형: 제곱근과 실수 · 다항식의 곱셈과 인수분해 · 이차방정식 ·
+           이차함수 · 삼각비 · 원의 성질 · 산포도
+   ========================================================================= */
+Object.assign(U, {
+  m3: { sq: '제곱근과 실수', poly: '다항식의 곱셈과 인수분해', eq: '이차방정식', fn: '이차함수', trig: '삼각비', circle: '원의 성질', stat: '대푯값과 산포도' }
+});
+
+/* x + b 꼴 (b가 음수면 x - |b|) */
+function xb(b, v) { v = (v === undefined ? 'x' : v); return b === 0 ? v : v + (b > 0 ? ' + ' + b : ' - ' + (-b)); }
+function xp(c) { return c === 0 ? '' : (c === 1 ? ' + x' : c === -1 ? ' - x' : (c > 0 ? ' + ' + c + 'x' : ' - ' + (-c) + 'x')); }
+function xbc(c) { return c === 0 ? '' : (c > 0 ? ' + ' + c : ' - ' + (-c)); }
+function coefStr(c, s) { return (c === 1 ? '' : c === -1 ? '-' : String(c)) + s; }
+/* n을 a√b 꼴로 (b는 제곱인수가 없는 수) */
+function sqrtSimp(n) {
+  let a = 1, b = n;
+  for (let i = 2; i * i <= b; i++) {
+    while (b % (i * i) === 0) { a *= i; b /= (i * i); }
+  }
+  return { a: a, b: b };
+}
+function sqStr(a, b) { return (a === 1 ? '' : String(a)) + rt(b); }
+
+DEF('m3-sqrt-simplify', U.m3.sq, '제곱근의 간단한 꼴', '제곱인수를 밖으로 꺼냅니다', function () {
+  const b = pick([2, 3, 5, 6, 7]), k = ri(2, 7);
+  const n = k * k * b, s = sqrtSimp(n);
+  return {
+    stem: rt(n) + '을 ' + 'a' + rt('b') + ' 꼴로 나타낼 때, a의 값은? (단, b는 제곱인수가 없는 자연수)',
+    correct: String(s.a),
+    wrongs: [String(k), String(b), String(s.a * 2), String(k * k), String(s.b)],
+    sol: [n + ' = ' + (k * k) + ' × ' + b + ' = ' + (k * k) + ' × ' + b + '입니다.', rt(n) + ' = ' + sqStr(s.a, s.b) + '이므로 a = ' + s.a + '입니다.']
+  };
+});
+DEF('m3-sqrt-mul', U.m3.sq, '제곱근의 곱셈', '√a × √b = √(ab)', function () {
+  const a = ri(2, 12), b = ri(2, 12);
+  const n = a * b, s = sqrtSimp(n);
+  const ans = (s.a === 1 ? (s.b === 1 ? '1' : rt(s.b)) : (s.b === 1 ? String(s.a) : sqStr(s.a, s.b)));
+  return {
+    stem: rt(a) + ' × ' + rt(b) + '을 간단히 하면?',
+    correct: ans,
+    wrongs: [rt(n), sqStr(s.a, s.b * 2), sqStr(s.a + 1, s.b), String(a * b), sqStr(s.a * 2, s.b), rt(a + b)],
+    sol: [rt(a) + ' × ' + rt(b) + ' = ' + rt(n) + '입니다.', rt(n) + (s.b === 1 ? ' = ' + s.a : ' = ' + sqStr(s.a, s.b)) + '입니다.']
+  };
+});
+DEF('m3-sqrt-add', U.m3.sq, '제곱근의 덧셈', '같은 제곱근끼리 계수를 더합니다', function () {
+  const b = pick([2, 3, 5, 6, 7]), a = ri(1, 5), c = ri(1, 5);
+  return {
+    stem: sqStr(a, b) + ' + ' + sqStr(c, b) + '을 간단히 하면?',
+    correct: sqStr(a + c, b),
+    wrongs: [sqStr(a + c, b * 2), sqStr(a * c, b), sqStr(Math.abs(a - c) || 1, b), String(a + c) + rt(b * b), sqStr(a + c + 1, b)],
+    sol: ['제곱근이 같으면 계수끼리 더합니다.', '(' + a + ' + ' + c + ')' + rt(b) + ' = ' + sqStr(a + c, b)]
+  };
+});
+DEF('m3-rationalize', U.m3.sq, '분모의 유리화', '분모·분자에 같은 제곱근을 곱합니다', function () {
+  const b = pick([2, 3, 5, 6, 7]), k = ri(1, 5), a = k * b;
+  const s = sqrtSimp(k * b);
+  return {
+    stem: fr(a, rt(b)) + '을 분모가 유리수가 되도록 고치면?',
+    correct: sqStr(k, b) === rt(b) ? rt(b) : sqStr(k, b),
+    wrongs: [String(k * b), String(k), sqStr(k + 1, b), sqStr(k, b * 2), String(k * b * b)],
+    sol: ['분모와 분자에 ' + rt(b) + '를 곱합니다.', fr(a, rt(b)) + ' = ' + fr(a + rt(b), b) + ' = ' + fmt(a / b) + rt(b) + '입니다.']
+  };
+});
+DEF('m3-expand', U.m3.poly, '다항식의 곱셈', '(x+a)(x+b) = x²+(a+b)x+ab', function () {
+  const a = ri(-6, 6), b = ri(-6, 6);
+  if (a === 0 || b === 0) return { stem: '(' + xb(0) + ')(' + xb(5) + ')를 전개하면?', correct: 'x² + 5x', wrongs: ['x² + 5', 'x² + 5x + 5', 'x² - 5x', 'x² + 10x'], sol: ['x(x + 5) = x² + 5x입니다.'] };
+  return {
+    stem: '(' + xb(a) + ')(' + xb(b) + ')를 전개하면?',
+    correct: 'x²' + xp(a + b) + xbc(a * b),
+    wrongs: ['x²' + xp(a * b) + xbc(a + b), 'x²' + xp(a + b) + xbc(-a * b), 'x²' + xp(a - b) + xbc(a * b), 'x²' + xp(a + b) + xbc(a * b + 1)],
+    sol: ['x² + (' + a + ' + ' + b + ')x + ' + a + ' × ' + b + ' 꼴로 전개합니다.', '=' + 'x²' + xp(a + b) + xbc(a * b)]
+  };
+});
+DEF('m3-factor-common', U.m3.poly, '공통인수로 인수분해', '공통인수를 먼저 묶습니다', function () {
+  const c = pick([2, 3, 4, 5]), a = ri(2, 5), b = ri(1, 9);
+  const g = gcd(gcd(c * a, c * b), c);
+  const C = c, A = c * a / C, B = c * b / C;
+  return {
+    stem: (c * a) + 'x² - ' + (c * b) + 'x를 인수분해하면?',
+    correct: C + 'x(' + (A === 1 ? '' : A) + 'x - ' + B + ')',
+    wrongs: [C + 'x(' + A + 'x + ' + B + ')', 'x(' + (c * a) + 'x - ' + (c * b) + ')', C + '(' + A + 'x - ' + B + ')', C + 'x(' + A + 'x - ' + B + 'x)'],
+    sol: ['공통인수 ' + C + 'x로 묶습니다.', C + 'x(' + A + 'x - ' + B + ')']
+  };
+});
+DEF('m3-factor-quad', U.m3.poly, '인수분해 (x²+(a+b)x+ab)', '곱해서 ab, 더해서 a+b', function () {
+  const a = ri(-7, 7), b = ri(-7, 7);
+  if (a === 0 || b === 0 || a === b) return { stem: 'x² + 7x + 12를 인수분해하면?', correct: '(x + 3)(x + 4)', wrongs: ['(x + 2)(x + 6)', '(x + 1)(x + 12)', '(x - 3)(x + 4)', '(x + 3)(x - 4)'], sol: ['곱해서 12, 더해서 7인 두 수는 3과 4입니다.', 'x² + 7x + 12 = (x + 3)(x + 4)'] };
+  return {
+    stem: 'x²' + xp(a + b) + xbc(a * b) + '을 인수분해하면?',
+    correct: '(' + xb(a) + ')(' + xb(b) + ')',
+    wrongs: ['(' + xb(-a) + ')(' + xb(-b) + ')', '(' + xb(a) + ')(' + xb(-b) + ')', '(' + xb(a + 1) + ')(' + xb(b - 1) + ')', '(' + xp(a * b) + ')(' + xbc(a + b) + ')'],
+    sol: ['곱해서 ' + (a * b) + ', 더해서 ' + (a + b) + '인 두 수를 찾습니다.', '두 수는 ' + a + '과 ' + b + '이므로 (' + xb(a) + ')(' + xb(b) + ')입니다.']
+  };
+});
+DEF('m3-factor-formula', U.m3.poly, '합·차의 곱셈 공식', 'a² - b² = (a+b)(a-b)', function () {
+  const a = ri(2, 9);
+  return {
+    stem: 'x² - ' + (a * a) + '를 인수분해하면?',
+    correct: '(x + ' + a + ')(x - ' + a + ')',
+    wrongs: ['(x - ' + a + ')²', '(x + ' + a + ')²', '(x + ' + (a * a) + ')(x - 1)', '(x + ' + a + ')(x + ' + a + ')'],
+    sol: ['a² - b² = (a + b)(a - b) 공식을 씁니다.', 'x² - ' + (a * a) + ' = (x + ' + a + ')(x - ' + a + ')']
+  };
+});
+DEF('m3-quad-equation', U.m3.eq, '이차방정식의 근', '인수분해로 근을 구합니다', function () {
+  const a = ri(1, 7), b = ri(1, 7);
+  if (a === b) return { stem: 'x² - 6x + 9 = 0의 근은?', correct: 'x = 3 (중근)', wrongs: ['x = -3', 'x = 3 또는 x = -3', 'x = 9', 'x = 0 또는 x = 6'], sol: ['(x - 3)² = 0이므로 x = 3 (중근)입니다.'] };
+  return {
+    stem: 'x² - ' + (a + b) + 'x + ' + (a * b) + ' = 0의 두 근은?',
+    correct: 'x = ' + a + ' 또는 x = ' + b,
+    wrongs: ['x = ' + (-a) + ' 또는 x = ' + (-b), 'x = ' + a + ' 또는 x = ' + (-b), 'x = ' + (a + b) + ' 또는 x = ' + (a * b), 'x = ' + (a * b) + ' 또는 x = ' + a],
+    sol: ['(x - ' + a + ')(x - ' + b + ') = 0으로 인수분해됩니다.', 'x = ' + a + ' 또는 x = ' + b + '입니다.']
+  };
+});
+DEF('m3-quad-formula', U.m3.eq, '근의 공식', 'x = (-b ± √(b²-4ac)) / 2a', function () {
+  const a = pick([2, 3]), b = ri(-8, 8), c = ri(-6, 6);
+  const D = b * b - 4 * a * c;
+  if (D <= 0 || Math.sqrt(D) % 1 !== 0) {
+    return {
+      stem: '이차방정식 x² - 4x + 1 = 0의 근은?',
+      correct: 'x = 2 ± ' + rt(3),
+      wrongs: ['x = -2 ± ' + rt(3), 'x = 2 ± ' + rt(5), 'x = 4 ± ' + rt(3), 'x = 1 ± ' + rt(3)],
+      sol: ['근의 공식에 a = 1, b = -4, c = 1을 넣습니다.', 'x = 2 ± ' + rt(3)]
+    };
+  }
+  const r = Math.sqrt(D);
+  const x1 = (-b + r) / (2 * a), x2 = (-b - r) / (2 * a);
+  const ans = (x1 === x2) ? 'x = ' + fmt(x1) + ' (중근)' : 'x = ' + fmt(x1) + ' 또는 x = ' + fmt(x2);
+  return {
+    stem: a + 'x²' + xp(b) + xbc(c) + ' = 0의 근은?',
+    correct: ans,
+    wrongs: ['x = ' + fmt(-x1) + ' 또는 x = ' + fmt(-x2), 'x = ' + fmt(x1 + 1) + ' 또는 x = ' + fmt(x2 + 1), 'x = ' + fmt(x1) + ' 또는 x = ' + fmt(x2 - 1), 'x = ' + fmt(b) + ' 또는 x = ' + fmt(c)],
+    sol: ['근의 공식 x = (-b ± √(b² - 4ac)) / 2a 에 대입합니다.', 'b² - 4ac = ' + D + '이므로 x = ' + ans.replace('x = ', '')]
+  };
+});
+DEF('m3-root-relation', U.m3.eq, '근과 계수의 관계', '두 근의 합 -b/a, 곱 c/a', function () {
+  const a = ri(2, 5), r1 = ri(1, 6), r2 = -(ri(1, 6));
+  const b = -a * (r1 + r2), c = a * r1 * r2;
+  return {
+    stem: '이차방정식 ' + a + 'x²' + xp(b) + xbc(c) + ' = 0의 두 근을 α, β라 할 때, α + β의 값은?',
+    correct: fmt((r1 + r2)),
+    wrongs: [fmt(-(r1 + r2)), fmt(r1 * r2), fmt(-b), fmt(r1 + r2 + 1)],
+    sol: ['두 근의 합은 -b/a입니다.', '-(' + b + ') ÷ ' + a + ' = ' + fmt(r1 + r2)]
+  };
+});
+DEF('m3-parabola-vertex', U.m3.fn, '이차함수의 꼭짓점', 'y = a(x-p)² + q의 꼭짓점은 (p, q)', function () {
+  const a = pick([1, 2, 3, -1, -2]), p = ri(-4, 4), q = ri(-5, 5);
+  return {
+    stem: '이차함수 y = ' + coefStr(a, '(x') + xbc(-p) + ')²' + xbc(q) + '의 꼭짓점의 좌표는?',
+    correct: '(' + p + ', ' + q + ')',
+    wrongs: ['(' + (-p) + ', ' + q + ')', '(' + p + ', ' + (-q) + ')', '(' + (-p) + ', ' + (-q) + ')', '(' + q + ', ' + p + ')'],
+    sol: ['y = a(x - p)² + q 꼴에서 꼭짓점은 (p, q)입니다.', '따라서 꼭짓점은 (' + p + ', ' + q + ')입니다.']
+  };
+});
+DEF('m3-parabola-max', U.m3.fn, '이차함수의 최댓값·최솟값', '꼭짓점에서 최대·최소', function () {
+  const a = pick([-1, -2, -3]), p = ri(-3, 3), q = ri(1, 9);
+  return {
+    stem: '이차함수 y = ' + coefStr(a, '(x') + xbc(-p) + ')²' + xbc(q) + '의 최댓값은?',
+    correct: String(q),
+    wrongs: [String(-q), String(p), String(q + a), String(-p), String(q + 1)],
+    sol: ['a < 0이므로 그래프는 아래로 볼록하고 꼭짓점에서 최댓값을 가집니다.', 'x = ' + p + '일 때 최댓값 ' + q + '입니다.']
+  };
+});
+DEF('m3-trig', U.m3.trig, '삼각비의 값', 'sin = 높이/빗변, cos = 밑변/빗변, tan = 높이/밑변', function () {
+  const t = pick([[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [7, 24, 25]]);
+  const which = pick(['sin', 'cos', 'tan']);
+  const val = which === 'sin' ? fr(t[0], t[2]) : which === 'cos' ? fr(t[1], t[2]) : fr(t[0], t[1]);
+  const w1 = which === 'sin' ? fr(t[1], t[2]) : which === 'cos' ? fr(t[0], t[2]) : fr(t[1], t[0]);
+  const w2 = which === 'sin' ? fr(t[0], t[1]) : which === 'cos' ? fr(t[2], t[0]) : fr(t[2], t[1]);
+  const w3 = which === 'sin' ? fr(t[2], t[0]) : which === 'cos' ? fr(t[1], t[0]) : fr(t[1], t[2]);
+  return {
+    stem: '직각삼각형 ABC에서 ∠C = 90°, AB = ' + t[2] + ', BC = ' + t[0] + ', AC = ' + t[1] + '입니다. ∠B에 대한 ' + which + 'B의 값은?',
+    correct: val,
+    wrongs: [w1, w2, w3, fr(t[0] + 1, t[2]), fr(1, 2)],
+    sol: ['∠B에서 빗변은 AB = ' + t[2] + '이고, 이웃변은 BC = ' + t[0] + ', 대변은 AC = ' + t[1] + '입니다.', which + 'B = ' + val + '입니다.']
+  };
+});
+DEF('m3-circle-angle', U.m3.circle, '원주각과 중심각', '원주각은 중심각의 1/2', function () {
+  const c = pick([60, 80, 100, 120, 140, 160, 180]);
+  const a = c / 2;
+  return {
+    stem: '한 원에서 호 AB에 대한 중심각의 크기가 ' + c + '°일 때, 호 AB에 대한 원주각의 크기는?',
+    correct: a + '°',
+    wrongs: [(c) + '°', (a + 10) + '°', (180 - a) + '°', (a - 10) + '°', (2 * a + 20) + '°'],
+    sol: ['한 호에 대한 원주각의 크기는 중심각의 크기의 1/2입니다.', c + '° ÷ 2 = ' + a + '°']
+  };
+});
+DEF('m3-stats-var', U.m3.stat, '분산 구하기', '편차의 제곱의 평균', function () {
+  const n = 5;
+  let vals = [];
+  for (let i = 0; i < n; i++) vals.push(ri(2, 12));
+  const mean = vals.reduce(function (a, b) { return a + b; }, 0) / n;
+  const vr = vals.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / n;
+  return {
+    stem: '다음 자료의 분산은? (자료: ' + vals.join(', ') + ')',
+    correct: fmt(Math.round(vr * 100) / 100),
+    wrongs: [fmt(Math.round((vr + 1) * 100) / 100), fmt(Math.round((vr - 1) * 100) / 100), fmt(Math.round(mean * 100) / 100), fmt(Math.round((vr * 2) * 100) / 100)],
+    sol: ['평균은 ' + fmt(Math.round(mean * 100) / 100) + '입니다.', '편차를 구해 제곱한 값의 평균이 분산입니다.', '분산은 ' + fmt(Math.round(vr * 100) / 100) + '입니다.']
+  };
+});
+DEF('m3-essay-factor', U.m3.poly, '인수분해와 이차방정식', '인수분해 → 근', function () {
+  const a = ri(1, 6), b = ri(1, 6);
+  const A = a === b ? a : a, B = (a === b ? a + 1 : b);
+  return {
+    essay: true,
+    stem: '다음 물음에 답하시오.',
+    subs: [
+      { q: 'x²' + xp(A + B) + xbc(A * B) + '을 인수분해하시오.', pts: 3, ans: '(x + ' + A + ')(x + ' + B + ')' },
+      { q: 'x² - ' + (A * A) + '을 인수분해하시오.', pts: 3, ans: '(x + ' + A + ')(x - ' + A + ')' },
+      { q: 'x²' + xp(A + B) + xbc(A * B) + ' = 0을 푸는 과정과 근을 쓰시오.', pts: 4, ans: 'x = -' + A + ' 또는 x = -' + B }
+    ],
+    sol: ['곱해서 ' + (A * B) + ', 더해서 ' + (A + B) + '인 두 수는 ' + A + ', ' + B + '입니다.', 'x² - ' + (A * A) + ' = (x + ' + A + ')(x - ' + A + ')입니다.', '(x + ' + A + ')(x + ' + B + ') = 0이므로 x = -' + A + ' 또는 x = -' + B + '입니다.'],
+    answerText: '(1) (x + ' + A + ')(x + ' + B + ') (2) (x + ' + A + ')(x - ' + A + ') (3) x = -' + A + ' 또는 x = -' + B
+  };
+});
+DEF('m3-essay-parabola', U.m3.fn, '이차함수의 그래프', '꼭짓점·축·최댓값', function () {
+  const p = ri(-3, 3), q = ri(-4, 6), a = pick([1, 2, -1]);
+  return {
+    essay: true,
+    stem: '이차함수 y = ' + coefStr(a, '(x') + xbc(-p) + ')²' + xbc(q) + '에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: '꼭짓점의 좌표를 구하시오.', pts: 3, ans: '(' + p + ', ' + q + ')' },
+      { q: '축의 방정식을 구하시오.', pts: 2, ans: 'x = ' + p },
+      { q: '이 함수의 최댓값 또는 최솟값을 구하고, 그 까닭을 그래프의 모양과 함께 쓰시오.', pts: 5, ans: (a > 0 ? '최솟값 ' + q : '최댓값 ' + q) }
+    ],
+    sol: ['y = a(x - p)² + q 꼴이므로 꼭짓점은 (' + p + ', ' + q + ')입니다.', '축의 방정식은 x = p, 즉 x = ' + p + '입니다.', (a > 0 ? 'a > 0이므로 아래로 볼록하여 꼭짓점에서 최솟값 ' + q + '을 가집니다.' : 'a < 0이므로 위로 볼록하여 꼭짓점에서 최댓값 ' + q + '을 가집니다.')],
+    answerText: '(1) (' + p + ', ' + q + ') (2) x = ' + p + ' (3) ' + (a > 0 ? '최솟값 ' + q : '최댓값 ' + q)
+  };
+});
+
+/* =========================================================================
+   문제은행 확장 (2026-12-01) — 고1 공통수학1
+   18유형: 다항식 · 방정식과 부등식 · 경우의 수
+   ========================================================================= */
+Object.assign(U, {
+  g1c: { poly: '다항식', eq: '방정식과 부등식', cases: '경우의 수' }
+});
+
+function sup(n) { return '<sup>' + n + '</sup>'; }
+function polyStr(cs) {                 // cs = [최고차 계수, ..., 상수]
+  const n = cs.length - 1;
+  let s = '';
+  cs.forEach(function (c, i) {
+    const p = n - i;
+    if (c === 0) return;
+    const abs = Math.abs(c);
+    const sign = (s === '' ? (c < 0 ? '-' : '') : (c > 0 ? ' + ' : ' - '));
+    let term = (p === 0 ? String(abs) : (abs === 1 ? '' : String(abs)) + (p === 1 ? 'x' : 'x' + sup(p)));
+    s += sign + term;
+  });
+  return s === '' ? '0' : s;
+}
+function nPr(n, r) { let v = 1; for (let i = 0; i < r; i++) v *= (n - i); return v; }
+function nCr(n, r) { return Math.round(nPr(n, r) / nPr(r, r)); }
+
+DEF('g1c-poly-add', U.g1c.poly, '다항식의 덧셈과 뺄셈', '동류항끼리 모읍니다', function () {
+  const A = [ri(1, 4), ri(-5, 5), ri(-6, 6)], B = [ri(1, 4), ri(-5, 5), ri(-6, 6)];
+  const S = [A[0] + B[0], A[1] + B[1], A[2] + B[2]];
+  return {
+    stem: '(' + polyStr(A) + ') + (' + polyStr(B) + ')를 간단히 하면?',
+    correct: polyStr(S),
+    wrongs: [polyStr([A[0] + B[0], A[1] - B[1], A[2] - B[2]]), polyStr([A[0] - B[0], A[1] + B[1], A[2] + B[2]]), polyStr([S[0], S[1] + 1, S[2]]), polyStr([S[0], S[1], S[2] + 2])],
+    sol: ['같은 차수의 항끼리 계수를 더합니다.', '(' + polyStr(A) + ') + (' + polyStr(B) + ') = ' + polyStr(S)]
+  };
+});
+DEF('g1c-poly-mul', U.g1c.poly, '다항식의 곱셈', '전개한 뒤 동류항을 정리합니다', function () {
+  const a = ri(-4, 4), b = ri(-4, 4), c = ri(-5, 5);
+  const P = [1, b + a, c + a * b, a * c];
+  return {
+    stem: '(x' + xbc(a) + ')(' + polyStr([1, b, c]) + ')를 전개하면?',
+    correct: polyStr(P),
+    wrongs: [polyStr([1, b + a, c + a * b, a * c + 1]), polyStr([1, b - a, c + a * b, a * c]), polyStr([1, a * b, c + a + b, a * c]), polyStr([1, b + a, c - a * b, a * c])],
+    sol: ['x(' + polyStr([1, b, c]) + ') ' + (a >= 0 ? '+' : '-') + ' ' + Math.abs(a) + '(' + polyStr([1, b, c]) + ')로 전개합니다.', '= ' + polyStr(P)]
+  };
+});
+DEF('g1c-remainder', U.g1c.poly, '나머지정리', 'f(x)를 (x-a)로 나눈 나머지는 f(a)', function () {
+  const a = ri(-3, 3), b = ri(-4, 4), c = ri(-5, 5), k = ri(-3, 3);
+  const fk = k * k * k + a * k * k + b * k + c;
+  return {
+    stem: '다항식 f(x) = ' + polyStr([1, a, b, c]) + '를 (x' + xbc(-k) + ')로 나눈 나머지는?',
+    correct: String(fk),
+    wrongs: [String(fk + 2), String(-fk), String(fk - 2), String(a * k * k + b * k + c)],
+    sol: ['나머지정리에 의하여 나머지는 f(' + k + ')입니다.', 'f(' + k + ') = ' + fk + '입니다.']
+  };
+});
+DEF('g1c-factor-theorem', U.g1c.poly, '인수정리', 'f(a)=0이면 (x-a)는 인수', function () {
+  const k = ri(1, 4), b = ri(-4, 4);
+  const c = -(k * k * k + b * k);              // f(x) = x³ + bx + c 에서 f(k)=0
+  return {
+    stem: '(x - ' + k + ')가 다항식 x³' + xp(b) + ' + c의 인수일 때, 상수 c의 값은?',
+    correct: String(c),
+    wrongs: [String(-c), String(c + k), String(c - k), String(k * k * k + b * k)],
+    sol: ['인수정리에 의하여 f(' + k + ') = 0입니다.', 'f(' + k + ') = ' + k + '³' + xp(b * k) + ' + c = 0이므로 c = ' + c + '입니다.']
+  };
+});
+DEF('g1c-identity', U.g1c.poly, '항등식과 미정계수', '양변의 계수가 각각 같습니다', function () {
+  const C = ri(2, 9), D = ri(-8, 4);
+  const a = C + 1, b = D - 2;
+  return {
+    stem: '(a - 1)x + (b + 2) = ' + C + 'x' + xbc(D) + '이 x에 대한 항등식일 때, a + b의 값은? (a, b는 상수)',
+    correct: String(a + b),
+    wrongs: [String(a + b + 2), String(a + b - 2), String(a - b), String(C - D), String(a + b + 4)],
+    sol: ['항등식이므로 양변의 x의 계수와 상수항이 각각 같습니다.', 'a - 1 = ' + C + '에서 a = ' + a + ', b + 2 = ' + D + '에서 b = ' + b + '입니다.', 'a + b = ' + (a + b) + '입니다.']
+  };
+});
+DEF('g1c-quad-formula', U.g1c.eq, '이차방정식의 근의 공식', 'x = (-b ± √(b²-4ac)) / 2a', function () {
+  const a = pick([1, 2]), b = -ri(2, 8), c = ri(1, 6);
+  const D = b * b - 4 * a * c;
+  if (D < 0) {
+    return {
+      stem: '이차방정식 x² + 2x + 3 = 0의 근은?',
+      correct: 'x = -1 ± ' + rt(2) + 'i',
+      wrongs: ['x = 1 ± ' + rt(2) + 'i', 'x = -1 ± ' + rt(2), 'x = -2 ± ' + rt(2) + 'i', 'x = -1 ± ' + rt(3) + 'i'],
+      sol: ['b² - 4ac = 4 - 12 = -8 < 0이므로 허근을 가집니다.', 'x = -1 ± ' + rt(2) + 'i']
+    };
+  }
+  const s = Math.sqrt(D);
+  if (s % 1 === 0) {
+    const x1 = (-b + s) / (2 * a), x2 = (-b - s) / (2 * a);
+    return {
+      stem: polyStr([a, b, c]) + ' = 0의 근은?',
+      correct: x1 === x2 ? 'x = ' + fmt(x1) + ' (중근)' : 'x = ' + fmt(x1) + ' 또는 x = ' + fmt(x2),
+      wrongs: ['x = ' + fmt(-x1) + ' 또는 x = ' + fmt(-x2), 'x = ' + fmt(x1 + 1) + ' 또는 x = ' + fmt(x2 + 1), 'x = ' + fmt(b) + ' 또는 x = ' + fmt(c), 'x = ' + fmt(x1) + ' 또는 x = ' + fmt(x2 + 2)],
+      sol: ['인수분해하거나 근의 공식을 씁니다.', '근은 x = ' + fmt(x1) + ', x = ' + fmt(x2) + '입니다.']
+    };
+  }
+  const ss = sqrtSimp(D);
+  return {
+    stem: polyStr([a, b, c]) + ' = 0의 근은?',
+    correct: 'x = ' + fr(-b, 2 * a) + ' ± ' + fr(ss.a, 2 * a) + rt(ss.b),
+    wrongs: ['x = ' + fr(b, 2 * a) + ' ± ' + fr(ss.a, 2 * a) + rt(ss.b), 'x = ' + fr(-b, 2 * a) + ' ± ' + fr(ss.a, a) + rt(ss.b), 'x = ' + fr(-b, 2 * a) + ' ± ' + fr(ss.a, 2 * a) + rt(ss.b * 2), 'x = ' + fr(-b, a) + ' ± ' + fr(ss.a, 2 * a) + rt(ss.b)],
+    sol: ['근의 공식에 대입합니다.', 'b² - 4ac = ' + D + '이므로 x = ' + fr(-b, 2 * a) + ' ± ' + fr(ss.a, 2 * a) + rt(ss.b) + '입니다.']
+  };
+});
+DEF('g1c-discriminant', U.g1c.eq, '판별식과 실근의 개수', 'D>0 서로 다른 두 실근, D=0 중근, D<0 실근 없음', function () {
+  const a = ri(1, 3), b = ri(-6, 6), c = ri(-6, 6);
+  const D = b * b - 4 * a * c;
+  const cnt = D > 0 ? '서로 다른 두 실근' : D === 0 ? '중근' : '실근이 없다';
+  return {
+    stem: '이차방정식 ' + polyStr([a, b, c]) + ' = 0의 실근의 개수는?',
+    correct: cnt,
+    wrongs: ['서로 다른 두 실근', '중근', '실근이 없다', '서로 다른 세 실근', '한 개의 실근'].filter(function (x) { return x !== cnt; }).slice(0, 4),
+    sol: ['판별식 D = b² - 4ac를 계산합니다.', 'D = ' + D + '이므로 ' + cnt + '을 가집니다.']
+  };
+});
+DEF('g1c-root-relation', U.g1c.eq, '근과 계수의 관계', 'α+β = -b/a, αβ = c/a', function () {
+  const a = ri(2, 5), r1 = ri(1, 5), r2 = -(ri(1, 5));
+  const b = -a * (r1 + r2), c = a * r1 * r2;
+  return {
+    stem: '이차방정식 ' + polyStr([a, b, c]) + ' = 0의 두 근을 α, β라 할 때, α² + β²의 값은?',
+    correct: String((r1 + r2) * (r1 + r2) - 2 * r1 * r2),
+    wrongs: [String((r1 + r2) * (r1 + r2)), String(r1 * r2), String(-(r1 + r2)), String((r1 + r2) * (r1 + r2) + 2 * r1 * r2), String(r1 * r1 + r2 * r2 + 2)],
+    sol: ['α + β = ' + (r1 + r2) + ', αβ = ' + (r1 * r2) + '입니다.', 'α² + β² = (α + β)² - 2αβ = ' + ((r1 + r2) * (r1 + r2)) + ' - ' + (2 * r1 * r2) + ' = ' + ((r1 + r2) * (r1 + r2) - 2 * r1 * r2) + '입니다.']
+  };
+});
+DEF('g1c-quad-ineq', U.g1c.eq, '이차부등식', '(x-a)(x-b)<0이면 a<x<b', function () {
+  const a = ri(-4, 2), b = a + ri(2, 6);
+  return {
+    stem: '이차부등식 x²' + xbc(-(a + b)) + 'x' + xbc(a * b) + ' < 0의 해는?',
+    correct: a + ' < x < ' + b,
+    wrongs: ['x < ' + a + ' 또는 x > ' + b, a + ' ≤ x ≤ ' + b, 'x < ' + b, 'x > ' + a],
+    sol: ['(x - ' + a + ')(x - ' + b + ') < 0으로 인수분해됩니다.', '해는 ' + a + ' < x < ' + b + '입니다.']
+  };
+});
+DEF('g1c-abs-ineq', U.g1c.eq, '절댓값 부등식', '|x-p| < r 이면 p-r < x < p+r', function () {
+  const p = ri(-3, 3), r = ri(2, 6);
+  return {
+    stem: '부등식 ' + (p === 0 ? '|x|' : '|x - ' + p + '|') + ' < ' + r + '의 해는?',
+    correct: (p - r) + ' < x < ' + (p + r),
+    wrongs: ['x < ' + (p - r) + ' 또는 x > ' + (p + r), (p - r) + ' ≤ x ≤ ' + (p + r), 'x < ' + r, (-r) + ' < x < ' + r],
+    sol: ['|x - p| < r은 -r < x - p < r과 같습니다.', '각 변에 ' + p + '를 더하면 ' + (p - r) + ' < x < ' + (p + r) + '입니다.']
+  };
+});
+DEF('g1c-perm', U.g1c.cases, '순열', 'nPr = n(n-1)…(n-r+1)', function () {
+  const n = ri(4, 8), r = ri(2, 3);
+  const v = nPr(n, r);
+  return {
+    stem: '서로 다른 ' + n + '개에서 ' + r + '개를 뽑아 일렬로 나열하는 방법의 수는?',
+    correct: String(v),
+    wrongs: [String(nCr(n, r)), String(v + n), String(n * n * n), String(nPr(n, r - 1)), String(v - n)],
+    sol: [n + 'P' + r + ' = ' + n + ' × ' + (n - 1) + (r > 2 ? ' × ' + (n - 2) : '') + ' = ' + v + '입니다.']
+  };
+});
+DEF('g1c-comb', U.g1c.cases, '조합', 'nCr = nPr / r!', function () {
+  const n = ri(4, 9), r = ri(2, 3);
+  const v = nCr(n, r);
+  return {
+    stem: '서로 다른 ' + n + '개에서 순서를 생각하지 않고 ' + r + '개를 뽑는 방법의 수는?',
+    correct: String(v),
+    wrongs: [String(nPr(n, r)), String(v + 1), String(v - 1), String(n * r), String(v + r)],
+    sol: [n + 'C' + r + ' = ' + n + 'P' + r + ' ÷ ' + r + '! = ' + nPr(n, r) + ' ÷ ' + nPr(r, r) + ' = ' + v + '입니다.']
+  };
+});
+DEF('g1c-cases-digits', U.g1c.cases, '자연수를 만드는 경우의 수', '각 자리에 올 수 있는 수를 셉니다', function () {
+  const n = ri(4, 6), r = 3;
+  const v = nPr(n, r);
+  const digits = ['1', '2', '3', '4', '5', '6'].slice(0, n);
+  return {
+    stem: digits.join(', ') + ' 중에서 서로 다른 ' + r + '개의 수를 택하여 만들 수 있는 세 자리 자연수의 개수는?',
+    correct: String(v),
+    wrongs: [String(n * n * n), String(nCr(n, r)), String(v + n), String(nPr(n, 2)), String(v * 2)],
+    sol: ['백의 자리부터 차례로 경우의 수를 셉니다.', n + ' × ' + (n - 1) + ' × ' + (n - 2) + ' = ' + v + '입니다.']
+  };
+});
+DEF('g1c-cases-path', U.g1c.cases, '최단 경로의 수', '가로 m번, 세로 n번 이동하는 순서를 정합니다', function () {
+  const m = ri(1, 4), n = ri(1, 4);
+  const v = nCr(m + n, m);
+  return {
+    stem: '가로로 ' + m + '칸, 세로로 ' + n + '칸인 직사각형 모양의 길이 있습니다. 한 점에서 대각선 방향의 점까지 가로 또는 세로로만 최단 거리로 가는 방법의 수는?',
+    correct: String(v),
+    wrongs: [String(m * n), String(m + n), String(v + m), String(nCr(m + n, m + 1)), String(m * n * 2)],
+    sol: ['가로 ' + m + '번, 세로 ' + n + '번을 합한 ' + (m + n) + '번 중 가로로 가는 ' + m + '번을 고르면 됩니다.', (m + n) + 'C' + m + ' = ' + v + '입니다.']
+  };
+});
+DEF('g1c-cases-dice', U.g1c.cases, '경우의 수 세기', '표를 만들어 셉니다', function () {
+  const k = ri(3, 11);
+  const v = 6 - Math.abs(k - 7);
+  return {
+    stem: '서로 다른 두 주사위를 동시에 던질 때, 나온 눈의 수의 합이 ' + k + '인 경우의 수는?',
+    correct: String(v),
+    wrongs: [String(v + 1), String(v - 1), String(6), String(k), String(v + 2)],
+    sol: ['두 주사위의 눈을 (a, b)로 나타내면 a + b = ' + k + '인 순서쌍을 셉니다.', '모두 ' + v + '가지입니다.']
+  };
+});
+DEF('g1c-remainder-twice', U.g1c.poly, '나머지정리의 활용', '(x-a)(x-b)로 나눈 나머지는 일차식', function () {
+  const r1 = ri(1, 9), r2 = ri(1, 9), k = ri(2, 4);
+  const a = r2 - r1, b = 2 * r1 - r2;
+  return {
+    stem: '다항식 f(x)를 (x - 1)로 나눈 나머지가 ' + r1 + ', (x - 2)로 나눈 나머지가 ' + r2 + '입니다. f(x)를 (x - 1)(x - 2)로 나눈 나머지는?' + (a === 0 ? ' (단, 나머지는 일차식)' : ''),
+    correct: a === 0 ? String(b) : polyStr([a, b]),
+    wrongs: [polyStr([b, a]), polyStr([a, b + 1]), polyStr([a + 1, b]), polyStr([r1 + r2, r1])],
+    sol: ['나머지를 ax + b로 놓습니다.', 'f(1) = a + b = ' + r1 + ', f(2) = 2a + b = ' + r2 + '입니다.', 'a = ' + a + ', b = ' + b + '이므로 나머지는 ' + (a === 0 ? String(b) : polyStr([a, b])) + '입니다.']
+  };
+});
+DEF('g1c-essay-poly', U.g1c.poly, '나머지정리와 인수분해', 'f(a)를 계산하는 과정', function () {
+  const a = ri(2, 4), b = ri(-3, 3), c = -(a * a * a + b * a);
+  const k = ri(-2, 2);
+  const fk = k * k * k + b * k + c;
+  return {
+    essay: true,
+    stem: '다항식 f(x) = x³' + xp(b) + xbc(c) + '에 대하여 다음 물음에 답하시오.',
+    subs: [
+      { q: 'f(x)를 (x - ' + a + ')로 나눈 나머지를 구하시오.', pts: 3, ans: '0' },
+      { q: 'f(x)를 (x' + xbc(-k) + ')로 나눈 나머지를 구하시오.', pts: 3, ans: String(fk) },
+      { q: 'f(x)를 인수분해하는 과정과 결과를 쓰시오.', pts: 4, ans: '(x - ' + a + ')(' + polyStr([1, a, a * a + b]) + ')' },
+    ],
+    sol: ['f(' + a + ') = 0이므로 (x - ' + a + ')는 f(x)의 인수입니다.', 'f(' + k + ') = ' + fk + '입니다.', 'f(x) = (x - ' + a + ')(' + polyStr([1, a, a * a + b]) + ')로 인수분해됩니다.'],
+    answerText: '(1) 0 (2) ' + fk + ' (3) (x - ' + a + ')(' + polyStr([1, a, a * a + b]) + ')'
+  };
+});
+DEF('g1c-essay-cases', U.g1c.cases, '경우의 수 구하기', '뽑아서 나열하는지, 뽑기만 하는지', function () {
+  const b = ri(3, 6), g = ri(3, 6);
+  const tot = b + g;
+  return {
+    essay: true,
+    stem: '남학생 ' + b + '명, 여학생 ' + g + '명(모두 서로 다른 사람) 중에서 다음 물음에 답하시오.',
+    subs: [
+      { q: '대표 2명을 뽑는 방법의 수를 구하시오.', pts: 3, ans: String(nCr(tot, 2)) },
+      { q: '회장과 부회장을 각각 1명씩 뽑는 방법의 수를 구하시오.', pts: 3, ans: String(nPr(tot, 2)) },
+      { q: '남학생 1명, 여학생 1명을 뽑는 방법의 수를 구하는 과정과 답을 쓰시오.', pts: 4, ans: b + ' × ' + g + ' = ' + (b * g) }
+    ],
+    sol: ['대표 2명은 순서를 생각하지 않으므로 ' + tot + 'C2 = ' + nCr(tot, 2) + '입니다.', '회장과 부회장은 순서를 생각하므로 ' + tot + 'P2 = ' + nPr(tot, 2) + '입니다.', '남학생 ' + b + '명 중 1명, 여학생 ' + g + '명 중 1명을 뽑으므로 ' + b + ' × ' + g + ' = ' + (b * g) + '입니다.'],
+    answerText: '(1) ' + nCr(tot, 2) + ' (2) ' + nPr(tot, 2) + ' (3) ' + b + ' × ' + g + ' = ' + (b * g)
+  };
+});
+
 
 /* =========================================================================
    시험지 만들기 (시드 고정 → 같은 번호·같은 정답)
@@ -3574,7 +5102,19 @@ function examCodeFrom(defCode, seed) {
 /* 시험지 정답표 확보: 엔진 시험지는 시드로 즉시 계산 */
 function ensurePaper(code) {
   let p = DB.papers.filter(x => x.code === code)[0];
-  return p || null;
+  if (p) return p;
+  /* 학년별 자동 출제 시험지는 정의(PAPERS)에서 바로 만들어 씁니다 */
+  const def = paperByCode(code);
+  if (!def) return null;
+  const t = todayISO();
+  p = {
+    code: def.code, name: def.title, grade: def.grade, subject: def.subject,
+    count: def.items.length, src: 'engine', defCode: def.code, seed: 482917,
+    keys: [], types: [], units: [], createdAt: t, updatedAt: t
+  };
+  DB.papers.push(p);
+  saveDB();
+  return p;
 }
 function paperKeys(p) {
   if (!p) return [];
@@ -3642,15 +5182,62 @@ const G = {
   student: null,      // {id,name,grade}
   paper: null,        // paper object
   answers: [],        // 0..5
+  essay: {},          // {문항index: 받은 점수}
   items: null,        // 엔진 문항 (있을 때)
   lastResult: null
 };
 
+/* ---- 학생 고유번호 (W001, W002 …) ---- */
+function padStuCode(n) { return 'W' + ('00' + n).slice(-3); }
+function nextStuCode() {
+  let max = 0;
+  (DB.students || []).forEach(function (s) {
+    const m = String(s.code || '').match(/(\d{1,3})\s*$/);
+    if (m) max = Math.max(max, +m[1]);
+  });
+  return padStuCode(max + 1);
+}
+function ensureStuCodes() {
+  let changed = false;
+  /* 예전 번호(WY-01)는 W001 꼴로 옮깁니다 */
+  (DB.students || []).forEach(function (s) {
+    if (s.code && !/^W\d{3}$/i.test(String(s.code))) {
+      const m = String(s.code).match(/(\d{1,3})/);
+      s.code = m ? padStuCode(parseInt(m[1], 10)) : '';
+      changed = true;
+    }
+  });
+  const seen = {};
+  let max = 0;
+  (DB.students || []).forEach(function (s) {
+    const m = String(s.code || '').match(/^W(\d{3})$/i);
+    if (m) max = Math.max(max, +m[1]);
+  });
+  (DB.students || []).forEach(function (s) {
+    let c = String(s.code || '').toUpperCase();
+    if (!c || seen[c]) { max++; s.code = padStuCode(max); c = s.code; changed = true; }
+    seen[c] = 1;
+  });
+  if (changed) saveDB();
+  return changed;
+}
+function normStuCode(v) {
+  let s = String(v || '').trim().toUpperCase().replace(/\s+/g, '');
+  if (!s) return '';
+  const m = s.match(/^(?:WY-?|W)?(\d{1,3})$/);
+  if (m) return padStuCode(parseInt(m[1], 10));
+  return s;
+}
+function findStudentByCode(v) {
+  const c = normStuCode(v);
+  if (!c) return null;
+  return (DB.students || []).filter(function (s) { return String(s.code || '').toUpperCase() === c; })[0] || null;
+}
 function renderNames() {
   const box = $('#nameList');
   box.innerHTML = DB.students.map(function (s) {
     return '<div class="name-chip' + (G.student && G.student.id === s.id ? ' on' : '') + '" data-sid="' + s.id + '">' +
-      '<span>' + esc(s.name) + '</span><i class="x" data-delsid="' + s.id + '" title="목록에서 빼기">×</i></div>';
+      '<span>' + esc(s.name) + '</span><em class="scode">' + esc(s.code || '') + '</em><i class="x" data-delsid="' + s.id + '" title="목록에서 빼기">×</i></div>';
   }).join('') || '<span class="hint">아직 학생이 없습니다. 아래에서 이름을 추가해 주세요.</span>';
   $$('[data-sid]', box).forEach(function (b) {
     b.addEventListener('click', function (e) {
@@ -3680,7 +5267,13 @@ function setStep(n) {
 
 function renderPaperPicker() {
   const box = $('#paperPickList');
+  const seen = {};
   const recent = DB.papers.slice().sort(function (a, b) { return (b.updatedAt || '').localeCompare(a.updatedAt || ''); });
+  recent.forEach(function (p) { seen[p.code] = 1; });
+  PAPERS.forEach(function (d) {
+    if (seen[d.code]) return;
+    recent.push({ code: d.code, name: d.title, grade: d.grade, count: d.items.length, src: 'engine', defCode: d.code, seed: 482917, keys: [], types: [], units: [] });
+  });
   box.innerHTML = recent.map(function (p) {
     const has = paperHasKey(p);
     return '<button class="pcard' + (G.paper && G.paper.code === p.code ? ' on' : '') + '" data-code="' + esc(p.code) + '">' +
@@ -3705,9 +5298,23 @@ function pickPaper(code) {
   G.paper = p;
   startAnswering();
 }
+/* 시험지 배점표: 엔진 시험지는 100점 배분, 직접 등록 시험지는 각 5점 기준 */
+function paperScorePlan(p) {
+  if (p && p.src === 'engine') {
+    const items = buildExamItems(p.defCode || p.code, p.seed || 0, p.count);
+    if (items && items.length) {
+      const sch = examScheme(items);
+      return { pts: sch.list, essays: items.map(function (it) { return !!it.essay; }), total: sch.total, essayPts: sch.ep, essay10: sch.essay10 };
+    }
+  }
+  const pts = [], es = [];
+  for (let i = 0; i < (p ? p.count : 0); i++) { pts.push(5); es.push(false); }
+  return { pts: pts, essays: es, total: 5 * (p ? p.count : 0), essayPts: 5, essay10: 0 };
+}
 function startAnswering() {
   const p = G.paper;
   G.answers = new Array(p.count).fill(0);
+  G.essay = {};
   G.items = p.src === 'engine' ? buildExamItems(p.defCode || p.code, p.seed || 0, p.count) : null;
   renderAnswerGrid();
   setStep(3);
@@ -3717,11 +5324,23 @@ function renderAnswerGrid() {
   const keys = paperKeys(p);
   const box = $('#ansGrid');
   let html = '';
+  const plan = paperScorePlan(p);
+  const essayN = plan.essays.filter(Boolean).length;
+  $$('#ansGrid .arow').forEach(function () { });
   for (let i = 0; i < p.count; i++) {
     if (!keys[i]) {
-      const why = p.src === 'engine' ? '서술형 (선생님이 직접 채점)' : '정답표 미입력 (채점에서 제외)';
+      if (plan.essays[i]) {
+        const full = plan.pts[i];
+        const v = (G.essay[i] === undefined || G.essay[i] === null) ? '' : G.essay[i];
+        html += '<div class="arow essay" data-row="' + i + '"><span class="num">' + (i + 1) + '</span>' +
+          '<span class="essay-lab">서술형</span>' +
+          '<span class="essay-inp">배점 ' + full + '점 중 ' +
+          '<input class="einp" type="number" inputmode="numeric" min="0" max="' + full + '" step="0.5" data-ei="' + i + '" value="' + v + '"> 점' +
+          '<span class="hint" style="margin-left:6px">직접 채점</span></span></div>';
+        continue;
+      }
       html += '<div class="arow" data-row="' + i + '"><span class="num">' + (i + 1) + '</span>' +
-        '<span style="grid-column:2 / span 5;font-size:12.5px;color:var(--muted)">' + why + '</span></div>';
+        '<span style="grid-column:2 / span 5;font-size:12.5px;color:var(--muted)">정답표 미입력 (채점에서 제외)</span></div>';
       continue;
     }
     html += '<div class="arow" data-row="' + i + '"><span class="num">' + (i + 1) + '</span>';
@@ -3741,15 +5360,36 @@ function renderAnswerGrid() {
       updateProgress();
     });
   });
+  $$('.einp', box).forEach(function (inp) {
+    inp.addEventListener('input', function () {
+      const i = +inp.dataset.ei;
+      const full = plan.pts[i];
+      let v = inp.value.trim();
+      if (v === '') { delete G.essay[i]; }
+      else {
+        let n = Number(v);
+        if (isNaN(n)) n = 0;
+        n = Math.max(0, Math.min(full, n));
+        G.essay[i] = n;
+      }
+      updateProgress();
+    });
+    inp.addEventListener('blur', function () {
+      const i = +inp.dataset.ei;
+      if (G.essay[i] !== undefined) inp.value = G.essay[i];
+    });
+  });
   $('#ansTitle').textContent = (G.student ? G.student.name : '학생') + ' · ' + p.name;
   $('#ansSub').textContent = p.code + ' · ' + p.count + '문항 · 시험지의 문제 번호 순서대로 찍어 주세요.';
   updateProgress();
 }
 function updateProgress() {
   const keys = G.paper ? paperKeys(G.paper) : [];
+  const plan = G.paper ? paperScorePlan(G.paper) : { essays: [], pts: [] };
   const idx = keys.map((k, i) => k ? i : -1).filter(i => i >= 0);
-  const done = idx.filter(i => G.answers[i] > 0).length;
-  const total = idx.length;
+  const eIdx = plan.essays.map(function (e, i) { return e && !keys[i] ? i : -1; }).filter(i => i >= 0);
+  const done = idx.filter(i => G.answers[i] > 0).length + eIdx.filter(i => G.essay[i] !== undefined).length;
+  const total = idx.length + eIdx.length;
   $('#ansProgressText').textContent = done + ' / ' + total;
   $('#ansProgressBar').style.width = (total ? (done / total * 100) : 0) + '%';
   $$('#ansGrid .arow').forEach(function (r, i) {
@@ -3760,49 +5400,75 @@ function updateProgress() {
 function gradeNow() {
   const p = G.paper;
   const keys = paperKeys(p).slice(0, p.count);
+  const plan = paperScorePlan(p);
   const answers = G.answers.slice();
-  let correct = 0;
-  const wrong = [];
-  let graded = 0;
+  let correct = 0, graded = 0, earned = 0;
+  let essayEarned = 0, essayFull = 0, essayMissing = 0, essayCnt = 0;
+  const wrong = [], essayScores = [];
   answers.forEach(function (a, i) {
-    if (!keys[i]) return;              // 서술형·정답 미입력 문항은 자동 채점에서 제외
+    if (plan.essays[i] && !keys[i]) {          // 서술형: 선생님이 넣은 점수
+      essayCnt++;
+      essayFull += plan.pts[i];
+      const v = G.essay[i];
+      if (v === undefined || v === null) { essayScores[i] = null; essayMissing++; }
+      else { essayScores[i] = v; essayEarned += v; earned += v; }
+      return;
+    }
+    if (!keys[i]) return;                      // 정답 미입력 문항은 자동 채점에서 제외
     graded++;
-    if (a === keys[i]) correct++;
+    if (a === keys[i]) { correct++; earned += plan.pts[i]; }
     else wrong.push(i + 1);
   });
-  const skipped = p.count - graded;
-  const score = graded ? Math.round(correct / graded * 100) : 0;
+  const skipped = p.count - graded - essayCnt;
+  const totalPts = plan.total || 100;
+  const score = totalPts ? Math.round(earned / totalPts * 100) : 0;
   const res = {
     id: uid('r'), at: nowStamp(), ts: Date.now(),
     studentId: G.student ? G.student.id : '', studentName: G.student ? G.student.name : '학생',
     paperCode: p.code, paperName: p.name, grade: p.grade || '', count: p.count,
     graded: graded, skipped: skipped,
     answers: answers, keys: keys, score: score, correct: correct, wrong: wrong,
-    units: p.units || [], types: p.types || []
+    units: p.units || [], types: p.types || [],
+    pts: plan.pts, essays: plan.essays, essayScores: essayScores,
+    earned: earned, totalPts: totalPts,
+    essayFull: essayFull, essayEarned: essayEarned, essayMissing: essayMissing, essayCnt: essayCnt
   };
   DB.results.unshift(res);
   saveDB();
   G.lastResult = res;
   renderResult(res);
+  try { if (typeof RP !== 'undefined' && RP) { if (res.studentId) RP.studentId = res.studentId; RP.resultId = res.id; } } catch (e) { }
   setStep(4);
-  toast('채점 완료 · ' + score + '점 (기록에 저장했습니다)');
+  toast('채점 완료 · ' + score + '점 (' + earned + '/' + totalPts + '점 · 기록에 저장했습니다)' + (essayMissing ? ' · 서술형 ' + essayMissing + '문항 미입력은 0점 처리' : ''), !!essayMissing);
 }
 function renderResult(res) {
   const graded = res.graded || res.count;
   $('#resTitle').textContent = res.studentName + ' · ' + res.paperName;
   $('#resScore').innerHTML = res.score + '<small>점</small>';
-  $('#resLine1').textContent = '맞은 문항 ' + res.correct + '개 / ' + graded + '문항';
-  $('#resLine2').textContent = '틀린 문항 ' + res.wrong.length + '개' + (res.wrong.length ? ' (' + res.wrong.join(', ') + '번)' : '');
+  const essayFull = res.essayFull || 0;
+  const hasEssay = !!(res.essayCnt);
+  $('#resLine1').textContent = '선택형 ' + res.correct + '개 맞음 / ' + graded + '문항' +
+    (hasEssay ? ' (서술형 ' + res.essayCnt + '문항 별도)' : '');
+  $('#resLine2').textContent = hasEssay
+    ? '서술형 ' + (res.essayEarned || 0) + ' / ' + essayFull + '점' + (res.essayMissing ? ' · 미입력 ' + res.essayMissing + '문항(0점 처리)' : '')
+    : ('틀린 문항 ' + res.wrong.length + '개' + (res.wrong.length ? ' (' + res.wrong.join(', ') + '번)' : ''));
   const blanks = res.answers.filter((a, i) => res.keys[i] && !a).length;
   const extra = [];
+  extra.push('득점 ' + (res.earned || 0) + ' / ' + (res.totalPts || 100) + '점');
+  if (hasEssay) extra.push('틀린 문항 ' + res.wrong.length + '개' + (res.wrong.length ? ' (' + res.wrong.join(', ') + '번)' : ''));
   if (blanks) extra.push('비운 문항 ' + blanks + '개');
-  if (res.skipped) extra.push('서술형·미채점 ' + res.skipped + '문항 제외');
-  $('#resLine3').textContent = extra.length ? extra.join(' · ') : '모든 문항에 답을 적었습니다.';
+  if (res.skipped) extra.push('채점 제외 ' + res.skipped + '문항');
+  $('#resLine3').textContent = extra.join(' · ');
   $('#resTag').textContent = '기록 저장됨 · ' + res.at;
   $('#resOX').innerHTML = res.answers.map(function (a, i) {
     const k = res.keys[i];
     let cls, mark;
-    if (!k) { cls = 'n'; mark = '서술'; }
+    if (!k && res.essays && res.essays[i]) {
+      const sc = res.essayScores && res.essayScores[i];
+      cls = (sc === null || sc === undefined) ? 'n' : (sc >= (res.pts ? res.pts[i] : 10) ? 'o' : 'x');
+      mark = (sc === null || sc === undefined) ? '서술' : (sc + '/' + (res.pts ? res.pts[i] : 10));
+    }
+    else if (!k) { cls = 'n'; mark = '서술'; }
     else if (!a) { cls = 'n'; mark = '–'; }
     else if (a === k) { cls = 'o'; mark = 'O'; }
     else { cls = 'x'; mark = 'X'; }
@@ -3959,6 +5625,7 @@ function wrongSheetHtml(res, twins) {
     h += '<div class="sheet">';
     h += sheetHead('나만의 유사문제', res.studentName + ' · ' + (paper.name || ''), res.at.slice(0, 10));
     h += '<p class="sh-note">틀린 문항과 <b>같은 단원·유형</b>의 문제를 새 숫자로 만들었습니다. 먼저 스스로 풀고, 채점은 3장 해설로 하세요.</p>';
+    h += '<div class="two-col">';
     twins.forEach(function (t, i) {
       const g = t.gen;
       h += '<div class="qitem"><div class="qhead"><span class="qn">' + (i + 1) + '.</span><span class="qs">' + g.stem + '</span></div>';
@@ -3971,6 +5638,7 @@ function wrongSheetHtml(res, twins) {
       }
       h += '</div>';
     });
+    h += '</div>';
     h += '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · 유사문제</span><span>' + esc(res.paperCode) + ' · ' + fmtDate(res.at) + '</span></div></div>';
 
     /* --- 3장: 해설 --- */
@@ -4109,7 +5777,7 @@ function omrCardHtml(title, codeStr, qrSvg, count) {
     '<div><h4>' + esc(title || '답안카드') + '</h4><div class="sub">' + esc(DB.settings.academy) + ' · 어떤 시험지에도 사용할 수 있습니다</div></div>' +
     (qrSvg ? '<div style="text-align:center">' + qrSvg + '<div style="font-size:8pt">' + esc(codeStr || '') + '</div></div>' : '') +
     '</div>' +
-    '<div class="omr-write"><span>이름</span><span>학년/반</span><span>날짜</span></div>' +
+    '<div class="omr-write"><span>이름</span><span>고유번호 (W _ _ _)</span><span>학년/반</span><span>날짜</span></div>' +
     '<div class="omr-write"><span>시험지 이름 · 번호: ' + esc(codeStr || '') + '</span></div>' +
     '<div class="omr-grid" style="grid-template-columns:repeat(2,1fr)">' + rows + '</div>' +
     '<div style="font-size:8.5pt;margin-top:8px">※ 정답 하나만 꼭 칠하고, 고칠 때는 × 표시하세요. 태블릿에 그대로 찍어도 됩니다.</div>' +
@@ -4206,7 +5874,8 @@ function examHeaderHtml(p, def, sch) {
   const grade = (def && def.grade) || p.grade || '';
   const ptitle = String((def && def.title) || p.name || '');
   const km = ptitle.match(/(기말대비|중간대비|예습|총정리)/);
-  const kind = km ? km[1] : '기말대비';
+  const kind = (def && def.kind) || (km ? km[1] : '기말대비');
+  if (def && def.term) t.term = def.term;
   const rm = ptitle.match(/(\d+)\s*회/);
   const subj = (def && def.subject) || (grade + ' 수학');
   const range = (def && def.range) || '';
@@ -4241,6 +5910,7 @@ function examItemHtml(it, pts, essayNo) {
   const g = it.gen;
   let stem = String(g.stem || '');
   if (it.essay) stem = stem.replace(/<span style="color:#6d746c">\s*\[총 10점\]\s*<\/span>/, '');
+  stem = stem.replace(/\(([^()<>]{1,24})\)/g, function (m, inner) { return '(' + inner.replace(/ /g, '&nbsp;') + ')'; });
   let h = '<div class="qitem' + (it.essay ? ' essay' : '') + '">';
   if (it.essay) h += '<div class="essay-head">【논술형 ' + essayNo + '】</div>';
   h += '<div class="qhead"><span class="qn">' + it.n + '.</span>' +
@@ -4249,7 +5919,7 @@ function examItemHtml(it, pts, essayNo) {
   if (g.fig) h += '<div class="qfig">' + g.fig + '</div>';
   if (it.essay) {
     (g.subs || []).forEach(function (s, k) {
-      const nl = Math.max(3, Math.min(5, Math.round((s.pts || 3) * 0.9) + 1));
+      const nl = (s.pts <= 2 ? 3 : s.pts === 3 ? 5 : s.pts === 4 ? 6 : 7);
       h += '<div class="subq">(' + (k + 1) + ') ' + s.q + ' <span class="subp">[' + s.pts + '점]</span></div>' +
         '<div class="write-lines">' + new Array(nl).fill('<i></i>').join('') + '</div>';
     });
@@ -4270,7 +5940,8 @@ function examBodyHtml(items, sch, p, def) {
     const t = examTerm();
     const ptitle = String((def && def.title) || p.name || '');
     const km = ptitle.match(/(기말대비|중간대비|예습|총정리)/);
-    const kind = km ? km[1] : '기말대비';
+    const kind = (def && def.kind) || (km ? km[1] : '기말대비');
+    if (def && def.term) t.term = def.term;
     const num = essays.length ? (essays[0].it.n + '~' + essays[essays.length - 1].it.n + '번') : '';
     h += '<div class="essay-top"><span>' + t.year + '학년도 ' + t.term + ' ' + kind + ' 실전 모의고사 · 논술형</span>' +
       '<span>' + esc((def && def.grade) || p.grade || '') + ' · ' + num + '</span></div>';
@@ -4486,7 +6157,7 @@ function scanStudentPayload(txt) {
   if (r.student) { selectStudent(r.student); return true; }
   if (!r.name) return false;
   if (!confirm('명단에 없는 학생입니다.\n"' + r.name + '" 학생을 추가할까요?')) return false;
-  const s = { id: (r.id && !DB.students.some(x => x.id === r.id)) ? r.id : uid('st'), name: r.name, grade: '' };
+  const s = { id: (r.id && !DB.students.some(x => x.id === r.id)) ? r.id : uid('st'), name: r.name, grade: '', code: nextStuCode() };
   DB.students.push(s);
   saveDB(); renderNames(); renderBadgeList(); selectStudent(s);
   return true;
@@ -4497,9 +6168,9 @@ function badgeCardHtml(s) {
   return '<div class="badge">' +
     '<div class="l">' +
     '<div class="acad">매쓰온(MathON) · 위드유수학교습소</div>' +
+    '<div class="scode-big">' + esc(s.code || '') + '</div>' +
     '<div class="nm">' + esc(s.name) + '</div>' +
     '<div class="gr">' + esc(s.grade || '수학') + '</div>' +
-    '<div class="code">' + esc(stuPayload(s)) + '</div>' +
     '</div>' +
     '<div class="r">' + qr + '<div class="cap">' + esc(DB.settings.academy) + '</div></div>' +
     '</div>';
@@ -4511,7 +6182,7 @@ function printBadges(ids) {
   for (let i = 0; i < list.length; i += 8) pages.push(list.slice(i, i + 8));
   const html = pages.map(function (group, pi) {
     return '<div class="sheet badge-sheet">' + group.map(badgeCardHtml).join('') +
-      '<div class="badge-note" style="grid-column:1 / span 2">명찰 QR을 태블릿으로 찍으면 이름이 자동으로 선택됩니다 · ' +
+      '<div class="badge-note" style="grid-column:1 / span 2">QR을 찍거나 고유번호(' + esc((DB.students[0] && DB.students[0].code) || 'W001') + ' 처럼)를 입력하면 이름이 자동으로 선택됩니다 · ' +
       esc(DB.settings.academy) + '</div></div>';
   }).join('');
   $('#printArea').innerHTML = html;
@@ -4524,16 +6195,31 @@ function renderBadgeList() {
     box.innerHTML = '<div class="empty"><b>학생이 없습니다</b>1번 탭에서 이름을 추가하면 명찰을 만들 수 있습니다.</div>';
     return;
   }
+  ensureStuCodes();
   box.innerHTML = DB.students.map(function (s) {
     return '<div class="badge-row">' +
       '<span class="qr">' + QR.svg(stuPayload(s), { size: 44, level: 'M', quiet: 2 }) + '</span>' +
       '<span><span class="nm">' + esc(s.name) + '</span> <span class="gr">' + esc(s.grade || '') + '</span>' +
-      '<div class="gr" style="font-size:11px">' + esc(stuPayload(s)) + '</div></span>' +
+      '<div class="codeedit">번호 <input class="inp scode-inp" data-sc="' + s.id + '" value="' + esc(s.code || '') + '" maxlength="8" style="width:92px;padding:6px 8px;font-size:13px;font-weight:800;text-align:center">' +
+      '<span class="hint" style="margin:0 0 0 6px">' + esc(stuPayload(s)) + '</span></div></span>' +
       '<span class="act"><button class="btn" data-badge="' + s.id + '" style="padding:6px 10px;font-size:12.5px">명찰 인쇄</button></span>' +
       '</div>';
   }).join('');
   $$('[data-badge]', box).forEach(function (b) {
     b.addEventListener('click', function () { printBadges([b.dataset.badge]); });
+  });
+  $$('.scode-inp', box).forEach(function (inp) {
+    const apply = function () {
+      const s = DB.students.filter(function (x) { return x.id === inp.dataset.sc; })[0];
+      if (!s) return;
+      const c = normStuCode(inp.value);
+      if (!c) { inp.value = s.code || ''; toast('번호를 입력해 주세요.', true); return; }
+      const dup = DB.students.filter(function (x) { return x.id !== s.id && String(x.code || '').toUpperCase() === c; })[0];
+      if (dup) { inp.value = s.code || ''; toast('이미 ' + dup.name + ' 학생이 쓰는 번호입니다.', true); return; }
+      s.code = c; saveDB(); inp.value = c; renderNames(); renderBadgeList(); toast(s.name + ' → ' + c);
+    };
+    inp.addEventListener('change', apply);
+    inp.addEventListener('blur', function () { if (normStuCode(inp.value) !== (DB.students.filter(function (x) { return x.id === inp.dataset.sc; })[0] || {}).code) apply(); });
   });
 }
 
@@ -4758,6 +6444,9 @@ const OMR = {
   W: 180, top: 40, rowH: 7.2, bubR: 2.7, optGap: 10.8,
   colX: [24, 104], bottom: 16, fid: 8, fidC: 9.5
 };
+/* 학생 고유번호(W001) 마킹란 좌표 — 인쇄와 사진 인식이 같은 값을 씁니다 */
+const NUMB = { x0: 38, dx: 7.0, y0: 19.6, dy: 3.6, r: 1.55, digits: 3 };
+function numBubblePos(d, k) { return { x: NUMB.x0 + k * NUMB.dx, y: NUMB.y0 + d * NUMB.dy }; }
 function omrRows(count) { return Math.ceil(count / 2); }
 function omrHeight(count) { return OMR.top + omrRows(count) * OMR.rowH + OMR.bottom; }
 function omrBubble(count, i) {
@@ -4793,15 +6482,29 @@ function omrCardSvg(count, opt) {
     s.push('<rect x="' + (p[0] - OMR.fid / 2) + '" y="' + (p[1] - OMR.fid / 2) + '" width="' + OMR.fid + '" height="' + OMR.fid + '" fill="#000"/>');
   });
   /* 머리글 (모서리 표식과 겹치지 않게 안쪽 여백 확보) */
-  s.push('<text x="24" y="17" font-size="4.4" font-weight="700" fill="#000">위드유 답안카드</text>');
-  s.push('<text x="24" y="21.8" font-size="2.5" fill="#333">' + esc(DB.settings.academy) + ' · ①~⑤ 중 하나만 진하게 칠하세요</text>');
+  s.push('<text x="20" y="7.6" font-size="4.2" font-weight="700" fill="#000">위드유 답안카드</text>');
+  s.push('<text x="20" y="11.8" font-size="2.3" fill="#333">' + esc(DB.settings.academy) + ' · ①~⑤ 중 하나만 진하게 칠하세요</text>');
+  /* 학생 고유번호 마킹란: W 고정 + 숫자 3자리 */
+  s.push('<text x="20" y="15.4" font-size="2.4" font-weight="700" fill="#000">고유번호</text>');
+  s.push('<text x="31.5" y="16.2" font-size="5" font-weight="700" fill="#000" text-anchor="middle">W</text>');
+  for (let k = 0; k < 10; k++) {
+    s.push('<text x="' + numBubblePos(0, k).x + '" y="16.2" font-size="1.9" fill="#000" text-anchor="middle">' + k + '</text>');
+  }
+  for (let d = 0; d < NUMB.digits; d++) {
+    for (let k = 0; k < 10; k++) {
+      const pN = numBubblePos(d, k);
+      s.push('<circle cx="' + pN.x + '" cy="' + pN.y + '" r="' + NUMB.r + '" fill="#fff" stroke="#000" stroke-width="0.22"/>');
+    }
+  }
+  s.push('<text x="' + (NUMB.x0 + 9 * NUMB.dx + 4) + '" y="' + (NUMB.y0 + NUMB.dy + 1.2) + '" font-size="1.8" fill="#333">← 0~9 중</text>');
+  s.push('<text x="' + (NUMB.x0 + 9 * NUMB.dx + 4) + '" y="' + (NUMB.y0 + NUMB.dy * 2 + 1.2) + '" font-size="1.8" fill="#333">하나씩</text>');
   const name = opt.student ? opt.student.name : '';
-  s.push('<text x="24" y="28.6" font-size="3.6" font-weight="700" fill="#000">이름  ' + esc(name || '________________') + '</text>');
-  s.push('<text x="24" y="33.4" font-size="2.7" fill="#000">시험지  ' + esc(opt.paper ? (opt.paper.code + ' · ' + opt.paper.name) : '________________') + '</text>');
-  if (opt.student) s.push(qrPathIn(stuPayload(opt.student), 118, 6, 18));
-  if (opt.paper) s.push(qrPathIn(opt.paper.src === 'engine' ? qrPayload(opt.paper) : ('WY1|REG|' + opt.paper.code), 142, 6, 18));
-  s.push('<text x="127" y="26.4" font-size="1.9" fill="#333" text-anchor="middle">' + (opt.student ? '학생 QR' : '') + '</text>');
-  if (opt.paper) s.push('<text x="151" y="26.4" font-size="1.9" fill="#333" text-anchor="middle">시험지 QR</text>');
+  s.push('<text x="20" y="31.6" font-size="3.2" font-weight="700" fill="#000">이름  ' + esc(name || '________________') + '</text>');
+  s.push('<text x="20" y="35.4" font-size="2.4" fill="#000">시험지  ' + esc(opt.paper ? (opt.paper.code + ' · ' + opt.paper.name) : '________________') + '</text>');
+  if (opt.student) s.push(qrPathIn(stuPayload(opt.student), 132, 3, 15));
+  if (opt.paper) s.push(qrPathIn(opt.paper.src === 'engine' ? qrPayload(opt.paper) : ('WY1|REG|' + opt.paper.code), 152, 3, 15));
+  s.push('<text x="139.5" y="21.6" font-size="1.8" fill="#333" text-anchor="middle">' + (opt.student ? '학생 QR' : '') + '</text>');
+  if (opt.paper) s.push('<text x="159.5" y="21.6" font-size="1.8" fill="#333" text-anchor="middle">시험지 QR</text>');
   /* 보기 번호 머리글 */
   [0, 1].forEach(function (col) {
     for (let k = 0; k < 5; k++) {
@@ -4817,7 +6520,7 @@ function omrCardSvg(count, opt) {
       s.push('<text x="' + pts[k].x + '" y="' + (pts[k].y + 1) + '" font-size="2.5" fill="#a9a9a9" text-anchor="middle">' + CN[k] + '</text>');
     }
   }
-  s.push('<text x="24" y="' + (H - 2.6) + '" font-size="2.1" fill="#333">※ 고칠 때는 × 표시하고, 사진은 네 모서리 검은 표식이 모두 보이게 찍어 주세요.</text>');
+  s.push('<text x="24" y="' + (H - 2.6) + '" font-size="2.1" fill="#333">※ 고유번호 W칸을 칠하고, 고칠 때는 × 표시하며, 사진은 네 모서리 검은 표식이 모두 보이게 찍어 주세요.</text>');
   s.push('<text x="160" y="' + (H - 2.6) + '" font-size="2.1" fill="#333" text-anchor="end">' + esc(DB.settings.academy) + '</text>');
   s.push('</svg>');
   return s.join('');
@@ -5069,18 +6772,48 @@ function detectOMR(img, count) {
   });
   if (!best) return { ok: false, reason: '카드 위치를 계산하지 못했습니다. 다시 찍어 주세요.', canvas: g.canvas, thr: thr };
   const answers = best.sc.rows.map(function (r) { return r.ans; });
+  let num = null;
+  try { num = readStuNumber(best.H, gray, w, h); } catch (e) { num = null; }
   return {
-    ok: true, answers: answers, rows: best.sc.rows, H: best.H, count: count,
+    ok: true, answers: answers, rows: best.sc.rows, H: best.H, count: count, num: num,
     canvas: g.canvas, gw: w, gh: h, thr: thr, quality: best.sc.quality,
     cardArea: best.area / (w * h), outOfRange: best.sc.outOfRange
   };
 }
 
+/* 인쇄된 카드의 고유번호 마킹(0~9)을 읽습니다 */
+function readStuNumber(H, gray, w, h) {
+  const rows = [];
+  let ok = true;
+  for (let d = 0; d < NUMB.digits; d++) {
+    const vals = [];
+    for (let k = 0; k < 10; k++) {
+      const pN = numBubblePos(d, k);
+      const q1 = H.apply(pN.x, pN.y);
+      const q2 = H.apply(pN.x + NUMB.r, pN.y);
+      if (!isFinite(q1[0]) || !isFinite(q1[1])) { vals.push(255); continue; }
+      const rr = Math.max(1.0, Math.hypot(q2[0] - q1[0], q2[1] - q1[1]));
+      vals.push(meanDisk(gray, w, h, q1[0], q1[1], rr));
+    }
+    const dk = vals.map(function (v) { return 1 - v / 255; });
+    const med = median(dk);
+    let bi = -1, bv = -1;
+    dk.forEach(function (v, i) { if (v > bv) { bv = v; bi = i; } });
+    const delta = bv - med;
+    rows.push({ d: d, v: (delta < 0.16 || bv < 0.24) ? -1 : bi, delta: delta });
+    if (delta < 0.16 || bv < 0.24) ok = false;
+  }
+  const out = { ok: ok, rows: rows, value: ok ? ('W' + rows.map(function (r) { return r.v; }).join('')) : '' };
+  if (ok) out.student = findStudentByCode(out.value);
+  return out;
+}
+
 /* ------------------------------------------------- 5. OMR 확인 화면 */
 const OMRC = { img: null, res: null, count: 20, applied: false };
-function openOmr() {
-  if (!G.paper) { toast('먼저 학생과 시험지를 골라 주세요.', true); return; }
-  OMRC.count = Math.max(2, Math.min(30, G.paper.count));
+function openOmr(fromStart) {
+  fromStart = (fromStart === true);
+  if (!G.paper && !fromStart) { toast('먼저 학생과 시험지를 골라 주세요.', true); return; }
+  OMRC.count = G.paper ? Math.max(2, Math.min(30, G.paper.count)) : 18;
   OMRC.img = null; OMRC.res = null;
   const sel = $('#omrCount');
   if (!Array.prototype.some.call(sel.options, function (o) { return +o.value === OMRC.count; })) {
@@ -5091,7 +6824,9 @@ function openOmr() {
   $('#omrResult').innerHTML = '';
   $('#omrPreview').innerHTML = '<div class="shot-drop"><b>답안카드를 사진으로 찍어 주세요</b><span>인쇄한 카드의 검은 모서리 네 개가 모두 보이게, 그림자 없이 찍으면 가장 잘 읽힙니다.</span></div>';
   $('#omrApplyRow').style.display = 'none';
-  $('#omrNote').innerHTML = '<b>' + esc(G.student ? G.student.name : '학생') + '</b> · ' + esc(G.paper.name) + ' (' + OMRC.count + '문항) — 카드에 인쇄된 문항 수와 같아야 합니다.';
+  $('#omrNote').innerHTML = G.paper
+    ? '<b>' + esc(G.student ? G.student.name : '학생') + '</b> · ' + esc(G.paper.name) + ' (' + OMRC.count + '문항) — 카드에 인쇄된 문항 수와 같아야 합니다.<br><span style="font-size:12.5px">카드에 칠한 <b>고유번호(W001)</b>를 읽어 학생을 자동으로 찾습니다.</span>'
+    : '카드에 칠한 <b>고유번호(W001)</b>를 읽어 학생을 자동으로 찾습니다. 카드의 문항 수를 아래에서 고르세요.';
   $('#omrModal').classList.add('on');
 }
 function closeOmr() { $('#omrModal').classList.remove('on'); }
@@ -5138,11 +6873,16 @@ function renderOmrReview() {
   const marked = res.rows.filter(function (r) { return r.ans; }).length;
   const low = res.rows.filter(function (r) { return r.low; }).length;
   const blanks = res.rows.filter(function (r) { return !r.ans; }).length;
+  const num = res.num || null;
+  const numStu = num && num.ok ? (num.student || null) : null;
+  const numChip = num && num.ok
+    ? '<span class="tag ' + (numStu ? 'ok' : 'warn') + '">고유번호 ' + esc(num.value) + (numStu ? ' · ' + esc(numStu.name) : ' · 명단에 없음') + '</span>'
+    : '<span class="tag">고유번호 읽지 못함</span>';
   $('#omrPreview').innerHTML = '<div style="text-align:center"><canvas id="omrCanvas"></canvas>' +
     '<div class="omr-legend"><span><i style="background:#2f6b3f"></i>인식된 답</span><span><i style="background:rgba(0,0,0,.2)"></i>그 외</span></div></div>';
   drawOmrOverlay();
   $('#omrResult').innerHTML =
-    '<div class="omr-sum"><span class="tag ok">' + marked + '문항 인식</span>' +
+    '<div class="omr-sum">' + numChip + '<span class="tag ok">' + marked + '문항 인식</span>' +
     (low ? '<span class="tag warn">' + low + '문항 확인 필요</span>' : '') +
     (blanks ? '<span class="tag">' + blanks + '문항 비어 있음</span>' : '') +
     '<span class="tag" style="background:#f2f0e9;color:#6b7069">카드 인식률 ' + Math.round(Math.min(1, res.quality / 0.3) * 100) + '%</span></div>' +
@@ -5195,7 +6935,22 @@ function renderOmrGrid() {
 }
 function applyOmr() {
   if (!OMRC.res || !OMRC.res.ok) return;
-  if (!G.paper) { toast('시험지를 먼저 골라 주세요.', true); return; }
+  /* 카드의 고유번호로 학생 자동 선택 */
+  const num = OMRC.res.num;
+  let stu = null;
+  if (num && num.ok) stu = num.student || findStudentByCode(num.value);
+  if (stu) selectStudent(stu);
+  if (!G.paper) {
+    closeOmr();
+    if (stu) {
+      toast(stu.name + ' (' + stu.code + ') 학생 확인 · 시험지를 골라 주세요.');
+      setStep(2); renderPaperPicker();
+    } else {
+      toast('고유번호를 읽지 못했습니다. 이름을 골라 주세요.', true);
+      setStep(1);
+    }
+    return;
+  }
   const count = G.paper.count;
   const ans = new Array(count).fill(0);
   OMRC.res.answers.slice(0, Math.min(count, OMRC.res.answers.length)).forEach(function (a, i) { ans[i] = a || 0; });
@@ -5205,7 +6960,7 @@ function applyOmr() {
   $$('#ansGrid .arow').forEach(function (row, i) { if (lowN.indexOf(i + 1) >= 0) row.classList.add('low'); });
   closeOmr();
   const marked = ans.filter(function (a) { return a > 0; }).length;
-  toast(marked + '문항을 채웠습니다' + (lowN.length ? ' · ' + lowN.join(', ') + '번 확인 필요' : ''));
+  toast((stu ? stu.name + ' (' + stu.code + ') · ' : '') + marked + '문항을 채웠습니다' + (lowN.length ? ' · ' + lowN.join(', ') + '번 확인 필요' : ''));
   const note = $('#ansSub');
   if (note) note.innerHTML += ' <b style="color:#8a6a1f">사진 인식: ' + marked + '문항 채움' + (lowN.length ? ' · 확인 ' + lowN.join(', ') + '번' : '') + '</b>';
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5488,6 +7243,7 @@ function reportHtml(d, printMode) {
   h += '<div class="rpt-score"><div class="big">' + c.score + '<small>점</small></div><div class="aside">' +
     '<b>' + (c.wrong && c.wrong.length ? '틀린 문항 ' + c.wrong.length + '개 (' + c.wrong.join(', ') + '번)' : '틀린 문항 없음') + '</b>' +
     '<div>' + (d.prev ? '지난 시험 ' + d.prev.score + '점 → ' + (c.score >= d.prev.score ? '+' : '') + (c.score - d.prev.score) + '점' : '이번이 첫 기록입니다') + ' · 최근 ' + d.last5.length + '회 평균 ' + d.avg5 + '점</div>' +
+    (c.essayCnt ? '<div>서술형 ' + (c.essayEarned || 0) + ' / ' + (c.essayFull || 0) + '점' + (c.essayMissing ? ' (미입력 ' + c.essayMissing + '문항)' : '') + '</div>' : '') +
     (tags.length ? '<div class="rpt-tags">' + tags.join('') + '</div>' : '') +
     '</div></div>';
   h += '<div class="rpt-grid2">' +
@@ -5672,6 +7428,12 @@ function initV2() {
   const b1 = $('#btnScanStudent'); if (b1) b1.addEventListener('click', function () { openQR('student'); });
   const b2 = $('#btnPrintBadges'); if (b2) b2.addEventListener('click', function () { printBadges(); });
   const b3 = $('#btnAddStudent'); if (b3) b3.addEventListener('click', function () { setTimeout(renderBadgeList, 0); });
+  const bFC = $('#btnFindStuCode'); if (bFC) bFC.addEventListener('click', findStuByCodeInput);
+  const iFC = $('#stuCodeInput');
+  if (iFC) {
+    iFC.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); findStuByCodeInput(); } });
+    iFC.addEventListener('blur', function () { if (String(iFC.value).trim()) iFC.value = normStuCode(iFC.value); });
+  }
 
   /* QR 모달 (열기 버튼은 기존 초기화에서 이미 연결되어 있습니다) */
   const qm = $('#btnQrManual'); if (qm) qm.addEventListener('click', function () {
@@ -5682,7 +7444,7 @@ function initV2() {
       if (v && v.trim()) {
         const found = DB.students.filter(function (s) { return normName(s.name) === normName(v); })[0];
         if (found) selectStudent(found);
-        else { const s = { id: uid('st'), name: v.trim(), grade: '' }; DB.students.push(s); saveDB(); renderNames(); renderBadgeList(); selectStudent(s); }
+        else { const s = { id: uid('st'), name: v.trim(), grade: '', code: nextStuCode() }; DB.students.push(s); saveDB(); renderNames(); renderBadgeList(); selectStudent(s); }
       }
     } else {
       showTab(1); setStep(2); renderPaperPicker();
@@ -5758,7 +7520,9 @@ function initV2() {
   const t5 = $('#tabBtn-5'); if (t5) t5.addEventListener('click', renderReportTab);
 
   /* 사진 인식 진입 버튼 (채점 3단계) */
-  const asp = $('#btnAnsPhoto'); if (asp) asp.addEventListener('click', openOmr);
+  const asp = $('#btnAnsPhoto'); if (asp) asp.addEventListener('click', function () { openOmr(false); });
+  const aso = $('#btnScanOmrStart'); if (aso) aso.addEventListener('click', function () { openOmr(true); });
+  const bag = $('#btnOmrAgain'); if (bag && !bag.__bound) { bag.__bound = 1; bag.addEventListener('click', function () { OMRC.res = null; $('#omrResult').innerHTML = ''; $('#omrApplyRow').style.display = 'none'; }); }
 }
 function updateKeyWarn(code) {
   const box = $('#keyWarn');
@@ -5794,6 +7558,18 @@ function selfTestOmrSynthetic(count, deg) {
   [[OMR.fidC, OMR.fidC], [180 - OMR.fidC, OMR.fidC], [180 - OMR.fidC, Hmm - OMR.fidC], [OMR.fidC, Hmm - OMR.fidC]].forEach(function (p) {
     ctx.fillRect((p[0] - OMR.fid / 2) * scale, (p[1] - OMR.fid / 2) * scale, OMR.fid * scale, OMR.fid * scale);
   });
+  /* 고유번호 마킹 (W + 3자리) */
+  const numDigits = [0, 1, 2];
+  for (let d = 0; d < NUMB.digits; d++) {
+    for (let k = 0; k < 10; k++) {
+      const pN = numBubblePos(d, k);
+      ctx.beginPath(); ctx.arc(pN.x * scale, pN.y * scale, NUMB.r * scale, 0, Math.PI * 2);
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
+    }
+    const pN2 = numBubblePos(d, numDigits[d]);
+    ctx.beginPath(); ctx.arc(pN2.x * scale, pN2.y * scale, NUMB.r * 0.8 * scale, 0, Math.PI * 2);
+    ctx.fillStyle = '#111'; ctx.fill();
+  }
   const expect = [];
   for (let i = 0; i < count; i++) {
     const pts = omrBubble(count, i);
@@ -5822,7 +7598,7 @@ function selfTestOmrSynthetic(count, deg) {
   if (!res.ok) return { match: -1, reason: res.reason };
   let m = 0; const bad = [];
   res.answers.forEach(function (a, i) { if (a === expect[i]) m++; else bad.push((i + 1) + ':' + a + '/' + expect[i]); });
-  return { match: m, total: count, bad: bad, quality: res.quality };
+  return { match: m, total: count, bad: bad, quality: res.quality, num: (res.num || null) };
 }
 function selfTestV2() {
   const out = [];
@@ -5841,7 +7617,7 @@ function selfTestV2() {
     ok('OMR 두 단 배열', b10[0].x > b0[0].x && Math.abs(b10[0].y - b0[0].y) < 0.01, '2단 x ' + b0[0].x + '/' + b10[0].x);
     const svg = omrCardSvg(cnt, { student: s, paper: { code: 'WY-M1-05', name: '중1 기말실전 5회', src: 'manual', count: 18 } });
     const circles = (svg.match(/<circle/g) || []).length;
-    ok('OMR 동그라미 수', circles === cnt * 5, circles + '개');
+    ok('OMR 동그라미 수', circles === cnt * 5 + NUMB.digits * 10, circles + '개');
     ok('OMR 모서리 표식', (svg.match(/<rect[^>]*fill="#000"/g) || []).length >= 4);
     ok('OMR QR 포함', svg.indexOf('시험지 QR') > 0 && svg.indexOf('학생 QR') > 0);
 
@@ -5849,6 +7625,8 @@ function selfTestV2() {
     ok('사진 인식(정면 합성카드)', r1.match >= cnt - 1, r1.match + '/' + cnt + (r1.bad && r1.bad.length ? ' · ' + r1.bad.join(',') : ''));
     const r2 = selfTestOmrSynthetic(cnt, 6);
     ok('사진 인식(6도 기울임)', r2.match >= cnt - 2, r2.match + '/' + cnt + (r2.bad && r2.bad.length ? ' · ' + r2.bad.join(',') : ''));
+    ok('카드 고유번호 인식 W012', r1.num && r1.num.ok && r1.num.value === 'W012', r1.num ? (r1.num.ok ? r1.num.value : '실패 ' + JSON.stringify(r1.num.rows.map(function (x) { return x.v; }))) : '없음');
+    ok('고유번호 코드 변환', padStuCode(7) === 'W007' && normStuCode('wy-12') === 'W012' && normStuCode('3') === 'W003');
 
     /* 리포트 */
     const st = { id: 'st_syn', name: '테스트학생', grade: '중1' };
@@ -5879,6 +7657,21 @@ function selfTestV2() {
 /* =========================================================================
    초기화
    ========================================================================= */
+function findStuByCodeInput() {
+  const box = $('#stuCodeInput');
+  if (!box) return;
+  const v = box.value;
+  if (!String(v).trim()) { toast('학생 번호를 입력해 주세요. (예: W001)', true); return; }
+  const s = findStudentByCode(v);
+  if (!s) {
+    toast('그 번호의 학생이 없습니다: ' + String(v).trim() + ' · 4번 기록·관리에서 번호를 확인하세요.', true);
+    return;
+  }
+  selectStudent(s);
+  box.value = '';
+  toast(s.name + ' (' + s.code + ') 선택');
+  setTimeout(function () { if (G.student && G.student.id === s.id) { setStep(2); renderPaperPicker(); } }, 260);
+}
 function initTabs() {
   $$('.tab').forEach(function (b) { b.addEventListener('click', function () { showTab(+b.dataset.tab); }); });
 }
