@@ -229,7 +229,6 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 .exam-body .qfig svg{max-width:44mm}
 .exam-body .qfig svg text{font-size:13px}
 .exam-body.essay-block{column-fill:balance}
-.exam-body.bal-last{column-fill:balance}
 .essay-top{break-before:page;break-after:avoid;border-bottom:1.3pt solid #000;padding-bottom:1mm;margin-bottom:4.5mm;font-size:8.8pt;font-weight:700;display:flex;justify-content:space-between;letter-spacing:.02em}
 .essay-block .qfig svg{max-width:50mm}
 .essay-block .qfig svg text{font-size:13.5px}
@@ -5933,10 +5932,10 @@ function examItemHtml(it, pts, essayNo) {
   h += '</div>';
   return h;
 }
-function examBodyHtml(items, sch, p, def, foot) {
+function examBodyHtml(items, sch, p, def) {
   const choice = [], essays = [];
   items.forEach(function (it, i) { (it.essay ? essays : choice).push({ it: it, i: i }); });
-  let h = '<div class="exam-body' + (essays.length ? ' bal-last' : '') + '">' + choice.map(function (r) { return examItemHtml(r.it, sch.list[r.i], 0); }).join('') + '</div>';
+  let h = '<div class="exam-body">' + choice.map(function (r) { return examItemHtml(r.it, sch.list[r.i], 0); }).join('') + '</div>';
   if (essays.length) {
     const t = examTerm();
     const ptitle = String((def && def.title) || p.name || '');
@@ -5953,15 +5952,10 @@ function examBodyHtml(items, sch, p, def, foot) {
 function examSheetHtml(p, items) {
   const def = paperByCode(p.defCode || p.code);
   const sch = examScheme(items);
-  const hasEssay = items.some(function (it) { return it.essay; });
-  const foot = '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · ' + esc((def && def.title) || p.name) + ' · ' + sch.count + '문항/' + sch.total + '점</span><span>' + esc(p.code) + '</span></div>';
   let h = '<div class="sheet exam">';
   h += examHeaderHtml(p, def, sch);
-  h += examBodyHtml(items, sch, p, def, foot);
-  /* 논술형이 있을 때만 바닥글을 붙인다.
-     논술형이 없는 한 쪽짜리 시험지에서는 2단 본문이 쪽 높이를 다 차지해
-     바닥글이 다음 쪽으로 넘어가 빈 종이가 한 장 더 나온다. */
-  if (hasEssay) h += foot;
+  h += examBodyHtml(items, sch, p, def);
+  h += '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · ' + esc((def && def.title) || p.name) + ' · ' + sch.count + '문항/' + sch.total + '점</span><span>' + esc(p.code) + '</span></div>';
   h += '</div>';
   return h;
 }
