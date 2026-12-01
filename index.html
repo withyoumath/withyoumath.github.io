@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="위드유 수학 교습소의 체험형 수학 도구 — 도형·그래프 생성기, 수식 과녁 맞추기, 구구단·암산 타임어택. 설치 없이 눌러서 바로 씁니다.">
+<meta name="theme-color" content="#f7f5ee">
+<title>위드유 수학 교습소 · 체험형 수학 도구</title>
+<style>
+:root{
+  --forest:#2a5c45;
+  --forest-dark:#1f4633;
+  --forest-soft:#eaf0eb;
+  --forest-line:#cfdcd3;
+  --ivory:#f7f5ee;
+  --paper:#ffffff;
+  --ink:#2b2b2b;
+  --ink-soft:#5d6a62;
+  --muted:#8a938c;
+  --line:#e4e0d4;
+  --ochre:#9a6b35;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(43,43,43,.04), 0 10px 30px rgba(43,43,43,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(900px 460px at 50% -6%, #ffffff 0%, rgba(255,255,255,0) 60%),
+    radial-gradient(700px 380px at 108% 104%, #eaf1e9 0%, rgba(234,241,233,0) 70%),
+    var(--ivory);
+  color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","NanumGothic",system-ui,-apple-system,sans-serif;
+  font-size:17px;
+  line-height:1.75;
+  -webkit-text-size-adjust:100%;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:880px;margin:0 auto;padding:44px 20px 60px}
+
+header.site{padding:0 2px 30px;border-bottom:2px solid var(--line)}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{
+  width:56px;height:56px;flex:0 0 56px;border-radius:16px;
+  background:var(--forest);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:26px;font-weight:700;letter-spacing:-1px;
+  box-shadow:0 6px 16px rgba(42,92,69,.22);
+}
+h1{
+  margin:0;font-size:26px;line-height:1.35;font-weight:800;
+  letter-spacing:-.6px;color:var(--forest-dark);
+}
+.sub{margin:6px 0 0;font-size:16px;color:var(--ink-soft);letter-spacing:-.2px}
+.lead{
+  margin:26px 2px 0;font-size:18px;line-height:1.9;color:#3c453f;
+}
+.lead b{color:var(--forest-dark)}
+
+h2.sec{
+  margin:44px 2px 16px;font-size:19px;font-weight:800;letter-spacing:-.4px;
+  color:var(--forest-dark);display:flex;align-items:center;gap:9px;
+}
+h2.sec::before{
+  content:"";width:7px;height:7px;border-radius:50%;background:var(--ochre);flex:0 0 7px;
+}
+
+.cards{display:grid;gap:16px}
+.card{
+  display:block;background:var(--paper);border:1px solid var(--line);
+  border-radius:var(--radius);padding:24px 24px 22px;box-shadow:var(--shadow);
+  transition:transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.card:hover,.card:focus-visible{
+  transform:translateY(-2px);
+  border-color:var(--forest-line);
+  box-shadow:0 2px 4px rgba(43,43,43,.05), 0 16px 36px rgba(42,92,69,.13);
+  outline:none;
+}
+.card:active{transform:translateY(0)}
+.card-top{display:flex;align-items:flex-start;gap:16px}
+.ico{
+  width:52px;height:52px;flex:0 0 52px;border-radius:14px;
+  background:var(--forest-soft);border:1px solid var(--forest-line);
+  display:flex;align-items:center;justify-content:center;font-size:25px;
+}
+.card h3{margin:0;font-size:21px;line-height:1.4;font-weight:800;letter-spacing:-.4px;color:#222b26}
+.card p{margin:8px 0 0;font-size:16px;line-height:1.85;color:var(--ink-soft)}
+.card .go{
+  margin-top:16px;display:inline-flex;align-items:center;gap:7px;
+  font-size:16px;font-weight:700;color:var(--forest);letter-spacing:-.2px;
+}
+.card .go::after{content:"→";font-size:17px;transition:transform .16s ease}
+.card:hover .go::after{transform:translateX(3px)}
+
+.note{
+  margin-top:34px;padding:22px 24px;border-radius:16px;
+  background:#fdfaf2;border:1px solid #ece3cd;
+  font-size:16px;line-height:1.9;color:#5a5344;
+}
+.note b{color:#7d5f2f}
+
+footer{
+  margin-top:40px;padding-top:24px;border-top:2px solid var(--line);
+  font-size:15px;line-height:1.9;color:var(--muted);
+}
+footer strong{color:var(--ink-soft);font-weight:700}
+
+@media (max-width:520px){
+  .wrap{padding:32px 16px 48px}
+  h1{font-size:22px}
+  .lead{font-size:17px}
+  .card{padding:20px 18px 18px}
+  .card h3{font-size:19px}
+  .ico{width:46px;height:46px;flex-basis:46px;font-size:22px;border-radius:13px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">수</div>
+      <div>
+        <h1>위드유 수학 교습소 · 체험형 수학 도구</h1>
+        <p class="sub">설치 없이, 누르면 바로 열리는 수학 도구</p>
+      </div>
+    </div>
+  </header>
+
+  <p class="lead">
+    학생들이 <b>다운로드 없이 링크만 누르면 바로</b> 쓸 수 있는 도구입니다.
+    스마트폰·태블릿·PC 어디서나 똑같이 열리고, 저장한 그림은 카톡이나 밴드로 그대로 보낼 수 있어요.
+  </p>
+
+  <h2 class="sec">지금 바로 쓸 수 있는 도구</h2>
+
+  <div class="cards">
+
+    <a class="card" href="shape-graph.html">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">📐</div>
+        <div>
+          <h3>수학 도형·그래프 생성기</h3>
+          <p>
+            함수 그래프를 정확한 수치로 그리고, 평면도형·입체도형과 전개도까지 한 화면에서 만듭니다.
+            안쪽이 파인 원뿔·원기둥, 16종 수학 기호 키패드, 5단계 작도 시뮬레이션을 담았고
+            그림은 PNG·SVG로 저장할 수 있습니다.
+          </p>
+          <span class="go">도형·그래프 열기</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="formula-target.html">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">🎯</div>
+        <div>
+          <h3>수식 과녁 맞추기</h3>
+          <p>
+            수식을 코드처럼 입력해 로켓을 날리고 과녁을 맞히는 수학 코딩 게임입니다.
+            식을 세우고 고치는 과정에서 계산 원리가 자연스럽게 몸에 붙습니다.
+          </p>
+          <span class="go">과녁 게임 열기</span>
+        </div>
+      </div>
+    </a>
+
+    <a class="card" href="mental-math.html">
+      <div class="card-top">
+        <div class="ico" aria-hidden="true">⏱️</div>
+        <div>
+          <h3>구구단·암산 타임어택</h3>
+          <p>
+            60초 동안 구구단과 암산 문제를 얼마나 빠르고 정확하게 푸는지 겨루는 게임입니다.
+            하루 한 판이면 계산 속도가 눈에 띄게 달라집니다.
+          </p>
+          <span class="go">타임어택 열기</span>
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <div class="note">
+    <b>이용 안내</b><br>
+    모두 브라우저 안에서만 움직이는 도구라 회원가입도, 앱 설치도 필요 없습니다.
+    휴대폰에서는 화면을 세로로 들고 쓰면 가장 편하고, 점수 기록은 그 기기에만 저장됩니다.
+    태블릿이나 PC에서 쓰려면 주소를 즐겨찾기에 넣어 두세요.
+  </div>
+
+  <footer>
+    <strong>위드유 수학 교습소</strong> · 경기 화성시 새솔동<br>
+    이곳의 도구는 위드유 수학 교습소 학생들의 학습을 위해 만든 자료입니다.
+  </footer>
+
+</div>
+</body>
+</html>
