@@ -599,8 +599,25 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <select class="inp" id="resultPick" style="max-width:520px"></select>
         <button class="btn primary" id="btnBuildWrong">유사문제지 만들기</button>
         <button class="btn" id="btnPrintWrong">프린터로 출력 / PDF</button>
+        <button class="btn" id="btnAddExtWrong">다른 문제집·시험지 오답 추가</button>
       </div>
       <p class="hint">틀린 문항의 <b>단원·유형</b>을 확인하고, 필요하면 유형만 바꿔 주세요. 같은 유형의 쌍둥이 문제가 새 숫자로 만들어집니다.</p>
+    </div>
+    <div class="card" id="extWrongCard" style="display:none;border-color:#cfdbc9;background:#fbfcf9">
+      <h2 class="h" style="font-size:15px">다른 문제집·시험지 오답 추가 <span class="sub">채점 없이 오답만 쌓기</span></h2>
+      <div class="row" style="margin-top:12px;align-items:flex-end">
+        <div><label class="lab">학생</label><select class="inp" id="extStudent" style="min-width:190px"></select></div>
+        <div><label class="lab">학년</label><select class="inp" id="extGrade" style="width:112px"></select></div>
+        <div style="flex:1;min-width:220px"><label class="lab">문제집·시험지 이름</label><input class="inp" id="extBook" placeholder="예: 개념원리 중1-2"></div>
+      </div>
+      <div class="row" style="margin-top:10px;align-items:flex-end">
+        <div style="flex:1;min-width:200px"><label class="lab">페이지·번호 메모</label><input class="inp" id="extMemo" placeholder="예: p.42 3번"></div>
+        <div><label class="lab">틀린 문항 수</label><input class="inp" id="extCount" type="number" inputmode="numeric" min="1" max="30" value="1" style="width:112px;text-align:center"></div>
+        <div style="flex:1;min-width:240px"><label class="lab">단원·유형 (유사문제용)</label><select class="inp" id="extType"></select></div>
+        <button class="btn primary" id="btnExtSave">추가</button>
+        <button class="btn" id="btnExtCancel">닫기</button>
+      </div>
+      <p class="hint">점수 없이 <b>오답만</b> 기록합니다. 유형을 고르면 같은 유형의 <b>유사문제지</b>를 만들 수 있고, 5번 탭 리포트의 <b>누적 약점 단원</b>에도 함께 반영됩니다.</p>
     </div>
     <div class="card" id="wrongTypesCard" style="display:none">
       <h2 class="h" style="font-size:15px">틀린 문항 · 유형 지정</h2>
@@ -5568,20 +5585,29 @@ function renderResultPick() {
     sel.innerHTML = '<option>채점 기록이 없습니다</option>';
     return;
   }
-  sel.innerHTML = DB.results.slice(0, 40).map(function (r) {
-    return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.studentName) + ' · ' + esc(r.paperName) + ' · ' + r.score + '점 (틀린 ' + r.wrong.length + ')</option>';
+  sel.innerHTML = DB.results.slice(0, 60).map(function (r) {
+    const tail = r.manual ? (' · 외부 오답 ' + r.wrong.length + '문항') : (' · ' + r.score + '점 (틀린 ' + r.wrong.length + ')');
+    return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.studentName) + ' · ' + esc(r.paperName) + tail + '</option>';
   }).join('');
   if (W.result) sel.value = W.result.id;
   else W.result = DB.results[0];
+}
+/* 오답 문항의 유형: 결과에 저장된 유형(res.types)을 먼저 보고, 없으면 시험지 정답표의 유형을 씁니다 */
+function wrongTypeOf(res, n) {
+  let t = (res && res.types && res.types[n - 1]) || null;
+  if (!t) {
+    const paper = ensurePaper(res.paperCode);
+    t = (paper && paper.types && paper.types[n - 1]) || null;
+  }
+  return (t && TYPES[t]) ? t : null;
 }
 function ensureTwins() {
   if (!W.result) return null;
   if (W.twins) return W.twins;
   const res = W.result;
-  const paper = ensurePaper(res.paperCode);
   const out = [];
   res.wrong.forEach(function (n) {
-    const typeKey = paper && paper.types ? paper.types[n - 1] : (res.types ? res.types[n - 1] : null);
+    const typeKey = wrongTypeOf(res, n);
     if (!typeKey || !TYPES[typeKey]) return;
     const T = TYPES[typeKey];
     let g;
@@ -5607,6 +5633,59 @@ function typeSelectHtml(selected) {
   return html;
 }
 
+/* ---- 다른 문제집·시험지 오답 직접 추가 ---- */
+function openExtWrong() {
+  const card = $('#extWrongCard');
+  if (!card) return;
+  const sel = $('#extStudent');
+  sel.innerHTML = DB.students.length ? DB.students.map(function (s) {
+    return '<option value="' + s.id + '">' + esc(s.name) + (s.grade ? ' (' + esc(s.grade) + ')' : '') + ' · ' + esc(s.code || '') + '</option>';
+  }).join('') : '<option value="">학생 없음</option>';
+  if (G.student && DB.students.some(function (s) { return s.id === G.student.id; })) sel.value = G.student.id;
+  $('#extGrade').innerHTML = '<option value="">학년</option>' + gradeOptionsHtml('');
+  const st = DB.students.filter(function (s) { return s.id === sel.value; })[0];
+  if (st && st.grade) $('#extGrade').value = st.grade;
+  $('#extType').innerHTML = '<option value="">— 유형 선택 (나중에 골라도 됩니다) —</option>' + typeSelectHtml('').replace('<option value="">— 유형 선택 —</option>', '');
+  card.style.display = '';
+  const bk = $('#extBook'); if (bk) bk.focus();
+}
+function saveExtWrong() {
+  const st = DB.students.filter(function (s) { return s.id === $('#extStudent').value; })[0];
+  if (!st) { toast('학생을 골라 주세요.', true); return; }
+  const book = $('#extBook').value.trim();
+  if (!book) { toast('문제집·시험지 이름을 적어 주세요.', true); return; }
+  const memo = $('#extMemo').value.trim();
+  let n = parseInt($('#extCount').value, 10);
+  if (!(n >= 1)) n = 1;
+  if (n > 30) n = 30;
+  const typeKey = $('#extType').value || '';
+  const T = (typeKey && TYPES[typeKey]) ? TYPES[typeKey] : null;
+  const grade = $('#extGrade').value || st.grade || '';
+  const types = [], units = [], wrong = [];
+  for (let i = 0; i < n; i++) { types.push(T ? typeKey : null); units.push(T ? T.unit : null); wrong.push(i + 1); }
+  const rec = {
+    id: uid('r'), at: nowStamp(), ts: Date.now(), manual: true,
+    studentId: st.id, studentName: st.name, grade: grade,
+    paperCode: 'EXT-' + Date.now().toString(36).toUpperCase().slice(-6),
+    paperName: book + (memo ? ' · ' + memo : ''),
+    book: book, memo: memo,
+    count: n, graded: n, correct: 0, score: 0,
+    answers: [], keys: [], wrong: wrong, types: types, units: units,
+    hw: { made: 0, at: '', count: 0, done: false, doneAt: '' }
+  };
+  DB.results.unshift(rec);
+  saveDB();
+  W.result = rec; W.twins = null;
+  $('#extBook').value = ''; $('#extMemo').value = ''; $('#extCount').value = 1;
+  $('#extWrongCard').style.display = 'none';
+  renderResultPick();
+  const pick = $('#resultPick'); if (pick) pick.value = rec.id;
+  renderWrongPanel();
+  renderWrongPreview(W.twins || ensureTwins() || [], rec);
+  renderRecords();
+  toast(st.name + ' · ' + book + ' 오답 ' + n + '문항을 추가했습니다.');
+}
+
 function renderWrongPanel() {
   const res = W.result;
   if (!res) {
@@ -5614,7 +5693,6 @@ function renderWrongPanel() {
     $('#wrongPreviewWrap').innerHTML = '<div class="empty"><b>채점 기록이 없습니다</b>1번 탭에서 먼저 채점해 주세요.</div>';
     return;
   }
-  const paper = ensurePaper(res.paperCode);
   const card = $('#wrongTypesCard');
   const list = $('#wrongTypeList');
   card.style.display = '';
@@ -5623,10 +5701,12 @@ function renderWrongPanel() {
     return;
   }
   list.innerHTML = res.wrong.map(function (n) {
-    const typeKey = paper && paper.types ? paper.types[n - 1] : (res.types ? res.types[n - 1] : null);
+    const typeKey = wrongTypeOf(res, n);
+    const left = res.manual
+      ? '<span style="min-width:190px;font-size:13.5px">' + esc(res.book || res.paperName) + (res.memo ? ' · ' + esc(res.memo) : '') + '</span>'
+      : '<span style="min-width:190px;font-size:13.5px">내 답 ' + (res.answers[n - 1] ? CN[res.answers[n - 1] - 1] : '–') + ' → 정답 ' + CN[(res.keys[n - 1] || 1) - 1] + '</span>';
     return '<div class="row" style="gap:12px;align-items:center">' +
-      '<span class="tag bad">' + n + '번</span>' +
-      '<span style="min-width:190px;font-size:13.5px">내 답 ' + (res.answers[n - 1] ? CN[res.answers[n - 1] - 1] : '–') + ' → 정답 ' + CN[(res.keys[n - 1] || 1) - 1] + '</span>' +
+      '<span class="tag bad">' + n + '번</span>' + left +
       '<select class="inp" data-wn="' + n + '" style="max-width:420px;padding:8px 10px">' + typeSelectHtml(typeKey) + '</select>' +
       '</div>';
   }).join('');
@@ -5634,14 +5714,21 @@ function renderWrongPanel() {
     sel.addEventListener('change', function () {
       const n = +sel.dataset.wn;
       const p = ensurePaper(res.paperCode);
-      if (!p) return;
-      p.types = p.types || new Array(p.count).fill(null);
-      p.units = p.units || new Array(p.count).fill(null);
-      p.types[n - 1] = sel.value || null;
-      p.units[n - 1] = sel.value && TYPES[sel.value] ? TYPES[sel.value].unit : null;
-      p.updatedAt = todayISO();
+      if (!p && !res.manual) return;
+      if (!res.types) res.types = new Array(res.count || res.wrong.length).fill(null);
+      if (!res.units) res.units = new Array(res.count || res.wrong.length).fill(null);
+      res.types[n - 1] = sel.value || null;
+      res.units[n - 1] = sel.value && TYPES[sel.value] ? TYPES[sel.value].unit : null;
+      if (p) {
+        p.types = p.types || new Array(p.count).fill(null);
+        p.units = p.units || new Array(p.count).fill(null);
+        p.types[n - 1] = sel.value || null;
+        p.units[n - 1] = sel.value && TYPES[sel.value] ? TYPES[sel.value].unit : null;
+        p.updatedAt = todayISO();
+      }
       saveDB();
       W.twins = null;
+      renderWrongPreview(W.twins || ensureTwins() || [], res);
       toast(n + '번 유형을 ' + (sel.value ? TYPES[sel.value].label : '지움') + '(으)로 저장했습니다.');
     });
   });
@@ -5668,7 +5755,25 @@ function renderWrongPreview(twins, res) {
 function wrongSheetHtml(res, twins) {
   const paper = ensurePaper(res.paperCode) || { name: res.paperName, code: res.paperCode, grade: res.grade };
   let h = '';
-  /* --- 1장: 오답 노트 --- */
+  /* --- 1장: 오답 노트 (다른 문제집 오답은 출처·메모 중심) --- */
+  if (res.manual) {
+    h += '<div class="sheet">';
+    h += sheetHead('오답 노트', res.studentName + ' · ' + (res.book || paper.name || ''), String(res.at || '').slice(0, 10));
+    h += '<div class="sh-meta"><div><span>학생</span>' + esc(res.studentName) + '</div>' +
+      '<div><span>교재</span>' + esc(res.book || res.paperName) + '</div>' +
+      '<div><span>메모</span>' + esc(res.memo || '-') + '</div>' +
+      '<div><span>오답</span>' + res.wrong.length + '문항</div></div>';
+    h += '<p class="sh-note">틀린 문제를 <b>다시 풀기 전에</b> 스스로 설명해 보세요. 아래 칸에 "왜 틀렸는지"를 한 줄로 적으면 같은 실수를 막을 수 있습니다.</p>';
+    res.wrong.forEach(function (n) {
+      const unit = (res.units && res.units[n - 1]) || '';
+      const tk = wrongTypeOf(res, n);
+      const label = tk ? TYPES[tk].label : '';
+      h += '<div class="wrong-note"><div class="t">' + n + '번' + (unit ? ' <span style="font-weight:600;font-size:9.5pt">· ' + esc(unit) + '</span>' : '') + (label ? ' <span style="font-weight:600;font-size:9.5pt">· ' + esc(label) + '</span>' : '') + '</div>' +
+        '<div class="l"><b>문제</b> ' + esc(res.book || '') + (res.memo ? ' ' + esc(res.memo) : '') + (res.wrong.length > 1 ? ' (' + n + ')' : '') + '</div>' +
+        '<div class="l"><b>틀린 까닭</b></div><div class="write-lines"><i></i><i></i></div></div>';
+    });
+    h += '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · 오답 노트</span><span>' + esc(res.paperCode) + ' · ' + fmtDate(res.at) + '</span></div></div>';
+  } else {
   h += '<div class="sheet">';
   h += sheetHead('오답 노트', res.studentName + ' · ' + (paper.name || ''), res.at.slice(0, 10));
   h += '<div class="sh-meta"><div><span>학생</span>' + esc(res.studentName) + '</div>' +
@@ -5686,6 +5791,7 @@ function wrongSheetHtml(res, twins) {
   });
   if (!res.wrong.length) h += '<p>틀린 문항이 없습니다.</p>';
   h += '<div class="sh-foot"><span>' + esc(DB.settings.academy) + ' · 오답 노트</span><span>' + esc(res.paperCode) + ' · ' + fmtDate(res.at) + '</span></div></div>';
+  }
 
   /* --- 2장: 유사문제 --- */
   if (twins && twins.length) {
@@ -6052,15 +6158,16 @@ function printGeneratedPaper(p, items) {
    ========================================================================= */
 function renderRecords() {
   const list = DB.results;
+  const scored = list.filter(function (r) { return !r.manual; });
   $('#statAll').textContent = list.length + '건';
-  const avg = list.length ? Math.round(list.reduce((a, b) => a + b.score, 0) / list.length) : 0;
-  $('#statAvg').textContent = list.length ? avg + '점' : '-';
+  const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.score, 0) / scored.length) : 0;
+  $('#statAvg').textContent = scored.length ? avg + '점' : '-';
 
   $('#recordTable').innerHTML = '<thead><tr><th>일시</th><th>학생</th><th>시험지</th><th class="r">점수</th><th>틀린 문항</th><th></th></tr></thead><tbody>' +
     (list.length ? list.map(function (r) {
       return '<tr><td style="white-space:nowrap">' + esc(r.at) + '</td><td><b>' + esc(r.studentName) + '</b></td>' +
         '<td>' + esc(r.paperName) + '<div style="font-size:11.5px;color:var(--muted)">' + esc(r.paperCode) + '</div></td>' +
-        '<td class="r"><b>' + r.score + '</b></td><td>' + (r.wrong.join(', ') || '-') + '</td>' +
+        '<td class="r"><b>' + (r.manual ? '오답' : r.score) + '</b></td><td>' + (r.manual ? (esc(r.book || '') + ' · ' + r.wrong.length + '문항') : (r.wrong.join(', ') || '-')) + '</td>' +
         '<td class="r"><button class="btn" data-wrong="' + r.id + '" style="padding:5px 9px;font-size:12px">오답지</button> ' +
         '<button class="btn" data-rdel="' + r.id + '" style="padding:5px 9px;font-size:12px;color:#8d3b30">삭제</button></td></tr>';
     }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">아직 채점 기록이 없습니다.</td></tr>') + '</tbody>';
@@ -6084,7 +6191,7 @@ function renderRecords() {
   list.forEach(function (r) {
     const k = r.studentName;
     byStu[k] = byStu[k] || { n: 0, sum: 0, best: 0, last: '', weak: {} };
-    byStu[k].n++; byStu[k].sum += r.score; byStu[k].best = Math.max(byStu[k].best, r.score);
+    if (!r.manual) { byStu[k].n++; byStu[k].sum += r.score; byStu[k].best = Math.max(byStu[k].best, r.score); }
     if (r.at > byStu[k].last) byStu[k].last = r.at;
     r.wrong.forEach(function (n) {
       const u = (r.units && r.units[n - 1]) || '단원 미지정';
@@ -7210,6 +7317,15 @@ function studentHistory(student) {
 function unitStats(results) {
   const m = {};
   results.forEach(function (r) {
+    if (r && r.manual) { /* 다른 문제집 오답: 문항 수만큼 그 단원 오답으로 셉니다 */
+      (r.units || []).forEach(function (u0, i) {
+        if (i >= (r.count || r.wrong.length)) return;
+        const u = u0 || '단원 미지정';
+        m[u] = m[u] || { unit: u, t: 0, c: 0, wrong: 0 };
+        m[u].t++; m[u].wrong++;
+      });
+      return;
+    }
     (r.answers || []).forEach(function (a, i) {
       if (!r.keys || !r.keys[i]) return;
       const u = (r.units && r.units[i]) || '단원 미지정';
@@ -7225,7 +7341,8 @@ function unitStats(results) {
   });
 }
 function buildReportData(student, res) {
-  const hist = studentHistory(student);
+  const all = studentHistory(student);
+  const hist = all.filter(function (r) { return !r.manual; });
   if (!hist.length && !res) return null;
   let idx = res ? hist.map(function (r) { return r.id; }).indexOf(res.id) : hist.length - 1;
   if (idx < 0) idx = hist.length - 1;
@@ -7238,14 +7355,15 @@ function buildReportData(student, res) {
   const named = units.filter(function (u) { return u.unit !== '단원 미지정'; });
   const strong = named.slice().sort(function (a, b) { return (b.pct - a.pct) || (b.c - a.c); })[0] || null;
   const weak = named.slice().sort(function (a, b) { return (a.pct - b.pct) || (b.wrong - a.wrong); })[0] || null;
-  const cum = unitStats(hist.slice(Math.max(0, idx - 4), idx + 1))
+  const cum = unitStats(all.slice(Math.max(0, all.length - 8), all.length))
     .filter(function (u) { return u.unit !== '단원 미지정' && u.wrong > 0; })
     .sort(function (a, b) { return b.wrong - a.wrong; }).slice(0, 3);
   const blanks = (cur.answers || []).filter(function (a, i) { return cur.keys && cur.keys[i] && !a; }).length;
   return {
     student: student, cur: cur, prev: prev, hist: hist, idx: idx, last5: last5,
     avg5: avg5, units: units, strong: strong, weak: weak, cum: cum, blanks: blanks,
-    hw: cur.hw || {}, graded: cur.graded || cur.count
+    hw: cur.hw || {}, graded: cur.graded || cur.count,
+    ext: all.filter(function (r) { return r.manual; }).slice(-5).reverse()
   };
 }
 function autoComment(d) {
@@ -7339,6 +7457,14 @@ function reportHtml(d, printMode) {
     }).join('') + '</div></div>';
   }
   h += '<div class="rpt-sec"><h4>오답 유사문제 숙제</h4><p style="margin:0;font-size:12.5px">' + hwStatusHtml(d) + '</p></div>';
+  if (d.ext && d.ext.length) {
+    h += '<div class="rpt-sec"><h4>다른 교재에서 틀린 문제 (최근 ' + d.ext.length + '회)</h4><ul class="rpt-list">' +
+      d.ext.map(function (r) {
+        const us = (r.units || []).filter(Boolean).filter(function (u, i, a) { return a.indexOf(u) === i; });
+        return '<li>' + esc(String(r.at || '').slice(0, 10).replace(/-/g, '.')) + ' · ' + esc(r.book || r.paperName) +
+          (r.memo ? ' ' + esc(r.memo) : '') + ' · ' + r.wrong.length + '문항' + (us.length ? ' (' + esc(us.join(', ')) + ')' : '') + '</li>';
+      }).join('') + '</ul></div>';
+  }
   h += '<div class="rpt-comment"><h4>선생님 코멘트</h4><p>' + esc(comment) + '</p></div>';
   h += '<div class="rpt-sec"><h4>다음 학습 계획</h4><ol class="rpt-list">' + plans.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ol></div>';
   h += '<p style="margin:12px 0 0;font-size:12px;color:#4a504a">' + esc(intro) + '</p>';
@@ -7371,7 +7497,7 @@ function currentRpStudent() {
 function fillResultSelect() {
   const st = currentRpStudent();
   const sel = $('#rpResult');
-  const hist = studentHistory(st).slice().reverse();
+  const hist = studentHistory(st).filter(function (r) { return !r.manual; }).slice().reverse();
   sel.innerHTML = hist.length ? hist.map(function (r) {
     return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.paperName) + ' · ' + r.score + '점</option>';
   }).join('') : '<option value="">채점 기록 없음</option>';
@@ -7792,6 +7918,17 @@ function initGrades() {
   });
 }
 function initWrong() {
+  const bExt = $('#btnAddExtWrong');
+  if (bExt) bExt.addEventListener('click', openExtWrong);
+  const bSave = $('#btnExtSave');
+  if (bSave) bSave.addEventListener('click', saveExtWrong);
+  const bCancel = $('#btnExtCancel');
+  if (bCancel) bCancel.addEventListener('click', function () { $('#extWrongCard').style.display = 'none'; });
+  const stSel = $('#extStudent');
+  if (stSel) stSel.addEventListener('change', function () {
+    const s = DB.students.filter(function (x) { return x.id === stSel.value; })[0];
+    if (s && s.grade) $('#extGrade').value = s.grade;
+  });
   $('#resultPick').addEventListener('change', function () {
     W.result = DB.results.filter(r => r.id === $('#resultPick').value)[0] || null;
     W.twins = null;
