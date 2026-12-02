@@ -8187,6 +8187,11 @@ const SYNC = (function () {
     });
   }
 
+  /* 실제 기록(채점 결과)이 있거나 전에 동기화한 기기만 먼저 올립니다.
+     새 기기의 예시 학생만으로 클라우드를 덮어쓰지 않게 하는 안전장치입니다. */
+  function wantPush() {
+    return ((DB.results || []).length > 0) || !!st.bootAt;
+  }
   function boot() {
     const btn = el('btnSyncNow');
     if (btn) btn.addEventListener('click', syncNow);
@@ -8194,7 +8199,7 @@ const SYNC = (function () {
     pull({ silent: false }).then(function (r) {
       if (r === null) { setTimeout(retry, 20000); return; }
       st.ready = true;
-      if (r !== 'adopted' && st.dirty) push(false);
+      if (r !== 'adopted' && st.dirty && wantPush()) push(false);
       paint();
       watch();
     });
@@ -8203,7 +8208,7 @@ const SYNC = (function () {
     pull({ silent: true }).then(function (r) {
       if (r === null) { setTimeout(retry, 30000); return; }
       st.ready = true;
-      if (r !== 'adopted' && st.dirty) push(false);
+      if (r !== 'adopted' && st.dirty && wantPush()) push(false);
       paint(); watch();
     });
   }
