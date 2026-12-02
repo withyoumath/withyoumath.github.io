@@ -98,6 +98,24 @@ h2.h .sub{font-weight:600;font-size:12.5px;color:var(--muted);margin-left:8px}
 .pcard .c{font-size:12px;font-weight:800;color:var(--sage-d);letter-spacing:.02em}
 .pcard .n{font-size:15px;font-weight:700;margin-top:2px;line-height:1.35}
 .pcard .m{font-size:12px;color:var(--muted);margin-top:4px}
+/* STEP 2: 일반 문제집·다른 시험지 진입 카드 */
+.papers.ext-wrap{grid-template-columns:1fr;margin:0 0 16px}
+.pcard.ext{display:flex;align-items:center;gap:16px;border:2px solid var(--sage);background:linear-gradient(135deg,#f4f7f2 0%,#e9efe6 100%);box-shadow:0 2px 0 rgba(92,107,94,.16);padding:15px 18px}
+.pcard.ext:hover{background:linear-gradient(135deg,#eef3ec 0%,#e2eadf 100%);border-color:var(--sage-d)}
+.pcard.ext:active{box-shadow:none;transform:translateY(1px)}
+.pcard.ext .tx{flex:1;min-width:0;display:block}
+.pcard.ext .tx > span{display:block}
+.pcard.ext .c{font-size:11.5px;font-weight:800;color:var(--sage);letter-spacing:.06em}
+.pcard.ext .n{font-size:16.5px;font-weight:800;color:var(--sage-d);margin-top:3px;line-height:1.35}
+.pcard.ext .m{font-size:12.5px;color:#5a6459;margin-top:5px;line-height:1.55}
+.pcard.ext .who{font-size:12.5px;font-weight:800;color:var(--sage-d);margin-top:6px}
+.pcard.ext .who:empty{display:none}
+.pcard.ext .go{flex:none;font-size:13px;font-weight:800;color:#fff;background:var(--sage);border-radius:999px;padding:9px 16px;white-space:nowrap}
+@media(max-width:640px){
+  .pcard.ext{flex-wrap:wrap;gap:10px;padding:14px 15px}
+  .pcard.ext .n{font-size:15.5px}
+  .pcard.ext .go{width:100%;text-align:center;padding:10px 14px}
+}
 
 /* ---------- answer sheet ---------- */
 .ansgrid{display:grid;grid-auto-flow:column;grid-template-columns:1fr 1fr;grid-template-rows:repeat(8,auto);gap:8px 22px}
@@ -172,6 +190,12 @@ table.t td.r{text-align:right}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;padding-left:28px;font-size:11pt;margin-top:5px}
 .choices .cn{font-weight:700;margin-right:5px}
 .ansline{margin-top:8px;font-size:9.5pt;padding-left:28px}
+/* 표·자료·보기 박스: 유사문제지에서도 100% 검정 실선으로 선지와 구분 */
+.qs table,.sheet table.mt{border-collapse:collapse;border-spacing:0;margin:2.4mm auto;max-width:100%;font-size:10pt;break-inside:avoid;page-break-inside:avoid}
+.qs table th,.qs table td,.sheet table.mt th,.sheet table.mt td{border:.8pt solid #000;padding:1.2mm 3mm;text-align:center;vertical-align:middle;line-height:1.35;background:transparent;font-weight:400}
+.qs table th,.sheet table.mt th{font-weight:700;white-space:nowrap}
+.bogi{border:1pt solid #000;padding:2mm 2.6mm;margin:2mm 0 1mm;background:transparent;break-inside:avoid}
+.bogi div{line-height:1.75}
 .ombox{border:2px solid #000;padding:8px 10px;display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .ombox .qr{flex:none;text-align:center}
 .ombox .qr svg{width:96px;height:96px;display:block}
@@ -192,10 +216,13 @@ table.t td.r{text-align:right}
 .write-lines i{display:block;border-bottom:1px solid #000;height:22px}
 .sh-foot{margin-top:10px;border-top:1px solid #000;padding-top:6px;display:flex;justify-content:space-between;font-size:8.5pt}
 .two-col{column-count:2;column-gap:10mm;column-rule:.6pt solid #000;word-break:keep-all;overflow-wrap:break-word}
-/* 수학 표기: 교과서식 세로 분수 · 근호 (2026-12-01) */
-.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:-.45em;line-height:1.08;text-align:center;margin:0 .12em;font-size:.95em}
-.fr>span{padding:0 .16em;white-space:nowrap}
+/* 수학 표기: 교과서식 세로 분수 · 근호 (2026-12-01)
+   2026-12-02: 분수 가로선을 글자·연산기호(+ -)의 정중앙 높이에 맞춤 (vertical-align:middle) */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.06;text-align:center;margin:0 .12em;font-size:.95em;position:relative;top:-.16em}
+.fr>span{padding:0 .16em;white-space:nowrap;line-height:1.12}
 .fr>span:first-child{border-bottom:.9px solid currentColor}
+/* 분수와 함께 놓이는 선지 번호·연산기호도 같은 높이에 */
+.choices .cn + .fr,.choices .fr + .cn{vertical-align:middle}
 .rad{white-space:nowrap}
 .rad .rt{border-top:.9px solid currentColor;padding:.02em .08em 0;margin-left:.03em}
 .rad,.fr{font-style:normal}
@@ -521,6 +548,17 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 
     <div class="card" id="stepPaper" style="display:none">
       <h2 class="h">어떤 시험지인가요? <span class="sub">학년을 고르고 시험지를 누르세요</span></h2>
+      <div class="papers ext-wrap" id="paperExtWrap">
+        <button type="button" class="pcard ext" id="btnPickExt" title="일반 문제집 · 다른 시험지의 오답을 채점 없이 적습니다">
+          <span class="tx">
+            <span class="c">채점 없이 오답만 쌓기</span>
+            <span class="n">📘 일반 문제집 · 다른 시험지</span>
+            <span class="m">학원 교재나 다른 시험지의 틀린 문항을 적으면 유사문제지가 만들어지고, 5번 탭 학부모 리포트에도 함께 기록됩니다.</span>
+            <span class="who" id="extPickWho"></span>
+          </span>
+          <span class="go">오답 입력 열기 →</span>
+        </button>
+      </div>
       <div class="grade-tabs" id="paperGradeTabs" role="tablist" aria-label="학년 선택"></div>
       <div class="papers" id="paperPickList"></div>
       <div class="row" style="margin-top:16px">
@@ -2408,7 +2446,7 @@ DEF('g1-prop-count', U.g1.prop, '참인 명제의 개수', '보기 하나씩 참
   const labels = ['ㄱ', 'ㄴ', 'ㄷ', 'ㄹ'];
   const body = arr.map(function (x, i) { return '<div style="font-size:9.6pt;line-height:1.8">' + labels[i] + '. ' + x.text + '</div>'; }).join('');
   return {
-    stem: '다음 보기에서 참인 명제의 개수는?<div style="border:1px solid #d6d2c6;padding:8px 11px;margin-top:6px;background:#fbfaf6">' + body + '</div>',
+    stem: '다음 보기에서 참인 명제의 개수는?<div class="bogi">' + body + '</div>',
     correct: String(cnt),
     wrongs: [String(cnt + 1), String(cnt - 1 < 0 ? cnt + 2 : cnt - 1), String(4 - cnt), String(cnt + 2)],
     sol: ['보기를 하나씩 참·거짓으로 판별합니다.', '참인 명제는 ' + cnt + '개입니다.']
@@ -2512,10 +2550,10 @@ DEF('g1-func-table', U.g1.func, '함숫값 표', '표에서 f(x), g(x)를 차례
   const gidx = xs.indexOf(fk);
   const fidx = xs.indexOf(gk);
   const ans = order === 'gf' ? gv[gidx] : fv[fidx];
-  const table = '<table style="border-collapse:collapse;margin:6px 0 2px;font-size:9.4pt"><tr><th style="border:1px solid #c9cfc6;padding:4px 13px;background:#f4f3ec">x</th>' +
-    xs.map(function (x) { return '<td style="border:1px solid #d6d2c6;padding:4px 13px;text-align:center">' + x + '</td>'; }).join('') + '</tr><tr><th style="border:1px solid #c9cfc6;padding:4px 13px;background:#f4f3ec">f(x)</th>' +
-    fv.map(function (v) { return '<td style="border:1px solid #d6d2c6;padding:4px 13px;text-align:center">' + v + '</td>'; }).join('') + '</tr><tr><th style="border:1px solid #c9cfc6;padding:4px 13px;background:#f4f3ec">g(x)</th>' +
-    gv.map(function (v) { return '<td style="border:1px solid #d6d2c6;padding:4px 13px;text-align:center">' + v + '</td>'; }).join('') + '</tr></table>';
+  const table = '<table class="mt" style="margin:2.4mm auto;font-size:9.8pt"><tr><th style="border:.8pt solid #000;padding:1.2mm 3mm">x</th>' +
+    xs.map(function (x) { return '<td style="border:.8pt solid #000;padding:1.2mm 3mm;text-align:center">' + x + '</td>'; }).join('') + '</tr><tr><th style="border:.8pt solid #000;padding:1.2mm 3mm">f(x)</th>' +
+    fv.map(function (v) { return '<td style="border:.8pt solid #000;padding:1.2mm 3mm;text-align:center">' + v + '</td>'; }).join('') + '</tr><tr><th style="border:.8pt solid #000;padding:1.2mm 3mm">g(x)</th>' +
+    gv.map(function (v) { return '<td style="border:.8pt solid #000;padding:1.2mm 3mm;text-align:center">' + v + '</td>'; }).join('') + '</tr></table>';
   return {
     stem: '두 함수 f, g의 값이 오른쪽 표와 같을 때, (' + (order === 'gf' ? 'g∘f' : 'f∘g') + ')(' + k + ')의 값은?' + table,
     correct: String(ans),
@@ -5353,6 +5391,8 @@ function renderPaperGradeTabs() {
 function renderPaperPicker() {
   const box = $('#paperPickList');
   renderPaperGradeTabs();
+  const who = $('#extPickWho');
+  if (who) who.textContent = G.student ? (G.student.name + (G.student.grade ? ' (' + G.student.grade + ')' : '') + ' 학생으로 바로 기록됩니다.') : '';
   const all = paperCandidates();
   const recent = PAPER_GRADE ? all.filter(function (p) { return p.grade === PAPER_GRADE; }) : all;
   if (!recent.length) {
@@ -5650,6 +5690,21 @@ function openExtWrong() {
   card.style.display = '';
   const bk = $('#extBook'); if (bk) bk.focus();
 }
+/* 1번 탭 STEP 2의 [📘 일반 문제집 · 다른 시험지] 카드 → 2번 탭 오답 입력 폼을 바로 연다 */
+function openExtWrongFromStep2() {
+  if (!G.student) {
+    toast('먼저 학생을 골라 주세요.', true);
+    setStep(1);
+    return;
+  }
+  showTab(2);
+  openExtWrong();
+  const card = $('#extWrongCard');
+  if (card) {
+    const bk = $('#extBook'); if (bk) bk.focus({ preventScroll: true });
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
 function saveExtWrong() {
   const st = DB.students.filter(function (s) { return s.id === $('#extStudent').value; })[0];
   if (!st) { toast('학생을 골라 주세요.', true); return; }
@@ -5691,7 +5746,7 @@ function renderWrongPanel() {
   const res = W.result;
   if (!res) {
     $('#wrongTypesCard').style.display = 'none';
-    $('#wrongPreviewWrap').innerHTML = '<div class="empty"><b>채점 기록이 없습니다</b>1번 탭에서 먼저 채점해 주세요.</div>';
+    $('#wrongPreviewWrap').innerHTML = '<div class="empty"><b>채점 기록이 없습니다</b>위의 [다른 문제집·시험지 오답 추가]에 틀린 문항을 적거나, 1번 탭에서 채점해 주세요.</div>';
     return;
   }
   const card = $('#wrongTypesCard');
@@ -5808,7 +5863,6 @@ function wrongSheetHtml(res, twins) {
         (g.subs || []).forEach(function (s, k) { h += '<div style="padding-left:28px;font-size:10.5pt">(' + (k + 1) + ') ' + s.q + '</div><div class="write-lines"><i></i><i></i></div>'; });
       } else {
         h += '<div class="choices">' + t.opts.map(function (o, k) { return '<span><span class="cn">' + CN[k] + '</span>' + o + '</span>'; }).join('') + '</div>';
-        h += '<div class="ansline">답 ______</div>';
       }
       h += '</div>';
     });
@@ -7854,6 +7908,24 @@ function selfTestV2() {
     ok('리포트 HTML', html.indexOf('학습 결과 리포트') > 0 && html.indexOf('선생님 코멘트') > 0 && html.indexOf('83') > 0);
     DB.results = DB.results.filter(function (r) { return r.id !== 'r_syn'; });
     saveDB();
+
+    /* STEP 2의 [일반 문제집·다른 시험지] 카드 → 2번 탭 오답 입력 폼 */
+    const extBtn = document.getElementById('btnPickExt');
+    ok('STEP2 일반 문제집 카드 있음', !!extBtn && extBtn.textContent.indexOf('일반 문제집 · 다른 시험지') >= 0);
+    if (extBtn && DB.students.length) {
+      const prevStu = G.student, prevStep = G.step;
+      G.student = DB.students[0];
+      openExtWrongFromStep2();
+      const extCard = document.getElementById('extWrongCard');
+      const extSel = document.getElementById('extStudent');
+      const panel2 = document.getElementById('panel-2');
+      ok('STEP2 카드 → 오답 입력 폼 열림', !!extCard && extCard.style.display !== 'none');
+      ok('STEP2 카드 → 고른 학생 자동 연결', !!extSel && extSel.value === DB.students[0].id, extSel ? extSel.value : '없음');
+      ok('STEP2 카드 → 2번 탭으로 이동', !!panel2 && panel2.classList.contains('on'));
+      if (extCard) extCard.style.display = 'none';
+      G.student = prevStu;
+      showTab(1); setStep(prevStep || 1); renderPaperPicker();
+    }
   } catch (e) {
     ok('예외 없음', false, String(e));
   }
@@ -7897,6 +7969,8 @@ function initGrades() {
   });
   $('#newStudentName').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#btnAddStudent').click(); });
   $('#btnGradeNext1').addEventListener('click', function () { setStep(2); renderPaperPicker(); });
+  const bExtPick = $('#btnPickExt');
+  if (bExtPick) bExtPick.addEventListener('click', openExtWrongFromStep2);
   $('#btnGradeBack1').addEventListener('click', function () { setStep(1); });
   $('#btnGradeBack2').addEventListener('click', function () { setStep(2); });
   $('#btnCodeLoad').addEventListener('click', handleCodeInput);
