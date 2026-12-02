@@ -9673,6 +9673,11 @@ if (typeof document !== 'undefined' && document.getElementById('nameList')) init
       }
       closeCam();
       input.dispatchEvent(new Event('change', { bubbles: true }));
+      /* 답지(OCR)는 촬영 뒤 [사진 읽기]를 따로 눌러야 해서, 찍고 아무 일도 안 일어난 것처럼 보였습니다.
+         웹캠으로 찍었을 때는 바로 읽기를 시작합니다. */
+      if (targetId === 'ocrFile') {
+        setTimeout(function () { var run = g('btnOcrRun'); if (run) run.click(); }, 60);
+      }
     }, 'image/jpeg', 0.92);
   }
 
