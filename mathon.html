@@ -364,8 +364,8 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
   #printArea{display:block!important}
   #printArea .sheet{width:210mm;min-height:290mm;margin:0;padding:14mm 13mm;box-shadow:none;page-break-after:always;break-after:page}
   #printArea .sheet:last-child{page-break-after:auto;break-after:auto}
-  #printArea .sheet.omr3sheet{page:omrland;width:297mm;height:210mm;min-height:0;margin:0;padding:7mm 4.5mm;overflow:hidden;page-break-after:always;break-after:page}
-  #printArea .sheet.omr3sheet:last-child{page-break-after:auto;break-after:auto}
+  #printArea .sheet.omr2sheet{page:omrland;width:297mm;height:210mm;min-height:0;margin:0;padding:0;overflow:hidden;page-break-after:always;break-after:page}
+  #printArea .sheet.omr2sheet:last-child{page-break-after:auto;break-after:auto}
   .sheet,.sheet *{color:#000!important;background:transparent!important}
   .sheet svg [stroke="#4b524b"],.sheet svg [stroke="#5c6b5e"]{stroke:#000!important}
   .sheet svg [fill="#4b524b"],.sheet svg [fill="#3d423d"]{fill:#000!important}
@@ -518,22 +518,21 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 .rpt-foot{margin-top:14px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;font-size:10.5px;color:#6b7069;gap:10px;flex-wrap:wrap}
 .rpt-empty{padding:30px;text-align:center;color:var(--muted)}
 
-/* OMR 카드 인쇄 — A4 가로 한 장에 3장 · 앞면(OMR) / 뒷면(서술형) */
+/* OMR 카드 인쇄 — A4 가로 한 장에 2장 · 앞면(OMR) / 뒷면(서술형) */
 .omr-sheet{padding:12mm 14mm!important;min-height:297mm}
 .omr-svg-wrap + .omr-svg-wrap{margin-top:6mm}
 .omr-svg-wrap svg{display:block;width:180mm;height:auto}
 .cutline{text-align:center;font-size:8pt;letter-spacing:.18em;color:#333;margin:3mm 0}
-.omr3sheet{width:297mm;height:210mm;min-height:0;padding:7mm 4.5mm;box-sizing:border-box;background:#fff;page-break-after:always;break-after:page;overflow:hidden}
-.omr3sheet:last-child{page-break-after:auto;break-after:auto}
-.omr3-row{position:relative;width:288mm;height:196mm}
-.omr3-cell{position:absolute;top:0;width:91mm}
-.omr3-cell svg{display:block;width:91mm;height:196mm}
-.omr3-cell.c1{left:0}.omr3-cell.c2{left:98.5mm}.omr3-cell.c3{left:197mm}
-.omr3-cut{position:absolute;top:-2mm;height:200mm;width:0;border-left:.5mm dashed #000}
-.omr3-cut.k1{left:95.5mm}.omr3-cut.k2{left:194.5mm}
-.omr3-cut .sc{position:absolute;left:-2.1mm;font-size:9pt;line-height:1;color:#000;background:#fff;padding:0 .2mm}
-.omr3-cut .sc.tc{top:-1.2mm}
-.omr3-cut .sc.bc{bottom:-1.2mm;transform:rotate(180deg)}
+.omr2sheet{width:297mm;height:210mm;min-height:0;padding:0;box-sizing:border-box;background:#fff;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+.omr2sheet:last-child{page-break-after:auto;break-after:auto}
+.omr2-row{position:relative;width:297mm;height:210mm}
+.omr2-cell{position:absolute;top:6mm;width:141mm;height:198mm}
+.omr2-cell svg{display:block;width:141mm;height:198mm}
+.omr2-cell.c1{left:5mm}.omr2-cell.c2{left:151mm}
+.omr2-cut{position:absolute;top:3mm;left:148.5mm;height:204mm;width:0;border-left:.5mm dashed #000}
+.omr2-cut .sc{position:absolute;left:-2.1mm;font-size:9pt;line-height:1;color:#000;background:#fff;padding:0 .2mm}
+.omr2-cut .sc.tc{top:1mm}
+.omr2-cut .sc.bc{bottom:1mm;transform:rotate(180deg)}
 .omrq-pair{display:flex;gap:10px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .omrq-fig{width:252px;max-width:46%}
 .omrq-fig>span{display:block;font-size:11px;font-weight:800;color:#6b7069;margin-bottom:3px}
@@ -618,7 +617,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <button class="btn" id="btnGradeNext1" disabled>다음</button>
       </div>
       <p class="hint">아이 명찰의 QR을 찍으면 <b>이름이 자동으로</b> 선택되고, 이어서 시험지 QR을 찍으면 <b>시험지 번호까지</b> 들어갑니다. QR 없이 <b>학생 고유번호(W011)</b>만 입력해도 됩니다. 답안카드 사진 한 장으로도 시작할 수 있습니다.</p>
-      <p class="hint"><b>📝 OMR 카드 바로 출력</b>은 이름·시험지를 고르지 않고도 학교 정통 세로형 OMR 카드를 바로 인쇄합니다(A4 가로 3장 · 뒷면 서술형란).</p>
+      <p class="hint"><b>📝 OMR 카드 바로 출력</b>은 이름·시험지를 고르지 않고도 학교 정통 세로형 OMR 카드를 바로 인쇄합니다(A4 가로 한 장에 2장 · 뒷면 서술형란).</p>
     </div>
 
     <div class="card" id="stepPaper" style="display:none">
@@ -829,7 +828,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
       <div class="row" style="justify-content:space-between;align-items:flex-start">
         <div>
           <h2 class="h">답안카드 인쇄 <span class="sub">사진으로 자동 인식되는 OMR 카드</span></h2>
-          <p class="p">학생 이름과 시험지 QR이 함께 인쇄됩니다. 아이는 답만 ①~⑤ 중 하나를 진하게 칠하고, 선생님은 카드를 사진으로 찍어 한 번에 채웁니다. 인쇄는 <b>A4 가로 3장(앞면 OMR · 뒷면 서술형)</b>입니다.</p>
+          <p class="p">학생 이름과 시험지 QR이 함께 인쇄됩니다. 아이는 답만 ①~⑤ 중 하나를 진하게 칠하고, 선생님은 카드를 사진으로 찍어 한 번에 채웁니다. 인쇄는 <b>A4 가로 한 장에 2장(앞면 OMR · 뒷면 서술형)</b>입니다.</p>
         </div>
       </div>
       <div class="row" style="margin-top:14px">
@@ -838,7 +837,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <button class="btn primary" id="btnPrintOmrNew">답안카드 인쇄</button>
         <button class="btn" id="btnPrintOmrPlain">이름 없는 범용 카드</button>
       </div>
-      <p class="hint">A4 가로 한 장에 <b>3장</b>씩, 뒷면에는 <b>서술형 작성란</b>이 함께 인쇄됩니다(최대 30문항). 3등분 절개선을 따라 자르면 앞뒤가 맞습니다. <b>카드에 인쇄된 문항 수와 실제 시험지 문항 수가 같아야</b> 사진 인식이 맞습니다. 명찰(학생 QR)은 <b>4번 기록·관리</b>에서 인쇄하세요.</p>
+      <p class="hint">A4 가로 한 장에 <b>2장</b>씩, 뒷면에는 <b>서술형 작성란</b>이 함께 인쇄됩니다(최대 30문항). 가운데 절개선을 따라 자르면 앞뒤가 맞습니다. <b>카드에 인쇄된 문항 수와 실제 시험지 문항 수가 같아야</b> 사진 인식이 맞습니다. 명찰(학생 QR)은 <b>4번 기록·관리</b>에서 인쇄하세요.</p>
       <div class="row" style="margin-top:12px">
         <button class="btn" id="btnOcrKey">답지 사진으로 정답 입력 (보조)</button>
         <span class="hint" style="margin:0">손글씨보다 <b>인쇄된 답지</b>가 잘 읽힙니다. 인터넷이 필요합니다.</span>
@@ -6783,7 +6782,7 @@ function examSheetHtml(p, items) {
 
 function printGeneratedPaper(p, items) {
   let h = examSheetHtml(p, items);
-  /* 답안카드 (사진 인식용) — A4 가로 3장 앞면 + 뒷면 서술형 */
+  /* 답안카드 (사진 인식용) — A4 가로 2장 앞면 + 뒷면 서술형 */
   const cnt = Math.max(2, Math.min(30, p.count));
   const meta = omrPaperMeta(p);
   h += omrSheetsHtml(omrCardSvg(cnt, { paper: p, meta: meta }), omrBackSvg(cnt, { paper: p, meta: meta }));
@@ -7280,56 +7279,66 @@ function handleCodeInput() {
 }
 
 /* ------------------------------------------- 3. OMR 카드 (인쇄 + 좌표) */
-/* 학교 정통 세로형 OMR 카드 (2026-12-02)
-   · A4 가로(297×210mm) 한 장에 3장 나란히 · 3등분 절개선
-   · 1쪽 = 앞면 OMR(고유번호 W+0~9 세 자리, 1~20번 ①~⑤ 세로, 4코너 기준 표식)
-   · 2쪽 = 뒷면 서술형 작성란(같은 3단 폭·같은 절개선 x좌표)
+/* 학교 정통 세로형 OMR 카드 (2026-12-02 · A4 가로 2분할로 확대)
+   · A4 가로(297×210mm) 한 장에 2장 나란히 · 가운데 절개선 한 줄
+   · 1쪽 = 앞면 OMR(고유번호 W+0~9 세 자리 · 1~20번 ①~⑤ 가로 · 4코너 검은 기준 표식)
+   · 2쪽 = 뒷면 서술형 작성란(같은 폭·같은 절개선 x좌표 · 넓은 줄 간격)
    · 100% 순수 검정(#000) 흑백 인쇄
    인쇄와 사진 인식이 같은 좌표 함수(omrBubble·numBubblePos·omrHeight)를 씁니다. */
 const OMR = {
-  W: 91,                    /* 카드 폭(mm) — 3장 × 91mm + 여백 = A4 가로 */
-  H: 196,                   /* 카드 높이(mm) — 앞·뒷면 같음 */
+  W: 141,                   /* 카드 폭(mm) — 2장 × 141mm + 가운데 여백 = A4 가로 */
+  H: 198,                   /* 카드 높이(mm) — 앞·뒷면 같음 */
   fid: 6, fidC: 5.2,        /* 네 모서리 검은 기준 표식 */
-  perBand: 10,              /* 한 줄에 들어가는 문항 수 */
-  colW: 8.2,                /* 문항 열 간격 */
-  x0: 8.6,                  /* 첫 문항 열 중심 (좌우 여백 같게) */
-  numGap: 6.6,              /* 문항 번호 → 첫 버블 */
-  optGapMax: 7.0,           /* ①~⑤ 세로 간격(최대) */
-  bubRx: 2.35, bubRy: 2.0,  /* 타원 버블 반지름 (가로 4.7 · 세로 4.0mm) */
-  bubR: 1.6,                /* 사진 인식 표본 반지름(버블 안쪽만) */
-  bandTop: 74,
-  bandHMax: 37.0,
-  bandGap: 10,
-  footH: 12
+  perBand: 10,              /* 한 열에 들어가는 문항 수 */
+  gridX0: 6, gridX1: 135,   /* 문항 영역 좌우 (카드 안쪽 여백) */
+  colGap: 5,                /* 문항 열 사이 간격 */
+  colWMax: 62,              /* 문항 열 최대 폭 */
+  qTop: 85.5, qBottom: 186, /* 문항 영역 위·아래 */
+  pitchMax: 10.05,          /* 문항 줄 간격(최대) */
+  bubX0Max: 15,             /* 한 열에서 ① 중심 x(열 기준) */
+  bubRxMax: 4.0, bubRyMax: 3.5, /* 타원 반지름(최대) — 가로 8.0 · 세로 7.0mm */
+  bubR: 2.1,                /* 사진 인식 표본 반지름(타원 안쪽만) */
+  footLine: 187.5
 };
-/* 고유번호 마킹란: 왼쪽 W + 백·십·일 세 자리(각 0~9 세로) */
-const NUMB = { x0: 13.6, dx: 7.0, y0: 37.0, dy: 3.05, rx: 2.0, ry: 1.45, r: 1.25, digits: 3 };
+/* 고유번호 마킹란: 맨 왼쪽 W + 백·십·일 세 자리(각 0~9 세로) */
+const NUMB = { x0: 102.0, dx: 12.0, y0: 30.2, dy: 5.35, rx: 4.0, ry: 1.8, r: 1.7, digits: 3,
+               box: { x: 88, y: 21, w: 47, h: 60 } };
 function numBubblePos(d, k) { return { x: NUMB.x0 + d * NUMB.dx, y: NUMB.y0 + k * NUMB.dy }; }
-function omrBands(count) { return Math.max(1, Math.ceil(count / OMR.perBand)); }
-/* 문항 수에 따라 줄 높이·보기 간격을 정합니다(순수 함수 — 인쇄와 인식이 같은 값을 씁니다) */
-function omrBandMetrics(count) {
-  const bands = omrBands(count);
-  const avail = OMR.H - OMR.bandTop - OMR.footH;
-  const bandH = Math.min(OMR.bandHMax, (avail - OMR.bandGap * (bands - 1)) / bands);
-  const optGap = Math.max(3.4, Math.min(OMR.optGapMax, (bandH - OMR.numGap - OMR.bubRy) / 4));
-  return { bands: bands, bandH: bandH, optGap: optGap };
-}
-function omrBandY(b, m) {
-  m = m || omrBandMetrics(20);
-  return OMR.bandTop + b * (m.bandH + OMR.bandGap);
+function omrCols(count) { return Math.max(1, Math.ceil(count / OMR.perBand)); }
+/* 카드 폭에 맞춘 문항 격자(순수 함수 — 인쇄와 인식이 같은 값을 씁니다) */
+function omrGeom(count) {
+  count = Math.max(2, Math.min(30, count || 20));
+  const cols = omrCols(count);
+  const gw = OMR.gridX1 - OMR.gridX0;
+  const cw = Math.min(OMR.colWMax, (gw - OMR.colGap * (cols - 1)) / cols);
+  const totalW = cw * cols + OMR.colGap * (cols - 1);
+  const x0 = OMR.gridX0 + (gw - totalW) / 2;
+  const rows = Math.min(OMR.perBand, count);
+  const areaH = OMR.qBottom - OMR.qTop;
+  const pitch = Math.min(rows >= OMR.perBand ? OMR.pitchMax : 13.4, areaH / rows);
+  const startY = OMR.qTop + (areaH - pitch * rows) / 2;
+  const bubX0 = cw >= 58 ? OMR.bubX0Max : Math.max(8.5, cw * 0.235);
+  let hp = (cw - 1.2 - bubX0) / 4;
+  const rx = Math.max(2.0, Math.min(OMR.bubRxMax, hp / 2 - 0.9));
+  hp = (cw - 1.2 - rx - bubX0) / 4;   /* 마지막 ⑤가 열 밖으로 나가지 않게 */
+  const ry = Math.max(1.9, Math.min(OMR.bubRyMax + (rows < OMR.perBand ? 0.6 : 0), pitch / 2 - 1.2));
+  return { count: count, cols: cols, cw: cw, x0: x0, rows: rows, pitch: pitch, startY: startY,
+           bubX0: bubX0, hp: hp, rx: rx, ry: ry };
 }
 function omrGridBottom(count) {
-  const m = omrBandMetrics(count);
-  return omrBandY(m.bands - 1, m) + m.bandH;
+  const g = omrGeom(count);
+  return g.startY + g.pitch * g.rows;
 }
 function omrEssayRows(n) { return Math.max(0, Math.min(4, n === undefined ? 2 : n)); }
 function omrHeight(count) { return OMR.H; }
+/* 문항 i(0부터)의 ①~⑤ 타원 중심 좌표 */
 function omrBubble(count, i) {
-  const m = omrBandMetrics(count);
-  const b = Math.floor(i / OMR.perBand), c = i % OMR.perBand;
-  const x = OMR.x0 + c * OMR.colW, y0 = omrBandY(b, m) + OMR.numGap;
+  const g = omrGeom(count);
+  const col = Math.floor(i / OMR.perBand), row = i % OMR.perBand;
+  const cx0 = g.x0 + col * (g.cw + OMR.colGap) + g.bubX0;
+  const y = g.startY + (row + 0.5) * g.pitch;
   const out = [];
-  for (let k = 0; k < 5; k++) out.push({ x: x, y: y0 + k * m.optGap });
+  for (let k = 0; k < 5; k++) out.push({ x: cx0 + k * g.hp, y: y });
   return out;
 }
 /* 시험지에서 서술형 문항 번호와 문항별 보기 수(4지선다/5지선다)를 뽑습니다 */
@@ -7366,8 +7375,17 @@ function omrCardSvg(count, opt) {
   opt = opt || {};
   count = Math.max(2, Math.min(30, count || 20));
   const meta = opt.meta || omrPaperMeta(opt.paper);
-  const M = omrBandMetrics(count);
+  const g = omrGeom(count);
   const H = OMR.H, W = OMR.W;
+  const T = function (x, y, fs, fw, txt, anchor, ls) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + fs + '"' + (fw ? ' font-weight="' + fw + '"' : '') +
+      ' fill="#000"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (ls ? ' letter-spacing="' + ls + '"' : '') + '>' +
+      esc(txt) + '</text>';
+  };
+  const L = function (x1, y1, x2, y2, sw, dash) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#000" stroke-width="' + sw + '"' +
+      (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>';
+  };
   const s = [];
   s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + 'mm" height="' + H + 'mm" shape-rendering="geometricPrecision" font-family="\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">');
   s.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>');
@@ -7377,87 +7395,96 @@ function omrCardSvg(count, opt) {
   });
   const year = (new Date().getFullYear()) + '학년도';
   /* 머리글 */
-  s.push('<text x="4.4" y="10.6" font-size="1.75" font-weight="700" fill="#000">WITH YOU 수학 · 매쓰온(MathON)</text>');
-  s.push('<text x="86.6" y="10.6" font-size="1.65" fill="#000" text-anchor="end">' + year + '</text>');
-  s.push('<text x="4.2" y="15.9" font-size="4.25" font-weight="800" fill="#000" letter-spacing="0.12">OMR 답안카드</text>');
-  s.push('<text x="86.6" y="15.7" font-size="1.6" font-weight="700" fill="#000" text-anchor="end">정통 세로형 · ' + count + '문항</text>');
+  s.push(T(6, 10.0, 2.5, 700, 'WITH YOU 수학 · 매쓰온(MathON)'));
+  s.push(T(135, 10.0, 2.4, 0, year, 'end'));
+  s.push(T(6, 18.4, 6.8, 800, 'OMR 답안카드', null, '0.1'));
+  s.push(T(135, 17.9, 2.6, 700, '정통 세로형 · ' + count + '문항', 'end'));
   /* 기재란 (성명 · 학년/반 · 코드 / 시험지명) */
-  const bx = 4.5, bw = 82, by = 17.5, rh = 6.0;
-  s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + (rh * 2) + '" fill="#fff" stroke="#000" stroke-width="0.35"/>');
-  s.push('<line x1="' + bx + '" y1="' + (by + rh) + '" x2="' + (bx + bw) + '" y2="' + (by + rh) + '" stroke="#000" stroke-width="0.35"/>');
-  const r1 = [['성 명', 29.0, opt.student ? opt.student.name : ''], ['학년·반', 23.0, opt.student && opt.student.grade ? opt.student.grade : ''], ['코 드', 30.0, opt.paper ? opt.paper.code : '']];
+  const bx = 6, bw = 79, by = 21, rh = 9.5;
+  s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + (rh * 2) + '" fill="#fff" stroke="#000" stroke-width="0.4"/>');
+  s.push(L(bx, by + rh, bx + bw, by + rh, 0.4));
+  const r1 = [['성 명', 34, opt.student ? opt.student.name : ''], ['학년·반', 22, opt.student && opt.student.grade ? opt.student.grade : ''], ['코 드', 23, opt.paper ? opt.paper.code : '']];
   let cx = bx;
   r1.forEach(function (c, ci) {
-    if (ci) s.push('<line x1="' + cx.toFixed(2) + '" y1="' + by + '" x2="' + cx.toFixed(2) + '" y2="' + (by + rh) + '" stroke="#000" stroke-width="0.35"/>');
-    s.push('<text x="' + (cx + 1.3).toFixed(2) + '" y="' + (by + 2.3) + '" font-size="1.5" font-weight="700" fill="#000">' + esc(c[0]) + '</text>');
-    if (c[2]) s.push('<text x="' + (cx + 1.3).toFixed(2) + '" y="' + (by + 5.2) + '" font-size="2.2" font-weight="700" fill="#000">' + esc(String(c[2]).slice(0, 12)) + '</text>');
+    if (ci) s.push(L(cx.toFixed(2), by, cx.toFixed(2), by + rh, 0.4));
+    s.push(T((cx + 1.8).toFixed(2), by + 3.7, 2.7, 700, c[0]));
+    if (c[2]) s.push(T((cx + 1.8).toFixed(2), by + 8.4, ci === 2 ? 2.8 : 3.4, 700, String(c[2]).slice(0, ci === 0 ? 9 : (ci === 1 ? 5 : 9))));
     cx += c[1];
   });
-  s.push('<text x="' + (bx + 1.3) + '" y="' + (by + rh + 2.3) + '" font-size="1.5" font-weight="700" fill="#000">시험지명</text>');
-  if (opt.paper) s.push('<text x="' + (bx + 13) + '" y="' + (by + rh + 5.2) + '" font-size="2.2" font-weight="700" fill="#000">' + esc(String(opt.paper.name || '').slice(0, 26)) + '</text>');
+  s.push(T(bx + 1.8, by + rh + 3.7, 2.7, 700, '시험지명'));
+  if (opt.paper) s.push(T(bx + 23, by + rh + 8.4, 3.4, 700, String(opt.paper.name || '').slice(0, 17)));
   /* 고유번호 마킹란: W + 세 자리 (0~9 세로) */
-  s.push('<rect x="4.5" y="31.2" width="29.0" height="35.8" fill="#fff" stroke="#000" stroke-width="0.4"/>');
-  s.push('<text x="5.6" y="34.4" font-size="1.95" font-weight="800" fill="#000">수험번호</text>');
-  s.push('<text x="32.4" y="34.4" font-size="1.35" fill="#000" text-anchor="end">W + 3자리</text>');
-  s.push('<text x="8.6" y="52.6" font-size="5.2" font-weight="800" fill="#000" text-anchor="middle">W</text>');
+  s.push('<rect x="' + NUMB.box.x + '" y="' + NUMB.box.y + '" width="' + NUMB.box.w + '" height="' + NUMB.box.h + '" fill="#fff" stroke="#000" stroke-width="0.4"/>');
+  s.push(T(90.2, 25.9, 2.9, 800, '수험번호'));
+  s.push(T(133.2, 25.9, 2.2, 0, 'W + 3자리', 'end'));
+  s.push(L(NUMB.box.x, 27.6, NUMB.box.x + NUMB.box.w, 27.6, 0.3));
+  s.push(T(91.6, 56.4, 7.0, 800, 'W', 'middle'));
   for (let d = 0; d < NUMB.digits; d++) {
     for (let k = 0; k < 10; k++) {
       const pN = numBubblePos(d, k);
-      s.push('<ellipse cx="' + pN.x.toFixed(2) + '" cy="' + pN.y.toFixed(2) + '" rx="' + NUMB.rx + '" ry="' + NUMB.ry + '" fill="#fff" stroke="#000" stroke-width="0.22"/>');
-      s.push('<text x="' + pN.x.toFixed(2) + '" y="' + (pN.y + 0.55).toFixed(2) + '" font-size="1.35" fill="#000" text-anchor="middle">' + k + '</text>');
+      s.push('<ellipse cx="' + pN.x.toFixed(2) + '" cy="' + pN.y.toFixed(2) + '" rx="' + NUMB.rx + '" ry="' + NUMB.ry + '" fill="#fff" stroke="#000" stroke-width="0.25"/>');
+      s.push(T(pN.x.toFixed(2), (pN.y + 0.9).toFixed(2), 2.5, 0, k, 'middle'));
     }
   }
-  /* QR · 작성 안내 */
-  const qy = 33.0, qs = 11.5;
-  if (opt.student) {
-    s.push(qrPathIn(stuPayload(opt.student), 36.2, qy, qs));
-    s.push('<text x="' + (36.2 + qs / 2) + '" y="' + (qy + qs + 1.6) + '" font-size="1.3" fill="#000" text-anchor="middle">학생 QR</text>');
+  /* 작성 안내 (QR 포함) */
+  const ax = 6, ay = 43, aw = 79, ah = 36;
+  s.push('<rect x="' + ax + '" y="' + ay + '" width="' + aw + '" height="' + ah + '" fill="#fff" stroke="#000" stroke-width="0.35"/>');
+  s.push(T(8.4, 47.7, 2.8, 800, '작성 안내'));
+  s.push(L(ax, 48.9, ax + aw, 48.9, 0.3));
+  const hasQR = !!(opt.student || opt.paper);
+  if (hasQR) {
+    const qs = 14.5, qy = 50.0;
+    if (opt.student) {
+      s.push(qrPathIn(stuPayload(opt.student), 25.0, qy, qs));
+      s.push(T(32.25, qy + qs + 2.9, 2.0, 0, '학생 QR', 'middle'));
+    }
+    if (opt.paper) {
+      s.push(qrPathIn(opt.paper.src === 'engine' ? qrPayload(opt.paper) : ('WY1|REG|' + opt.paper.code), 44.0, qy, qs));
+      s.push(T(51.25, qy + qs + 2.9, 2.0, 0, '시험지 QR', 'middle'));
+    }
+    ['· ①~⑤ 중 하나만 골라 타원 안을 빈틈없이 칠합니다',
+     '· 고칠 때는 ×표 하고 옆 칸에 다시 칠합니다',
+     '· 네 모서리 표식이 모두 보이게 밝은 곳에서 찍습니다'].forEach(function (t, i) {
+      s.push(T(8.4, 70.8 + i * 3.6, 2.2, 0, t));
+    });
+  } else {
+    ['· ①~⑤ 중 하나만 골라 타원 안을 빈틈없이 칠합니다',
+     '· 고칠 때는 ×표 하고 옆 칸에 다시 칠합니다',
+     '· 네 모서리 검은 표식이 모두 보이게 밝은 곳에서 찍습니다',
+     '· 서술형은 카드 뒷면 작성란에 풀이와 답을 씁니다'].forEach(function (t, i) {
+      s.push(T(8.4, 53.6 + i * 6.7, 2.6, 0, t));
+    });
   }
-  if (opt.paper) {
-    s.push(qrPathIn(opt.paper.src === 'engine' ? qrPayload(opt.paper) : ('WY1|REG|' + opt.paper.code), 49.0, qy, qs));
-    s.push('<text x="' + (49.0 + qs / 2) + '" y="' + (qy + qs + 1.6) + '" font-size="1.3" fill="#000" text-anchor="middle">시험지 QR</text>');
+  /* 문항 열 머리 */
+  for (let c = 0; c < g.cols; c++) {
+    const cxx = g.x0 + c * (g.cw + OMR.colGap);
+    const first = c * OMR.perBand + 1, last = Math.min(count, (c + 1) * OMR.perBand);
+    s.push(T(cxx + 1.6, g.startY - 1.8, 2.7, 800, '객관식 ' + first + ' ~ ' + last));
+    s.push(L(cxx, g.startY - 0.9, cxx + g.cw, g.startY - 0.9, 0.3));
   }
-  ['①~⑤ 중 하나만 골라 타원 안을', '빈틈없이 진하게 칠합니다.', '고칠 때는 ×표 하고 옆 칸에', '다시 칠합니다.', '네 모서리 검은 표식이 모두', '보이게 밝은 곳에서 찍습니다.'].forEach(function (t, i) {
-    s.push('<text x="' + (opt.student || opt.paper ? 63.0 : 36.6) + '" y="' + (37.0 + i * 3.4) + '" font-size="1.5" fill="#000">' + esc(t) + '</text>');
-  });
-  /* 객관식 답안: 1~10 / 11~20 두 줄, 문항 번호 아래 ①~⑤ 세로 */
-  for (let b = 0; b < M.bands; b++) {
-    const bandY = omrBandY(b, M);
-    const first = b * OMR.perBand + 1, last = Math.min(count, (b + 1) * OMR.perBand);
-    s.push('<text x="4.5" y="' + (bandY - 1.5).toFixed(2) + '" font-size="1.85" font-weight="800" fill="#000">객관식 ' + first + ' ~ ' + last + '</text>');
-    s.push('<text x="86.5" y="' + (bandY - 1.5).toFixed(2) + '" font-size="1.5" fill="#000" text-anchor="end">하나만 진하게</text>');
-    s.push('<line x1="4.5" y1="' + (bandY - 0.5).toFixed(2) + '" x2="86.5" y2="' + (bandY - 0.5).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
-    for (let i = b * OMR.perBand; i < last; i++) {
-      const n = i + 1, pts = omrBubble(count, i);
-      const isEssay = meta.essays.indexOf(n) >= 0;
-      s.push('<text x="' + pts[0].x.toFixed(2) + '" y="' + (bandY + 3.8).toFixed(2) + '" font-size="2.9" font-weight="800" fill="#000" text-anchor="middle">' + n + '</text>');
-      if (isEssay) {
-        s.push('<text x="' + pts[0].x.toFixed(2) + '" y="' + (bandY + 13.0).toFixed(2) + '" font-size="1.85" font-weight="700" fill="#000" text-anchor="middle">서술형</text>');
-        s.push('<text x="' + pts[0].x.toFixed(2) + '" y="' + (bandY + 16.6).toFixed(2) + '" font-size="1.45" fill="#000" text-anchor="middle">뒷면에 작성</text>');
-        continue;
-      }
-      const ch = Math.max(2, Math.min(5, meta.choiceN[i] || 5));
-      for (let k = 0; k < ch; k++) {
-        s.push('<ellipse cx="' + pts[k].x.toFixed(2) + '" cy="' + pts[k].y.toFixed(2) + '" rx="' + OMR.bubRx + '" ry="' + OMR.bubRy + '" fill="#fff" stroke="#000" stroke-width="0.3"/>');
-        s.push('<text x="' + pts[k].x.toFixed(2) + '" y="' + (pts[k].y + 0.8).toFixed(2) + '" font-size="2.1" fill="#000" text-anchor="middle">' + CN[k] + '</text>');
-      }
+  /* 객관식 답안: 왼쪽 열 1~10 · 오른쪽 열 11~20, 한 줄에 ①~⑤ 가로 */
+  for (let i = 0; i < count; i++) {
+    const col = Math.floor(i / OMR.perBand), row = i % OMR.perBand;
+    const cxx = g.x0 + col * (g.cw + OMR.colGap);
+    const cy = g.startY + (row + 0.5) * g.pitch;
+    const n = i + 1, pts = omrBubble(count, i);
+    const isEssay = meta.essays.indexOf(n) >= 0;
+    s.push(T(cxx + 4.0, (cy + 1.25).toFixed(2), 3.5, 800, n, 'middle'));
+    if (isEssay) {
+      s.push(T(cxx + g.bubX0 + 18, (cy + 1.0).toFixed(2), 2.7, 700, '서술형 → 뒷면', 'middle'));
+      continue;
+    }
+    const ch = Math.max(2, Math.min(5, meta.choiceN[i] || 5));
+    for (let k = 0; k < ch; k++) {
+      s.push('<ellipse cx="' + pts[k].x.toFixed(2) + '" cy="' + pts[k].y.toFixed(2) + '" rx="' + g.rx.toFixed(2) + '" ry="' + g.ry.toFixed(2) + '" fill="#fff" stroke="#000" stroke-width="0.35"/>');
+      s.push(T(pts[k].x.toFixed(2), (pts[k].y + 1.15).toFixed(2), 3.3, 0, CN[k], 'middle'));
     }
   }
-  /* 카드 아래: 여유가 있으면 서술형 안내 + 채점란 */
-  const fy = omrGridBottom(count) + 7.5;
-  const room = (H - 8) - fy;
-  if (room >= 15) {
-    s.push('<text x="4.5" y="' + (fy + 2.6).toFixed(2) + '" font-size="1.8" font-weight="700" fill="#000">' + (meta.essays.length ? '서술형 ' + meta.essays.join(' · ') + '번' : '서술형 문항') + '은 이 카드 뒷면 작성란에 풀이와 답을 씁니다.</text>');
-    if (room >= 22) {
-      const gx = 52.0, gy = fy + 4.6, gw = 34.5 / 2;
-      ['총 점', '서술형'].forEach(function (t, i) {
-        s.push('<rect x="' + (gx + i * gw).toFixed(2) + '" y="' + gy.toFixed(2) + '" width="' + gw.toFixed(2) + '" height="9.4" fill="#fff" stroke="#000" stroke-width="0.3"/>');
-        s.push('<text x="' + (gx + i * gw + gw / 2).toFixed(2) + '" y="' + (gy + 3.1).toFixed(2) + '" font-size="1.6" font-weight="700" fill="#000" text-anchor="middle">' + t + '</text>');
-      });
-    }
-  }
-  s.push('<text x="10.4" y="' + (H - 2.4) + '" font-size="1.5" fill="#000">※ 카드에 바로 표시하고, 매쓰온에서 사진 한 장으로 채점합니다.</text>');
-  s.push('<text x="80.6" y="' + (H - 2.4) + '" font-size="1.5" fill="#000" text-anchor="end">' + esc(DB.settings.academy) + '</text>');
+  /* 카드 아래 */
+  s.push(L(6, OMR.footLine, 135, OMR.footLine, 0.3));
+  const essayNote = meta.essays.length ? '서술형 ' + meta.essays.join('·') + '번은 뒷면 작성란에 씁니다 · ' : '서술형은 뒷면 작성란에 씁니다 · ';
+  s.push(T(10.4, 192.9, 2.2, 0, '※ ' + essayNote + '카드에 답을 칠하고, 매쓰온에서 사진 한 장으로 채점합니다.'));
+  s.push(T(130.6, 192.9, 2.2, 0, esc(DB.settings.academy), 'end'));
   s.push('</svg>');
   return s.join('');
 }
@@ -7468,6 +7495,14 @@ function omrBackSvg(count, opt) {
   const meta = opt.meta || omrPaperMeta(opt.paper);
   const rows = omrEssayRows(opt.essayRows !== undefined ? opt.essayRows : meta.essayRows);
   const H = OMR.H, W = OMR.W;
+  const T = function (x, y, fs, fw, txt, anchor, ls) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + fs + '"' + (fw ? ' font-weight="' + fw + '"' : '') +
+      ' fill="#000"' + (anchor ? ' text-anchor="' + anchor + '"' : '') + (ls ? ' letter-spacing="' + ls + '"' : '') + '>' +
+      esc(txt) + '</text>';
+  };
+  const L = function (x1, y1, x2, y2, sw) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#000" stroke-width="' + sw + '"/>';
+  };
   const s = [];
   s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + 'mm" height="' + H + 'mm" shape-rendering="geometricPrecision" font-family="\'Apple SD Gothic Neo\',\'Malgun Gothic\',sans-serif">');
   s.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#fff"/>');
@@ -7475,62 +7510,67 @@ function omrBackSvg(count, opt) {
   [[OMR.fidC, OMR.fidC, 1, 1], [W - OMR.fidC, OMR.fidC, -1, 1], [W - OMR.fidC, H - OMR.fidC, -1, -1], [OMR.fidC, H - OMR.fidC, 1, -1]].forEach(function (p) {
     s.push('<path d="M' + (p[0] + p[2] * 3).toFixed(2) + ' ' + p[1].toFixed(2) + 'H' + p[0].toFixed(2) + 'V' + (p[1] + p[3] * 3).toFixed(2) + '" fill="none" stroke="#000" stroke-width="0.3"/>');
   });
-  s.push('<text x="4.4" y="10.6" font-size="1.75" font-weight="700" fill="#000">WITH YOU 수학 · 매쓰온(MathON)</text>');
-  s.push('<text x="86.6" y="10.6" font-size="1.65" fill="#000" text-anchor="end">카드 뒷면</text>');
-  s.push('<text x="4.2" y="15.9" font-size="4.25" font-weight="800" fill="#000" letter-spacing="0.12">서술형 답안 작성란</text>');
-  s.push('<text x="86.6" y="15.7" font-size="1.6" font-weight="700" fill="#000" text-anchor="end">' + count + '문항 · 서술형 ' + rows + '칸</text>');
-  /* 앞면과 같은 기재란 (자를 때 앞뒤 짝 맞추기) */
-  const bx = 4.5, bw = 82, by = 17.5, rh = 6.0;
-  s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + rh + '" fill="#fff" stroke="#000" stroke-width="0.35"/>');
-  s.push('<line x1="' + (bx + 29) + '" y1="' + by + '" x2="' + (bx + 29) + '" y2="' + (by + rh) + '" stroke="#000" stroke-width="0.35"/>');
-  s.push('<line x1="' + (bx + 58) + '" y1="' + by + '" x2="' + (bx + 58) + '" y2="' + (by + rh) + '" stroke="#000" stroke-width="0.35"/>');
-  s.push('<text x="' + (bx + 1.3) + '" y="' + (by + 2.3) + '" font-size="1.5" font-weight="700" fill="#000">성 명</text>');
-  s.push('<text x="' + (bx + 30.3) + '" y="' + (by + 2.3) + '" font-size="1.5" font-weight="700" fill="#000">수험번호</text>');
-  s.push('<text x="' + (bx + 59.3) + '" y="' + (by + 2.3) + '" font-size="1.5" font-weight="700" fill="#000">시험지</text>');
-  if (opt.student) s.push('<text x="' + (bx + 1.3) + '" y="' + (by + 5.2) + '" font-size="2.2" font-weight="700" fill="#000">' + esc(opt.student.name) + '</text>');
-  if (opt.student && opt.student.code) s.push('<text x="' + (bx + 30.3) + '" y="' + (by + 5.2) + '" font-size="2.2" font-weight="700" fill="#000">' + esc(opt.student.code) + '</text>');
-  if (opt.paper) s.push('<text x="' + (bx + 59.3) + '" y="' + (by + 5.2) + '" font-size="2.2" font-weight="700" fill="#000">' + esc(String(opt.paper.code || '').slice(0, 12)) + '</text>');
-  /* 서술형 작성·채점 칸 */
-  const top = 31.2, bottom = H - 8, rowsN = Math.max(1, rows);
-  const rh2 = (bottom - top) / rowsN;
+  s.push(T(6, 10.0, 2.5, 700, 'WITH YOU 수학 · 매쓰온(MathON)'));
+  s.push(T(135, 10.0, 2.4, 0, '카드 뒷면', 'end'));
+  s.push(T(6, 18.4, 6.8, 800, '서술형 답안 작성란', null, '0.1'));
+  s.push(T(135, 17.9, 2.6, 700, count + '문항 · 서술형 ' + rows + '칸', 'end'));
+  /* 앞면과 같은 자리의 기재란 (자를 때 앞뒤 짝 맞추기) */
+  const bx = 6, bw = 129, by = 21, rh = 10;
+  s.push('<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + rh + '" fill="#fff" stroke="#000" stroke-width="0.4"/>');
+  [46, 90].forEach(function (dx) { s.push(L(bx + dx, by, bx + dx, by + rh, 0.4)); });
+  s.push(T(7.8, by + 3.8, 2.5, 700, '성 명'));
+  s.push(T(53.8, by + 3.8, 2.5, 700, '수험번호'));
+  s.push(T(97.8, by + 3.8, 2.5, 700, '시험지'));
+  if (opt.student) s.push(T(7.8, by + 8.5, 3.4, 700, String(opt.student.name || '').slice(0, 10)));
+  if (opt.student && opt.student.code) s.push(T(53.8, by + 8.5, 3.2, 700, opt.student.code));
+  if (opt.paper) s.push(T(97.8, by + 8.5, 3.0, 700, String(opt.paper.code || '').slice(0, 10)));
+  /* 서술형 작성·채점 칸 (줄 간격 넉넉히) */
+  const top = 34, bottom = 186, gap = 6;
+  const rowsN = Math.max(1, rows);
+  const boxH = (bottom - top - gap * (rowsN - 1)) / rowsN;
   for (let r = 0; r < rowsN; r++) {
-    const y0 = top + r * rh2, y1 = y0 + rh2;
-    s.push('<rect x="4.5" y="' + y0.toFixed(2) + '" width="82" height="' + rh2.toFixed(2) + '" fill="#fff" stroke="#000" stroke-width="0.4"/>');
-    s.push('<line x1="4.5" y1="' + (y0 + 7.0).toFixed(2) + '" x2="86.5" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
-    s.push('<line x1="30" y1="' + y0.toFixed(2) + '" x2="30" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
-    s.push('<line x1="45" y1="' + y0.toFixed(2) + '" x2="45" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
-    s.push('<line x1="62" y1="' + y0.toFixed(2) + '" x2="62" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
+    const y0 = top + r * (boxH + gap), y1 = y0 + boxH;
+    s.push('<rect x="' + bx + '" y="' + y0.toFixed(2) + '" width="' + bw + '" height="' + boxH.toFixed(2) + '" fill="#fff" stroke="#000" stroke-width="0.45"/>');
+    const head = Math.min(13, Math.max(9, boxH * 0.18));
     const no = meta.essays[r] || '';
-    s.push('<text x="6.0" y="' + (y0 + 4.6).toFixed(2) + '" font-size="2.4" font-weight="800" fill="#000">' + (no ? ('서술형 ' + no + '번') : '서술형 (   )번') + '</text>');
-    const ptxt = no && meta.pts[no - 1] ? ('배점 ' + meta.pts[no - 1] + '점') : '배점';
-    s.push('<text x="31.5" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">' + ptxt + '</text>');
-    s.push('<text x="46.5" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">득점</text>');
-    s.push('<text x="63.0" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">확인</text>');
-    const lh = 6.4, lines = Math.floor((rh2 - 7.0 - 3.0) / lh);
-    for (let L = 1; L <= lines; L++) {
-      const ly = y0 + 7.0 + L * lh;
-      s.push('<line x1="6.0" y1="' + ly.toFixed(2) + '" x2="85.0" y2="' + ly.toFixed(2) + '" stroke="#000" stroke-width="0.2"/>');
+    s.push(T(9.4, (y0 + head - 3.4).toFixed(2), 4.6, 800, no ? ('서술형 ' + no + '번') : '서술형 (   )번'));
+    const by2 = +(y0 + head - 3.4).toFixed(2), uy = +(y0 + head - 2.6).toFixed(2);
+    if (no && meta.pts[no - 1]) {
+      s.push(T(62, by2, 3.0, 700, '배점 ' + meta.pts[no - 1] + '점'));
+    } else {
+      s.push(T(62, by2, 3.0, 0, '배점'));
+      s.push(L(72, uy, 88, uy, 0.35));
+    }
+    s.push(T(93, by2, 3.0, 0, '득점'));
+    s.push(L(103, uy, 119, uy, 0.35));
+    s.push(T(121.4, by2, 3.0, 0, '확인'));
+    s.push('<rect x="128.2" y="' + (uy - 5.2).toFixed(2) + '" width="5.2" height="5.2" fill="#fff" stroke="#000" stroke-width="0.35"/>');
+    const lines = Math.max(1, Math.floor((boxH - head - 4) / 9.6));
+    const lh = (boxH - head - 4) / lines;
+    for (let k = 1; k <= lines; k++) {
+      const ly = y0 + head + k * lh;
+      s.push(L(9, ly.toFixed(2), 132, ly.toFixed(2), 0.22));
     }
   }
-  s.push('<text x="10.4" y="' + (H - 2.4).toFixed(2) + '" font-size="1.5" fill="#000">※ 풀이 과정과 답을 함께 씁니다. 선생님이 배점 안에서 점수를 적습니다.</text>');
-  s.push('<text x="80.6" y="' + (H - 2.4).toFixed(2) + '" font-size="1.5" fill="#000" text-anchor="end">' + esc(DB.settings.academy) + '</text>');
+  s.push(L(6, OMR.footLine, 135, OMR.footLine, 0.3));
+  s.push(T(10.4, 192.9, 2.2, 0, '※ 풀이 과정과 답을 함께 씁니다. 선생님이 배점 안에서 점수를 적습니다.'));
+  s.push(T(135, 192.9, 2.2, 0, esc(DB.settings.academy), 'end'));
   s.push('</svg>');
   return s.join('');
 }
-/* A4 가로 한 장에 3장 + 3등분 절개선 (앞면·뒷면 같은 x좌표) */
+/* A4 가로 한 장에 2장 + 가운데 절개선 (앞면·뒷면 같은 x좌표) */
 function omrSheetsHtml(frontSvg, backSvg) {
-  const cut = '<div class="omr3-cut k1"><span class="sc tc">✂</span><span class="sc bc">✂</span></div>' +
-    '<div class="omr3-cut k2"><span class="sc tc">✂</span><span class="sc bc">✂</span></div>';
+  const cut = '<div class="omr2-cut"><span class="sc tc">✂</span><span class="sc bc">✂</span></div>';
   const row = function (svg) {
-    return '<div class="omr3-row">' +
-      '<div class="omr3-cell c1">' + svg + '</div>' +
-      '<div class="omr3-cell c2">' + svg + '</div>' +
-      '<div class="omr3-cell c3">' + svg + '</div>' +
+    return '<div class="omr2-row">' +
+      '<div class="omr2-cell c1">' + svg + '</div>' +
+      '<div class="omr2-cell c2">' + svg + '</div>' +
       cut + '</div>';
   };
-  return '<div class="sheet omr3sheet">' + row(frontSvg) + '</div>' +
-    '<div class="sheet omr3sheet omr3back">' + row(backSvg) + '</div>';
+  return '<div class="sheet omr2sheet">' + row(frontSvg) + '</div>' +
+    '<div class="sheet omr2sheet omr2back">' + row(backSvg) + '</div>';
 }
+
 function printOmrCards(opts) {
   opts = opts || {};
   const paper = opts.paper || null;
@@ -7567,9 +7607,9 @@ function renderOmrPrintPreview() {
   const front = omrCardSvg(count, { meta: meta });
   const back = omrBackSvg(count, { meta: meta, essayRows: rows });
   $('#omrPrintPrev').innerHTML = '<div class="omrq-pair">' +
-    '<div class="omrq-fig"><span>1쪽 앞면 · 3장</span>' + front + '</div>' +
+    '<div class="omrq-fig"><span>1쪽 앞면 · 2장</span>' + front + '</div>' +
     '<div class="omrq-fig"><span>2쪽 뒷면 · 서술형 ' + rows + '칸</span>' + back + '</div></div>';
-  $('#omrPrintNote').innerHTML = '<b>A4 가로 한 장에 3장</b>씩 · 앞면 OMR + 뒷면 서술형 작성란 2쪽입니다. 3등분 절개선을 따라 자르면 앞뒤가 맞습니다.<br>단면만 필요하면 인쇄 창에서 <b>1페이지만</b> 고르세요.';
+  $('#omrPrintNote').innerHTML = '<b>A4 가로 한 장에 2장</b>씩 · 앞면 OMR + 뒷면 서술형 작성란 2쪽입니다. 카드 폭이 14cm로 넓어져 마킹 칸이 1.5배 이상 커졌습니다. 가운데 절개선을 따라 자르면 앞뒤가 맞습니다.<br>단면만 필요하면 인쇄 창에서 <b>1페이지만</b> 고르세요.';
 }
 function printOmrQuick() {
   const count = Math.max(2, Math.min(30, parseInt($('#omrPrintCount').value, 10) || 20));
@@ -8639,7 +8679,7 @@ window.WYV2 = {
    ========================================================================= */
 function selfTestOmrSynthetic(count, deg, opt) {
   opt = opt || {};
-  const scale = opt.scale || 4, Hmm = omrHeight(count), Wmm = OMR.W;
+  const scale = opt.scale || 4, Hmm = omrHeight(count), Wmm = OMR.W, gg = omrGeom(count);
   const Wpx = Math.round(Wmm * scale), Hpx = Math.round(Hmm * scale);
   const cv = document.createElement('canvas'); cv.width = Wpx; cv.height = Hpx;
   const ctx = cv.getContext('2d');
@@ -8671,13 +8711,13 @@ function selfTestOmrSynthetic(count, deg, opt) {
     const ch = opt.choiceN ? (opt.choiceN[i] || 5) : 5;
     for (let k = 0; k < ch; k++) {
       const p = pts[k];
-      ctx.beginPath(); ctx.ellipse(p.x * scale, p.y * scale, OMR.bubRx * scale, OMR.bubRy * scale, 0, 0, Math.PI * 2);
+      ctx.beginPath(); ctx.ellipse(p.x * scale, p.y * scale, gg.rx * scale, gg.ry * scale, 0, 0, Math.PI * 2);
       ctx.strokeStyle = '#000'; ctx.lineWidth = 1; ctx.stroke();
       ctx.fillStyle = '#000'; ctx.font = (2.0 * scale) + 'px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(CN[k], p.x * scale, p.y * scale + 0.9 * scale);
     }
     const p = pts[a - 1];
-    ctx.beginPath(); ctx.ellipse(p.x * scale, p.y * scale, OMR.bubRx * 0.84 * scale, OMR.bubRy * 0.84 * scale, 0, 0, Math.PI * 2);
+    ctx.beginPath(); ctx.ellipse(p.x * scale, p.y * scale, gg.rx * 0.84 * scale, gg.ry * 0.84 * scale, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#101010'; ctx.fill();
   }
   let img = cv;
@@ -8734,10 +8774,11 @@ function selfTestV2() {
     ok('학생 QR 이름만', (parseStuPayload('WY-STU|박지훈') || {}).name === '박지훈');
 
     const cnt = 20, H = omrHeight(cnt);
-    ok('OMR 카드 크기(A4 가로)', H === OMR.H && OMR.W === 91 && H > 180 && H <= 200, OMR.W + '×' + H + 'mm · 3장');
-    const b0 = omrBubble(cnt, 0), b10 = omrBubble(cnt, 10);
-    ok('OMR 1~10 / 11~20 두 줄', Math.abs(b10[0].x - b0[0].x) < 0.01 && b10[0].y > b0[0].y + 20, 'x ' + b0[0].x + ' · y ' + b0[0].y.toFixed(1) + '/' + b10[0].y.toFixed(1));
-    ok('OMR ①~⑤ 세로 배열', Math.abs(b0[4].x - b0[0].x) < 0.01 && b0[4].y - b0[0].y > 10, '간격 ' + (b0[4].y - b0[0].y).toFixed(1) + 'mm');
+    ok('OMR 카드 크기(A4 가로 2분할)', H === OMR.H && OMR.W === 141 && H > 180 && H <= 200, OMR.W + '×' + H + 'mm · 2장');
+    const b0 = omrBubble(cnt, 0), b10 = omrBubble(cnt, 10), gG = omrGeom(cnt);
+    ok('OMR 1~10 왼쪽 / 11~20 오른쪽 두 열', Math.abs(b10[0].y - b0[0].y) < 0.01 && b10[0].x - b0[0].x > 50, 'x ' + b0[0].x.toFixed(1) + '/' + b10[0].x.toFixed(1));
+    ok('OMR ①~⑤ 가로 배열', Math.abs(b0[4].y - b0[0].y) < 0.01 && b0[4].x - b0[0].x > 40, '간격 ' + (b0[4].x - b0[0].x).toFixed(1) + 'mm');
+    ok('OMR 타원 확대(가로 8mm·세로 7mm 이상)', gG.rx * 2 >= 8 && gG.ry * 2 >= 7, (gG.rx * 2).toFixed(1) + '×' + (gG.ry * 2).toFixed(1) + 'mm');
     const svg = omrCardSvg(cnt, { student: s, paper: { code: 'WY-M1-05', name: '중1 기말실전 5회', src: 'manual', count: 18 } });
     const ell = (svg.match(/<ellipse/g) || []).length;
     ok('OMR 타원 수(20×5 + W 30)', ell === cnt * 5 + NUMB.digits * 10, ell + '개');
@@ -8745,9 +8786,9 @@ function selfTestV2() {
     ok('OMR QR 포함', svg.indexOf('시험지 QR') > 0 && svg.indexOf('학생 QR') > 0);
     ok('OMR 서술형은 뒷면 안내', svg.indexOf('뒷면') > 0 && svg.indexOf('서술형') > 0);
     const backSvg = omrBackSvg(cnt, { paper: { code: 'WY-M1-05', name: '중1 기말실전 5회', src: 'manual', count: 18, kinds: 'mmmmmmmmmmmmmmmmme'.split('').map(function (c) { return c; }) }, essayRows: 2 });
-    ok('OMR 뒷면 서술형 작성란', backSvg.indexOf('서술형 답안 작성란') > 0 && (backSvg.match(/<line/g) || []).length > 20);
+    ok('OMR 뒷면 서술형 작성란', backSvg.indexOf('서술형 답안 작성란') > 0 && (backSvg.match(/<line/g) || []).length > 14, (backSvg.match(/<line/g) || []).length + '줄');
     const sheets = omrSheetsHtml(svg, backSvg);
-    ok('OMR A4 가로 3장 · 앞뒤 2쪽', (sheets.match(/omr3-cell/g) || []).length === 6 && (sheets.match(/omr3sheet/g) || []).length === 2 && (sheets.match(/omr3-cut/g) || []).length === 4);
+    ok('OMR A4 가로 2장 · 앞뒤 2쪽', (sheets.match(/omr2-cell/g) || []).length === 4 && (sheets.match(/omr2sheet/g) || []).length === 2 && (sheets.match(/omr2-cut/g) || []).length === 2);
 
     const r1 = selfTestOmrSynthetic(cnt, 0);
     ok('사진 인식(정면 합성카드)', r1.match >= cnt - 1, r1.match + '/' + cnt + (r1.bad && r1.bad.length ? ' · ' + r1.bad.join(',') : ''));
