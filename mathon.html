@@ -197,6 +197,10 @@ table.t td.r{text-align:right}
 .kfix .kans{font-size:13px;font-weight:700;color:#3d423d;line-height:1.4;word-break:keep-all}
 .kfix .kpts{font-size:11.5px;font-weight:800;color:#7a8177}
 /* 되돌리기 막대 (2026-12-02) */
+.brand,#gradeSteps .s,.tab{cursor:pointer}
+.brand:hover h1{color:var(--sage-d)}
+.brand:active{transform:translateY(1px)}
+#gradeSteps .s:hover{background:#f2f5ef}
 .undobar{position:fixed;left:50%;transform:translateX(-50%) translateY(14px);bottom:76px;background:#26302a;color:#fff;border-radius:12px;padding:10px 14px;display:none;gap:10px;align-items:center;z-index:75;box-shadow:0 10px 26px rgba(0,0,0,.28);max-width:94vw}
 .undobar.on{display:flex}
 .undobar .ut{font-size:13px;font-weight:700;line-height:1.4}
@@ -5573,6 +5577,7 @@ function phAttach(url) {
   phSet(url, null);
 }
 
+let LAST_TAB = 1;
 function showTab(n) {
   $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === String(n) ? 'true' : 'false'); });
   $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'panel-' + n); });
@@ -5672,6 +5677,39 @@ function renderNames() {
     });
   });
   $('#btnGradeNext1').disabled = !G.student;
+}
+/* 홈으로: 1번 탭 STEP 1(이름 고르기)로 즉시 초기화 */
+function goHome(opts) {
+  opts = opts || {};
+  const keepStudent = opts.keepStudent !== false;
+  try {
+    G.paper = null;
+    G.answers = [];
+    G.essay = {};
+    G.ox = {};
+    G.rubric = {};
+    G.items = null;
+    if (!keepStudent) G.student = null;
+    W.twins = null;
+    hideUndo();
+    showTab(1);
+    setStep(1);
+    renderNames();
+    const num = $('#paperCodeInput'); if (num) num.value = '';
+    const grid = $('#ansGrid'); if (grid) grid.innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (e) { }
+}
+function openStepFromBar(n) {
+  n = Number(n) || 1;
+  if (n === 1) { goHome(); return; }
+  showTab(1);
+  if (n === 2) {
+    if (!G.student) { setStep(1); toast('먼저 이름을 골라 주세요.', true); return; }
+    setStep(2); renderPaperPicker(); return;
+  }
+  if (!G.paper) { setStep(G.student ? 2 : 1); toast(G.student ? '시험지를 먼저 골라 주세요.' : '먼저 이름을 골라 주세요.', true); return; }
+  setStep(3); renderAnswerGrid();
 }
 function setStep(n) {
   G.step = n;
@@ -8511,7 +8549,19 @@ function findStuByCodeInput() {
   setTimeout(function () { if (G.student && G.student.id === s.id) { setStep(2); renderPaperPicker(); } }, 260);
 }
 function initTabs() {
-  $$('.tab').forEach(function (b) { b.addEventListener('click', function () { showTab(+b.dataset.tab); }); });
+  $$('.tab').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const n = +b.dataset.tab;
+      const already = (n === 1 && LAST_TAB === 1 && G.step !== 1);
+      showTab(n);
+      /* 1 채점하기를 다시 누르면 언제나 STEP 1(이름 고르기)로 */
+      if (n === 1) {
+        if (already) goHome();
+        else if (G.step !== 1 && !G.paper) setStep(1);
+      }
+      LAST_TAB = n;
+    });
+  });
 }
 function initGrades() {
   $('#todayLabel').textContent = todayISO().replace(/-/g, '.') + ' ' + ['일', '월', '화', '수', '목', '금', '토'][new Date().getDay()] + '요일';
@@ -8921,6 +8971,16 @@ window.__mathonSync = SYNC;
 
 function init() {
   loadDB();
+  try {
+    const brand = document.querySelector('.brand');
+    if (brand) {
+      brand.setAttribute('title', '매쓰온 홈(1 채점하기 처음 화면)으로');
+      brand.addEventListener('click', function () { goHome(); });
+    }
+    $$('#gradeSteps .s').forEach(function (s) {
+      s.addEventListener('click', function () { openStepFromBar(s.dataset.step); });
+    });
+  } catch (e) { }
   try { hydrateAllFixed(); } catch (e) { /* 정답표 보충 실패해도 화면은 뜹니다 */ }
   initTabs(); initGrades(); initWrong(); initPapers(); initRecords();
   if (typeof initV2 === 'function') initV2();
@@ -9010,7 +9070,15 @@ function selfTest() {
     ok('문제 사진 도우미', typeof phResizeFile === 'function' && typeof phOpenCam === 'function' && typeof phAttach === 'function');
     ok('사진 저장 형식', JSON.parse(JSON.stringify({ photo: 'data:image/jpeg;base64,AAA' })).photo.length > 10);
     ok('4번 탭 삭제 함수', typeof deleteResultById === 'function' && typeof removeResultAt === 'function');
-    // 10. 채점 흐름: 중1 5회 객관식 만점이면 80점
+    // 10. 홈 복귀(1번 탭 STEP 1)
+    (function () {
+      const keepStep = G.step, keepPaper = G.paper;
+      G.paper = fixedPaper('WY-E3-U5-01'); G.answers = [1, 2, 3]; setStep(3);
+      goHome();
+      ok('홈 복귀: STEP 1·시험지 해제', G.step === 1 && !G.paper && document.querySelector('#panel-1').classList.contains('on'));
+      G.paper = keepPaper; setStep(keepStep || 1);
+    })();
+    // 11. 채점 흐름: 중1 5회 객관식 만점이면 80점
     (function () {
       const p = fixedPaper('WY-M1-05');
       const plan = paperScorePlan(p);
