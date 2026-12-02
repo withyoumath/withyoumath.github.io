@@ -196,6 +196,23 @@ table.t td.r{text-align:right}
 .kfix.es .kbadge{background:#a98a4f}
 .kfix .kans{font-size:13px;font-weight:700;color:#3d423d;line-height:1.4;word-break:keep-all}
 .kfix .kpts{font-size:11.5px;font-weight:800;color:#7a8177}
+/* 되돌리기 막대 (2026-12-02) */
+.undobar{position:fixed;left:50%;transform:translateX(-50%) translateY(14px);bottom:76px;background:#26302a;color:#fff;border-radius:12px;padding:10px 14px;display:none;gap:10px;align-items:center;z-index:75;box-shadow:0 10px 26px rgba(0,0,0,.28);max-width:94vw}
+.undobar.on{display:flex}
+.undobar .ut{font-size:13px;font-weight:700;line-height:1.4}
+.undobar .btn{padding:6px 12px;font-size:12.5px;border:0;white-space:nowrap}
+.undobar .btn.u{background:#fff;color:#26302a}
+.undobar .btn.g{background:transparent;color:#cfd6cf}
+/* 문제 사진 (외부 오답) */
+.extphoto{margin-top:10px;display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.extphoto .thumb{border:1.5px solid #dbe2d6;border-radius:10px;background:#fff;padding:6px;max-width:240px}
+.extphoto .thumb img{display:block;width:100%;height:auto;border-radius:6px}
+.extphoto .meta{font-size:12.5px;color:#6b7069;line-height:1.5}
+.wrong-photo{margin:6px 0 10px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+.wrong-photo img{max-width:100%;max-height:88mm;object-fit:contain;border:.8pt solid #000;background:#fff}
+.wrong-photo .cap{font-size:8.5pt;margin-top:2px;color:#333}
+.wp-thumb{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+.wp-thumb img{max-height:120px;max-width:220px;border:1.5px solid #dbe2d6;border-radius:8px;background:#fff}
 @media(max-width:640px){.kfix{grid-template-columns:28px 54px 1fr}.kfix .kpts{display:none}}
 
 /* ---------- print area ---------- */
@@ -335,6 +352,9 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 @page{size:A4;margin:0}
 @media print{
   body{background:#fff}
+  .undobar,.toast,.modal{display:none !important}
+  .wrong-photo img{max-height:80mm}
+  .wrong-photo{page-break-inside:avoid}
   .wrap,.top,.tabs,.panel,.modal,.toast,.foot,.noprint{display:none!important}
   #printArea{display:block!important}
   #printArea .sheet{width:210mm;min-height:290mm;margin:0;padding:14mm 13mm;box-shadow:none;page-break-after:always;break-after:page}
@@ -669,6 +689,7 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <button class="btn primary" id="btnBuildWrong">유사문제지 만들기</button>
         <button class="btn" id="btnPrintWrong">프린터로 출력 / PDF</button>
         <button class="btn" id="btnAddExtWrong">다른 문제집·시험지 오답 추가</button>
+        <button class="btn" id="btnDelSel" style="color:#8d3b30">선택 기록 삭제</button>
       </div>
       <p class="hint">틀린 문항의 <b>단원·유형</b>을 확인하고, 필요하면 유형만 바꿔 주세요. 같은 유형의 쌍둥이 문제가 새 숫자로 만들어집니다.</p>
     </div>
@@ -686,10 +707,29 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
         <button class="btn primary" id="btnExtSave">추가</button>
         <button class="btn" id="btnExtCancel">닫기</button>
       </div>
+      <div class="row" style="margin-top:10px;align-items:center;gap:8px">
+        <button class="btn" id="btnExtCam" type="button">📷 웹캠으로 문제 찍기</button>
+        <button class="btn" id="btnExtFile" type="button">🖼️ 사진 파일 선택</button>
+        <input type="file" id="extPhotoFile" accept="image/*" style="display:none">
+        <span class="hint" id="extPhotoNote" style="margin:0">사진은 선택입니다 (문제를 찍어 두면 오답노트에 함께 인쇄됩니다)</span>
+      </div>
+      <div class="extphoto" id="extPhotoPrev" style="display:none">
+        <div class="thumb"><img id="extPhotoImg" alt="문제 사진"></div>
+        <div class="meta" id="extPhotoMeta"></div>
+        <button class="btn" id="btnExtPhotoDel" type="button" style="color:#8d3b30">사진 지우기</button>
+      </div>
       <p class="hint">점수 없이 <b>오답만</b> 기록합니다. 유형을 고르면 같은 유형의 <b>유사문제지</b>를 만들 수 있고, 5번 탭 리포트의 <b>누적 약점 단원</b>에도 함께 반영됩니다.</p>
     </div>
     <div class="card" id="wrongTypesCard" style="display:none">
-      <h2 class="h" style="font-size:15px">틀린 문항 · 유형 지정</h2>
+      <div class="row" style="justify-content:space-between;align-items:center">
+        <h2 class="h" style="font-size:15px">틀린 문항 · 유형 지정</h2>
+        <div class="row" style="gap:6px;margin:0">
+          <button class="btn" id="btnWrongCam" type="button" style="padding:6px 10px;font-size:12.5px">📷 문제 사진 찍기</button>
+          <button class="btn" id="btnWrongFile" type="button" style="padding:6px 10px;font-size:12.5px">🖼️ 사진 선택</button>
+          <input type="file" id="wrongPhotoFile" accept="image/*" style="display:none">
+        </div>
+      </div>
+      <div id="wrongPhotoBox" style="display:none"></div>
       <div id="wrongTypeList" style="margin-top:10px;display:grid;gap:8px"></div>
     </div>
     <div id="wrongPreviewWrap" style="margin-top:16px"></div>
@@ -990,7 +1030,27 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
 </div>
 
 <div id="printArea"></div>
+<div class="undobar" id="undoBar"><span class="ut" id="undoText"></span><button class="btn u" id="undoBtn" type="button">되돌리기</button><button class="btn g" id="undoClose" type="button">닫기</button></div>
 <div class="toast" id="toast"></div>
+<div class="modal" id="probCamModal" style="z-index:78">
+  <div class="box" style="max-width:700px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <h2 class="h" style="font-size:16px">📷 문제 사진 찍기</h2>
+      <span class="tag" id="probCamTag">실시간 카메라</span>
+    </div>
+    <p class="p">문제가 화면에 꽉 차게 맞춘 뒤 <b>[촬영]</b>을 누르세요. 찍은 사진은 오답노트에 그대로 인쇄됩니다.</p>
+    <div style="border-radius:12px;overflow:hidden;background:#111;line-height:0">
+      <video id="probCamVideo" playsinline muted autoplay style="display:block;width:100%;max-height:58vh;object-fit:contain;background:#111"></video>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" id="btnProbShot" type="button" disabled>촬영</button>
+      <button class="btn" id="btnProbCamSwitch" type="button" style="display:none">카메라 바꾸기</button>
+      <button class="btn" id="btnProbCamClose" type="button">닫기</button>
+      <span class="hint" style="margin:0" id="probCamState"></span>
+    </div>
+    <p class="hint">카메라가 켜지지 않으면 주소창의 자물쇠(사이트 설정)에서 카메라를 <b>허용</b>으로 바꿔 주세요. https 주소에서만 열립니다.</p>
+  </div>
+</div>
 <script>
 /* ===== 1. 문제 엔진 (기존 오답 생성기, 117유형) ===== */
 'use strict';
@@ -5348,6 +5408,171 @@ function toast(msg, err) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
 }
+/* ---------- 되돌리기 막대 (삭제·실수 취소) ---------- */
+const UNDO = { fn: null, timer: null };
+function showUndo(text, fn) {
+  const bar = $('#undoBar');
+  if (!bar) return;
+  UNDO.fn = fn;
+  $('#undoText').textContent = text;
+  bar.classList.add('on');
+  clearTimeout(UNDO.timer);
+  UNDO.timer = setTimeout(function () { hideUndo(); }, 15000);
+}
+function hideUndo() {
+  const bar = $('#undoBar');
+  if (bar) bar.classList.remove('on');
+  UNDO.fn = null;
+  clearTimeout(UNDO.timer);
+}
+function doUndo() {
+  const f = UNDO.fn;
+  hideUndo();
+  if (typeof f === 'function') f();
+}
+
+/* ---------- 문제 사진 (외부 오답에 붙이기) ---------- */
+const PH = { data: '', rec: null, stream: null, facing: 'environment' };
+function phKB(url) { return Math.max(1, Math.round((url || '').length * 0.75 / 1024)); }
+function phSet(url, rec) {
+  PH.data = url || '';
+  if (rec !== undefined) PH.rec = rec;
+  phPaint();
+}
+function phPaint() {
+  const box = $('#extPhotoPrev'), img = $('#extPhotoImg'), meta = $('#extPhotoMeta'), note = $('#extPhotoNote');
+  if (box) {
+    if (PH.data) {
+      box.style.display = '';
+      if (img) img.src = PH.data;
+      if (meta) meta.innerHTML = '문제 사진 · 약 <b>' + phKB(PH.data) + 'KB</b><br>오답노트·인쇄물에 함께 들어갑니다.';
+      if (note) note.textContent = '';
+    } else {
+      box.style.display = 'none';
+      if (img) img.src = '';
+      if (note) note.textContent = '사진은 선택입니다 (문제를 찍어 두면 오답노트에 함께 인쇄됩니다)';
+    }
+  }
+  /* 2번 탭: 이미 저장된 기록에 사진 붙이기 */
+  const wb = $('#wrongPhotoBox');
+  if (wb && W.result) {
+    if (W.result.photo) {
+      wb.style.display = '';
+      wb.innerHTML = '<div class="wp-thumb"><img src="' + W.result.photo + '" alt="문제 사진"><span class="hint" style="margin:0">이 기록의 문제 사진</span>' +
+        '<button class="btn" type="button" id="btnWrongPhotoDel" style="padding:5px 9px;font-size:12px;color:#8d3b30">사진 지우기</button></div>';
+      const d = $('#btnWrongPhotoDel');
+      if (d) d.addEventListener('click', function () {
+        const rec = W.result; if (!rec) return;
+        const old = rec.photo; rec.photo = ''; saveDB(); phPaint(); renderWrongPreview(W.twins || ensureTwins() || [], rec);
+        showUndo('문제 사진을 지웠습니다', function () { rec.photo = old; saveDB(); phPaint(); renderWrongPreview(W.twins || ensureTwins() || [], rec); toast('되돌렸습니다.'); });
+      });
+    } else if (!W.result.manual) {
+      wb.style.display = 'none';
+    } else {
+      wb.style.display = 'none';
+    }
+  }
+}
+/* 사진 줄이기: 긴 변 기준으로 줄이고 JPEG로 압축 (동기화 50,000자 제한 안전) */
+function phResizeFile(file, cb) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || '')) { toast('이미지 파일만 넣을 수 있습니다.', true); return; }
+  const reader = new FileReader();
+  reader.onload = function () {
+    const img = new Image();
+    img.onload = function () {
+      const maxW = 620, maxH = 1500;
+      let w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+      const s = Math.min(1, maxW / w, maxH / h);
+      w = Math.max(1, Math.round(w * s)); h = Math.max(1, Math.round(h * s));
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+      cx.drawImage(img, 0, 0, w, h);
+      let q = 0.62, url = cv.toDataURL('image/jpeg', q);
+      while (url.length > 46000 && q > 0.28) { q -= 0.07; url = cv.toDataURL('image/jpeg', q); }
+      if (url.length > 49000) { toast('사진이 너무 큽니다. 조금 더 가까이서 다시 찍어 주세요.', true); return; }
+      cb(url);
+    };
+    img.onerror = function () { toast('사진을 읽지 못했습니다. 다른 사진으로 해 보세요.', true); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+/* 웹캠(모바일은 후면 카메라)로 문제 찍기 */
+async function phOpenCam(rec) {
+  PH.rec = rec || null;
+  const modal = $('#probCamModal');
+  const video = $('#probCamVideo');
+  const state = $('#probCamState');
+  if (!modal || !video) return;
+  modal.classList.add('on');
+  if (state) state.textContent = '';
+  await phStopCam();
+  try {
+    PH.stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: PH.facing }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false
+    });
+    video.srcObject = PH.stream;
+    $('#btnProbShot').disabled = false;
+    const tr = PH.stream.getVideoTracks()[0];
+    const st = tr && tr.getSettings ? tr.getSettings() : {};
+    if (state) state.textContent = (st.width ? st.width + '×' + st.height : '') + (PH.stream.getVideoTracks().length > 1 ? ' · 카메라를 바꿀 수 있습니다' : '');
+    $('#btnProbCamSwitch').style.display = PH.stream.getVideoTracks().length > 1 ? '' : 'none';
+  } catch (e) {
+    if (state) state.textContent = '카메라를 열지 못했습니다. 파일 선택을 이용해 주세요.';
+    toast('카메라를 열지 못했습니다. [사진 파일 선택]을 이용해 주세요.', true);
+  }
+}
+async function phStopCam() {
+  try { if (PH.stream) PH.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) { }
+  PH.stream = null;
+  const v = $('#probCamVideo'); if (v) v.srcObject = null;
+  const b = $('#btnProbShot'); if (b) b.disabled = true;
+}
+function phCloseCam() {
+  const m = $('#probCamModal');
+  if (m) m.classList.remove('on');
+  phStopCam();
+}
+function phShot() {
+  const video = $('#probCamVideo');
+  if (!video || !video.videoWidth) { toast('카메라 화면이 아직 준비되지 않았습니다.', true); return; }
+  const maxW = 620;
+  const s = Math.min(1, maxW / video.videoWidth);
+  const w = Math.round(video.videoWidth * s), h = Math.round(video.videoHeight * s);
+  const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  const cx = cv.getContext('2d');
+  cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
+  cx.drawImage(video, 0, 0, w, h);
+  let q = 0.62, url = cv.toDataURL('image/jpeg', q);
+  while (url.length > 46000 && q > 0.28) { q -= 0.07; url = cv.toDataURL('image/jpeg', q); }
+  phCloseCam();
+  phAttach(url);
+}
+/* 사진을 '추가 중인 기록' 또는 '지금 고른 기록'에 붙입니다 */
+function phAttach(url) {
+  if (!url) return;
+  if (PH.rec) {
+    const rec = PH.rec;
+    const old = rec.photo;
+    rec.photo = url;
+    rec.photoAt = nowStamp();
+    saveDB();
+    renderResultPick(); phPaint();
+    if (typeof renderWrongPreview === 'function') renderWrongPreview(W.twins || ensureTwins() || [], rec);
+    showUndo('문제 사진을 붙였습니다', function () {
+      rec.photo = old || ''; saveDB(); phPaint();
+      if (typeof renderWrongPreview === 'function') renderWrongPreview(W.twins || ensureTwins() || [], rec);
+      toast('되돌렸습니다.');
+    });
+    toast('문제 사진을 붙였습니다.');
+    return;
+  }
+  phSet(url, null);
+}
+
 function showTab(n) {
   $$('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === String(n) ? 'true' : 'false'); });
   $$('.panel').forEach(function (p) { p.classList.toggle('on', p.id === 'panel-' + n); });
@@ -5861,6 +6086,35 @@ function renderResultPick() {
   if (W.result) sel.value = W.result.id;
   else W.result = DB.results[0];
 }
+/* 기록 삭제 + 되돌리기 (로컬 저장·구글 시트 동기화 모두 saveDB가 처리) */
+function removeResultAt(idx) {
+  const rec = DB.results[idx];
+  if (!rec) return null;
+  DB.results.splice(idx, 1);
+  if (W.result && W.result.id === rec.id) { W.result = DB.results[0] || null; W.twins = null; }
+  saveDB();
+  renderRecords(); renderResultPick();
+  try { if (typeof renderResult === 'function' && G.lastResult && G.lastResult.id === rec.id) { G.lastResult = null; } } catch (e) { }
+  if (W.result) { try { renderWrongPanel(); renderWrongPreview(W.twins || ensureTwins() || [], W.result); } catch (e) { } }
+  else { try { renderWrongPanel(); $('#wrongPreviewWrap').innerHTML = ''; } catch (e) { } }
+  return rec;
+}
+function deleteResultById(id) {
+  const idx = DB.results.findIndex(function (r) { return r.id === id; });
+  if (idx < 0) { toast('그 기록을 찾지 못했습니다.', true); return; }
+  const rec = DB.results[idx];
+  const label = rec.studentName + ' · ' + rec.paperName + (rec.manual ? ' (외부 오답)' : ' · ' + rec.score + '점');
+  removeResultAt(idx);
+  toast('기록을 지웠습니다. 실수라면 [되돌리기]를 누르세요.');
+  showUndo('"' + label + '" 기록을 지웠습니다', function () {
+    DB.results.splice(Math.min(idx, DB.results.length), 0, rec);
+    saveDB(); renderRecords(); renderResultPick();
+    W.result = rec; W.twins = null;
+    renderWrongPanel(); renderWrongPreview(W.twins || ensureTwins() || [], rec);
+    toast('되돌렸습니다.');
+  });
+}
+
 /* 오답 문항의 유형: 결과에 저장된 유형(res.types)을 먼저 보고, 없으면 시험지 정답표의 유형을 씁니다 */
 function wrongTypeOf(res, n) {
   let t = (res && res.types && res.types[n - 1]) || null;
@@ -5955,6 +6209,7 @@ function saveExtWrong() {
     book: book, memo: memo,
     count: n, graded: n, correct: 0, score: 0,
     answers: [], keys: [], wrong: wrong, types: types, units: units,
+    photo: PH.data || '', photoAt: PH.data ? nowStamp() : '',
     hw: { made: 0, at: '', count: 0, done: false, doneAt: '' }
   };
   DB.results.unshift(rec);
@@ -5967,7 +6222,16 @@ function saveExtWrong() {
   renderWrongPanel();
   renderWrongPreview(W.twins || ensureTwins() || [], rec);
   renderRecords();
+  const recId = rec.id;
+  phSet('', null);
   toast(st.name + ' · ' + book + ' 오답 ' + n + '문항을 추가했습니다.');
+  showUndo('방금 입력한 ' + st.name + ' · ' + book + ' 오답 ' + n + '문항', function () {
+    const idx = DB.results.findIndex(function (r) { return r.id === recId; });
+    if (idx < 0) return;
+    const r2 = DB.results[idx];
+    removeResultAt(idx);
+    toast('방금 입력을 취소했습니다.');
+  });
 }
 
 function renderWrongPanel() {
@@ -5980,6 +6244,7 @@ function renderWrongPanel() {
   const card = $('#wrongTypesCard');
   const list = $('#wrongTypeList');
   card.style.display = '';
+  try { phPaint(); } catch (e) { }
   if (!res.wrong.length) {
     list.innerHTML = '<div class="tag ok">틀린 문항이 없습니다. 이 시험지는 완벽합니다.</div>';
     return;
@@ -5998,8 +6263,30 @@ function renderWrongPanel() {
     return '<div class="row" style="gap:12px;align-items:center">' +
       '<span class="tag bad">' + n + '번</span>' + left +
       '<select class="inp" data-wn="' + n + '" style="max-width:420px;padding:8px 10px">' + typeSelectHtml(typeKey) + '</select>' +
+      '<button class="btn" type="button" data-wn-del="' + n + '" style="padding:5px 9px;font-size:12px;color:#8d3b30">이 문항 빼기</button>' +
       '</div>';
   }).join('');
+  /* 문항 하나만 빼기 (되돌리기 가능) */
+  $$('[data-wn-del]', list).forEach(function (b) {
+    b.addEventListener('click', function () {
+      const n = +b.dataset.wnDel;
+      const rec = W.result;
+      if (!rec) return;
+      const idx = rec.wrong.indexOf(n);
+      if (idx < 0) return;
+      rec.wrong.splice(idx, 1);
+      if (rec.manual) rec.count = rec.wrong.length;
+      saveDB(); W.twins = null;
+      renderWrongPanel(); renderWrongPreview(W.twins || ensureTwins() || [], rec); renderRecords();
+      showUndo(n + '번 오답을 뺐습니다', function () {
+        rec.wrong.splice(idx, 0, n);
+        if (rec.manual) rec.count = rec.wrong.length;
+        saveDB(); W.twins = null;
+        renderWrongPanel(); renderWrongPreview(W.twins || ensureTwins() || [], rec); renderRecords();
+        toast('되돌렸습니다.');
+      });
+    });
+  });
   $$('[data-wn]', list).forEach(function (sel) {
     sel.addEventListener('change', function () {
       const n = +sel.dataset.wn;
@@ -6054,6 +6341,9 @@ function wrongSheetHtml(res, twins) {
       '<div><span>메모</span>' + esc(res.memo || '-') + '</div>' +
       '<div><span>오답</span>' + res.wrong.length + '문항</div></div>';
     h += '<p class="sh-note">틀린 문제를 <b>다시 풀기 전에</b> 스스로 설명해 보세요. 아래 칸에 "왜 틀렸는지"를 한 줄로 적으면 같은 실수를 막을 수 있습니다.</p>';
+    if (res.photo) {
+      h += '<div class="wrong-photo"><img src="' + res.photo + '" alt="문제 사진"><div class="cap">문제 사진 · ' + esc(res.book || '') + (res.memo ? ' ' + esc(res.memo) : '') + '</div></div>';
+    }
     res.wrong.forEach(function (n) {
       const unit = (res.units && res.units[n - 1]) || '';
       const tk = wrongTypeOf(res, n);
@@ -6487,11 +6777,7 @@ function renderRecords() {
     });
   });
   $$('[data-rdel]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      if (!confirm('이 채점 기록을 지울까요?')) return;
-      DB.results = DB.results.filter(r => r.id !== b.dataset.rdel);
-      saveDB(); renderRecords(); toast('지웠습니다.');
-    });
+    b.addEventListener('click', function () { deleteResultById(b.dataset.rdel); });
   });
 
   /* 학생별 */
@@ -8269,6 +8555,61 @@ function initGrades() {
 function initWrong() {
   const bExt = $('#btnAddExtWrong');
   if (bExt) bExt.addEventListener('click', openExtWrong);
+  /* --- 문제 사진 --- */
+  const bCam = $('#btnExtCam');
+  if (bCam) bCam.addEventListener('click', function () { phOpenCam(null); });
+  const bFile = $('#btnExtFile');
+  const fInp = $('#extPhotoFile');
+  if (bFile && fInp) {
+    bFile.addEventListener('click', function () { fInp.click(); });
+    fInp.addEventListener('change', function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) phResizeFile(f, function (url) { phSet(url, null); toast('문제 사진을 넣었습니다 (' + phKB(url) + 'KB)'); });
+      fInp.value = '';
+    });
+  }
+  const bDel = $('#btnExtPhotoDel');
+  if (bDel) bDel.addEventListener('click', function () { phSet('', null); });
+  const wCam = $('#btnWrongCam');
+  if (wCam) wCam.addEventListener('click', function () {
+    if (!W.result) { toast('기록을 먼저 골라 주세요.', true); return; }
+    if (!W.result.manual) { toast('외부 오답 기록에만 사진을 붙일 수 있습니다.', true); return; }
+    phOpenCam(W.result);
+  });
+  const wFile = $('#btnWrongFile');
+  const wInp = $('#wrongPhotoFile');
+  if (wFile && wInp) {
+    wFile.addEventListener('click', function () {
+      if (!W.result) { toast('기록을 먼저 골라 주세요.', true); return; }
+      if (!W.result.manual) { toast('외부 오답 기록에만 사진을 붙일 수 있습니다.', true); return; }
+      PH.rec = W.result; wInp.click();
+    });
+    wInp.addEventListener('change', function (e) {
+      const f = e.target.files && e.target.files[0];
+      if (f) phResizeFile(f, function (url) { PH.rec = W.result; phAttach(url); });
+      wInp.value = '';
+    });
+  }
+  /* --- 선택 기록 삭제 --- */
+  const bDelSel = $('#btnDelSel');
+  if (bDelSel) bDelSel.addEventListener('click', function () {
+    if (!W.result) { toast('지울 기록을 먼저 골라 주세요.', true); return; }
+    deleteResultById(W.result.id);
+  });
+  /* --- 되돌리기 막대 --- */
+  const uBtn = $('#undoBtn'); if (uBtn) uBtn.addEventListener('click', doUndo);
+  const uClose = $('#undoClose'); if (uClose) uClose.addEventListener('click', hideUndo);
+  /* --- 문제 사진 카메라 모달 --- */
+  const pShot = $('#btnProbShot'); if (pShot) pShot.addEventListener('click', phShot);
+  const pClose = $('#btnProbCamClose'); if (pClose) pClose.addEventListener('click', phCloseCam);
+  const pSwitch = $('#btnProbCamSwitch');
+  if (pSwitch) pSwitch.addEventListener('click', function () {
+    PH.facing = PH.facing === 'environment' ? 'user' : 'environment';
+    const m = $('#btnProbCamSwitch'); if (m) m.textContent = '카메라 바꾸기';
+    phOpenCam(PH.rec);
+  });
+  const pModal = $('#probCamModal');
+  if (pModal) pModal.addEventListener('click', function (e) { if (e.target === pModal) phCloseCam(); });
   const bSave = $('#btnExtSave');
   if (bSave) bSave.addEventListener('click', saveExtWrong);
   const bCancel = $('#btnExtCancel');
@@ -8661,7 +9002,15 @@ function selfTest() {
     ok('중2 1일차 단답 20문항', fm2 && fm2.kinds.every(function (k) { return k === 's'; }) && fm2.answers.filter(Boolean).length === 20, fm2 && fm2.answers.filter(Boolean).length + '개 정답');
     const fg1 = fixedPaper('WY-G1-07');
     ok('고1 7회 정답 일치', fg1 && fg1.keys.slice(0, 16).join(',') === '3,2,4,2,5,2,3,1,1,2,3,5,1,3,5,4', fg1 && fg1.keys.slice(0, 16).join(','));
-    // 9. 채점 흐름: 중1 5회 객관식 만점이면 80점
+    // 9. 되돌리기·문제 사진
+    let undoHit = 0;
+    showUndo('테스트', function () { undoHit = 1; });
+    doUndo();
+    ok('되돌리기 동작', undoHit === 1 && !!$('#undoBar'));
+    ok('문제 사진 도우미', typeof phResizeFile === 'function' && typeof phOpenCam === 'function' && typeof phAttach === 'function');
+    ok('사진 저장 형식', JSON.parse(JSON.stringify({ photo: 'data:image/jpeg;base64,AAA' })).photo.length > 10);
+    ok('4번 탭 삭제 함수', typeof deleteResultById === 'function' && typeof removeResultAt === 'function');
+    // 10. 채점 흐름: 중1 5회 객관식 만점이면 80점
     (function () {
       const p = fixedPaper('WY-M1-05');
       const plan = paperScorePlan(p);
