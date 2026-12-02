@@ -7501,8 +7501,9 @@ function omrBackSvg(count, opt) {
     s.push('<line x1="45" y1="' + y0.toFixed(2) + '" x2="45" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
     s.push('<line x1="62" y1="' + y0.toFixed(2) + '" x2="62" y2="' + (y0 + 7.0).toFixed(2) + '" stroke="#000" stroke-width="0.3"/>');
     const no = meta.essays[r] || '';
-    s.push('<text x="6.0" y="' + (y0 + 4.6).toFixed(2) + '" font-size="2.4" font-weight="800" fill="#000">서술형 ' + (no || (r + 1)) + '번</text>');
-    s.push('<text x="31.5" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">배점 ' + (no && meta.pts[no - 1] ? meta.pts[no - 1] : '') + '점</text>');
+    s.push('<text x="6.0" y="' + (y0 + 4.6).toFixed(2) + '" font-size="2.4" font-weight="800" fill="#000">' + (no ? ('서술형 ' + no + '번') : '서술형 (   )번') + '</text>');
+    const ptxt = no && meta.pts[no - 1] ? ('배점 ' + meta.pts[no - 1] + '점') : '배점';
+    s.push('<text x="31.5" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">' + ptxt + '</text>');
     s.push('<text x="46.5" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">득점</text>');
     s.push('<text x="63.0" y="' + (y0 + 4.6).toFixed(2) + '" font-size="1.9" fill="#000">확인</text>');
     const lh = 6.4, lines = Math.floor((rh2 - 7.0 - 3.0) / lh);
