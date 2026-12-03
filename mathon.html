@@ -1221,6 +1221,11 @@ function fmt(x) {
   return String(Math.round(x * 100) / 100);
 }
 function setStr(txt) { return '{ <i class="v">x</i> | ' + txt + ' }'; }
+/* 점수 표시: 소수 첫째 자리까지 (부분점수가 반올림으로 사라지지 않게). 80.0 → 80 */
+function scoreTxt(v) {
+  const n = Math.round((+v || 0) * 10) / 10;
+  return Math.abs(n - Math.round(n)) < 1e-9 ? String(Math.round(n)) : n.toFixed(1);
+}
 function deg(x) { return x + '°'; }
 
 /* choice builder: correct + up to 4 wrongs, deduped, shuffled */
@@ -6122,7 +6127,7 @@ function gradeNow(opts) {
   }
   const skipped = p.count - graded - essayCnt - shortMissing;
   const totalPts = plan.total || 100;
-  const score = totalPts ? Math.round(earned / totalPts * 100) : 0;
+  const score = totalPts ? Math.round(earned / totalPts * 1000) / 10 : 0;   /* 0.1점 단위 */
   const res = {
     id: uid('r'), at: nowStamp(), ts: Date.now(),
     studentId: G.student ? G.student.id : '', studentName: G.student ? G.student.name : '학생',
@@ -6146,7 +6151,7 @@ function gradeNow(opts) {
     const extra = [];
     if (essayMissing) extra.push('서술형 ' + essayMissing + '문항 미입력은 0점 처리');
     if (shortMissing) extra.push('단답형 ' + shortMissing + '문항 미채점은 0점 처리');
-    toast('채점 완료 · ' + score + '점 (' + earned + '/' + totalPts + '점 · 기록에 저장했습니다)' + (extra.length ? ' · ' + extra.join(' · ') : ''), !!(essayMissing || shortMissing));
+    toast('채점 완료 · ' + scoreTxt(score) + '점 (' + earned + '/' + totalPts + '점 · 기록에 저장했습니다)' + (extra.length ? ' · ' + extra.join(' · ') : ''), !!(essayMissing || shortMissing));
   }
   return res;
 }
@@ -6154,7 +6159,7 @@ function gradeNow(opts) {
 function renderResult(res) {
   const graded = res.graded || res.count;
   $('#resTitle').textContent = res.studentName + ' · ' + res.paperName;
-  $('#resScore').innerHTML = res.score + '<small>점</small>';
+  $('#resScore').innerHTML = scoreTxt(res.score) + '<small>점</small>';
   const essayFull = res.essayFull || 0;
   const hasEssay = !!(res.essayCnt);
   const hasShort = (res.kinds || []).indexOf('s') >= 0;
@@ -6231,7 +6236,7 @@ function renderResultPick() {
     return;
   }
   sel.innerHTML = DB.results.slice(0, 60).map(function (r) {
-    const tail = r.manual ? (' · 외부 오답 ' + r.wrong.length + '문항') : (' · ' + r.score + '점 (틀린 ' + r.wrong.length + ')');
+    const tail = r.manual ? (' · 외부 오답 ' + r.wrong.length + '문항') : (' · ' + scoreTxt(r.score) + '점 (틀린 ' + r.wrong.length + ')');
     return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.studentName) + ' · ' + esc(r.paperName) + tail + '</option>';
   }).join('');
   if (W.result) sel.value = W.result.id;
@@ -6254,7 +6259,7 @@ function deleteResultById(id) {
   const idx = DB.results.findIndex(function (r) { return r.id === id; });
   if (idx < 0) { toast('그 기록을 찾지 못했습니다.', true); return; }
   const rec = DB.results[idx];
-  const label = rec.studentName + ' · ' + rec.paperName + (rec.manual ? ' (외부 오답)' : ' · ' + rec.score + '점');
+  const label = rec.studentName + ' · ' + rec.paperName + (rec.manual ? ' (외부 오답)' : ' · ' + scoreTxt(rec.score) + '점');
   removeResultAt(idx);
   toast('기록을 지웠습니다. 실수라면 [되돌리기]를 누르세요.');
   showUndo('"' + label + '" 기록을 지웠습니다', function () {
@@ -6509,7 +6514,7 @@ function wrongSheetHtml(res, twins) {
   h += sheetHead('오답 노트', res.studentName + ' · ' + (paper.name || ''), res.at.slice(0, 10));
   h += '<div class="sh-meta"><div><span>학생</span>' + esc(res.studentName) + '</div>' +
     '<div><span>시험지</span>' + esc(res.paperCode) + '</div>' +
-    '<div><span>점수</span>' + res.score + '점 (' + res.correct + '/' + res.count + ')</div>' +
+    '<div><span>점수</span>' + scoreTxt(res.score) + '점 (' + res.correct + '/' + res.count + ')</div>' +
     '<div><span>틀린 문항</span>' + (res.wrong.join(', ') || '없음') + '</div></div>';
   h += '<p class="sh-note">틀린 문항을 <b>다시 풀기 전에</b> 스스로 설명해 보세요. 아래 칸에 "왜 틀렸는지"를 한 줄로 적으면 같은 실수를 막을 수 있습니다.</p>';
   res.wrong.forEach(function (n) {
@@ -6872,14 +6877,14 @@ function renderRecords() {
   const list = DB.results;
   const scored = list.filter(function (r) { return !r.manual; });
   $('#statAll').textContent = list.length + '건';
-  const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.score, 0) / scored.length) : 0;
-  $('#statAvg').textContent = scored.length ? avg + '점' : '-';
+  const avg = scored.length ? Math.round(scored.reduce((a, b) => a + b.score, 0) / scored.length * 10) / 10 : 0;
+  $('#statAvg').textContent = scored.length ? scoreTxt(avg) + '점' : '-';
 
   $('#recordTable').innerHTML = '<thead><tr><th>일시</th><th>학생</th><th>시험지</th><th class="r">점수</th><th>틀린 문항</th><th></th></tr></thead><tbody>' +
     (list.length ? list.map(function (r) {
       return '<tr><td style="white-space:nowrap">' + esc(r.at) + '</td><td><b>' + esc(r.studentName) + '</b></td>' +
         '<td>' + esc(r.paperName) + '<div style="font-size:11.5px;color:var(--muted)">' + esc(r.paperCode) + '</div></td>' +
-        '<td class="r"><b>' + (r.manual ? '오답' : r.score) + '</b></td><td>' + (r.manual ? (esc(r.book || '') + ' · ' + r.wrong.length + '문항') : (r.wrong.join(', ') || '-')) + '</td>' +
+        '<td class="r"><b>' + (r.manual ? '오답' : scoreTxt(r.score)) + '</b></td><td>' + (r.manual ? (esc(r.book || '') + ' · ' + r.wrong.length + '문항') : (r.wrong.join(', ') || '-')) + '</td>' +
         '<td class="r"><button class="btn" data-wrong="' + r.id + '" style="padding:5px 9px;font-size:12px">오답지</button> ' +
         '<button class="btn" data-rdel="' + r.id + '" style="padding:5px 9px;font-size:12px;color:#8d3b30">삭제</button></td></tr>';
     }).join('') : '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:26px">아직 채점 기록이 없습니다.</td></tr>') + '</tbody>';
@@ -6909,8 +6914,8 @@ function renderRecords() {
   const sRows = Object.keys(byStu).sort(function (a, b) { return byStu[b].n - byStu[a].n; }).map(function (k) {
     const o = byStu[k];
     const weak = Object.keys(o.weak).sort(function (a, b) { return o.weak[b] - o.weak[a]; }).slice(0, 3).map(u => u + '(' + o.weak[u] + ')').join(', ');
-    return '<tr><td><b>' + esc(k) + '</b></td><td class="r">' + o.n + '회</td><td class="r">' + Math.round(o.sum / o.n) + '점</td>' +
-      '<td class="r">' + o.best + '점</td><td>' + esc(weak || '-') + '</td><td style="white-space:nowrap">' + esc(o.last) + '</td></tr>';
+    return '<tr><td><b>' + esc(k) + '</b></td><td class="r">' + o.n + '회</td><td class="r">' + scoreTxt(o.sum / o.n) + '점</td>' +
+      '<td class="r">' + scoreTxt(o.best) + '점</td><td>' + esc(weak || '-') + '</td><td style="white-space:nowrap">' + esc(o.last) + '</td></tr>';
   }).join('');
   $('#studentTable').innerHTML = '<thead><tr><th>학생</th><th class="r">응시</th><th class="r">평균</th><th class="r">최고</th><th>많이 틀린 단원</th><th>최근</th></tr></thead><tbody>' +
     (sRows || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">기록이 없습니다.</td></tr>') + '</tbody>';
@@ -8473,7 +8478,7 @@ function omrBatchSaveAll() {
     const ans = new Array(p.count).fill(0);
     it.res.answers.slice(0, Math.min(p.count, it.res.answers.length)).forEach(function (a, i) { ans[i] = a || 0; });
     G.student = stu; G.answers = ans; G.essay = {}; G.ox = {};
-    try { const r = gradeNow({ silent: true }); saved.push(stu.name + ' ' + r.score + '점'); } catch (e) { }
+    try { const r = gradeNow({ silent: true }); saved.push(stu.name + ' ' + scoreTxt(r.score) + '점'); } catch (e) { }
   });
   G.student = prev.stu; G.answers = prev.ans; G.essay = prev.essay; G.ox = prev.ox;
   try { renderRecords(); } catch (e) { }
@@ -8949,7 +8954,7 @@ function buildReportData(student, res) {
   if (!cur) return null;
   const prev = idx > 0 ? hist[idx - 1] : null;
   const last5 = hist.slice(Math.max(0, idx - 4), idx + 1);
-  const avg5 = last5.length ? Math.round(last5.reduce(function (a, b) { return a + b.score; }, 0) / last5.length) : cur.score;
+  const avg5 = last5.length ? Math.round(last5.reduce(function (a, b) { return a + b.score; }, 0) / last5.length * 10) / 10 : cur.score;
   const units = unitStats([cur]);
   const named = units.filter(function (u) { return u.unit !== '단원 미지정'; });
   const strong = named.slice().sort(function (a, b) { return (b.pct - a.pct) || (b.c - a.c); })[0] || null;
@@ -8969,11 +8974,11 @@ function autoComment(d) {
   if (!d) return '';
   const c = d.cur;
   const out = [];
-  out.push(d.student.name + ' 학생은 ' + c.paperName + '에서 ' + (d.graded) + '문항 중 ' + c.correct + '문항을 맞혀 ' + c.score + '점을 받았습니다.');
+  out.push(d.student.name + ' 학생은 ' + c.paperName + '에서 ' + (d.graded) + '문항 중 ' + c.correct + '문항을 맞혀 ' + scoreTxt(c.score) + '점을 받았습니다.');
   if (d.prev) {
-    const diff = c.score - d.prev.score;
-    if (diff > 0) out.push('지난 시험(' + d.prev.score + '점)보다 ' + diff + '점 올랐습니다.');
-    else if (diff < 0) out.push('지난 시험(' + d.prev.score + '점)보다 ' + (-diff) + '점 낮았습니다. 틀린 문항을 하나씩 확인하면 다시 올릴 수 있습니다.');
+    const diff = Math.round((c.score - d.prev.score) * 10) / 10;
+    if (diff > 0) out.push('지난 시험(' + scoreTxt(d.prev.score) + '점)보다 ' + scoreTxt(diff) + '점 올랐습니다.');
+    else if (diff < 0) out.push('지난 시험(' + scoreTxt(d.prev.score) + '점)보다 ' + scoreTxt(-diff) + '점 낮았습니다. 틀린 문항을 하나씩 확인하면 다시 올릴 수 있습니다.');
     else out.push('지난 시험과 같은 점수입니다. 틀리는 유형이 반복되는지 함께 살펴보겠습니다.');
   }
   if (d.strong && d.strong.pct >= 70) out.push(d.strong.unit + ' 단원은 ' + d.strong.pct + '%로 개념이 잘 잡혀 있습니다.');
@@ -9015,7 +9020,7 @@ function rptTrend(last5) {
   const max = Math.max.apply(null, last5.map(function (r) { return r.score; }).concat([100]));
   return '<div class="rpt-trend">' + last5.map(function (r) {
     const h = Math.max(6, Math.round(r.score / max * 56));
-    return '<div class="col"><span class="sc">' + r.score + '</span><span class="bar" style="height:' + h + 'px"></span>' +
+    return '<div class="col"><span class="sc">' + scoreTxt(r.score) + '</span><span class="bar" style="height:' + h + 'px"></span>' +
       '<span class="lb">' + (r.at || '').slice(5, 10).replace('-', '.') + '</span></div>';
   }).join('') + '</div>';
 }
@@ -9036,9 +9041,9 @@ function reportHtml(d, printMode) {
     '<div><span>시험지</span>' + esc(c.paperName) + '</div>' +
     '<div><span>응시일</span>' + fmtDot(c.at) + '</div>' +
     '<div><span>채점</span>' + d.graded + '문항 중 ' + c.correct + '문항 정답</div></div>';
-  h += '<div class="rpt-score"><div class="big">' + c.score + '<small>점</small></div><div class="aside">' +
+  h += '<div class="rpt-score"><div class="big">' + scoreTxt(c.score) + '<small>점</small></div><div class="aside">' +
     '<b>' + (c.wrong && c.wrong.length ? '틀린 문항 ' + c.wrong.length + '개 (' + c.wrong.join(', ') + '번)' : '틀린 문항 없음') + '</b>' +
-    '<div>' + (d.prev ? '지난 시험 ' + d.prev.score + '점 → ' + (c.score >= d.prev.score ? '+' : '') + (c.score - d.prev.score) + '점' : '이번이 첫 기록입니다') + ' · 최근 ' + d.last5.length + '회 평균 ' + d.avg5 + '점</div>' +
+    '<div>' + (d.prev ? '지난 시험 ' + scoreTxt(d.prev.score) + '점 → ' + (c.score >= d.prev.score ? '+' : '') + scoreTxt(c.score - d.prev.score) + '점' : '이번이 첫 기록입니다') + ' · 최근 ' + d.last5.length + '회 평균 ' + scoreTxt(d.avg5) + '점</div>' +
     (c.essayCnt ? '<div>서술형 ' + (c.essayEarned || 0) + ' / ' + (c.essayFull || 0) + '점' + (c.essayMissing ? ' (미입력 ' + c.essayMissing + '문항)' : '') + '</div>' : '') +
     (tags.length ? '<div class="rpt-tags">' + tags.join('') + '</div>' : '') +
     '</div></div>';
@@ -9098,7 +9103,7 @@ function fillResultSelect() {
   const sel = $('#rpResult');
   const hist = studentHistory(st).filter(function (r) { return !r.manual; }).slice().reverse();
   sel.innerHTML = hist.length ? hist.map(function (r) {
-    return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.paperName) + ' · ' + r.score + '점</option>';
+    return '<option value="' + r.id + '">' + esc(r.at) + ' · ' + esc(r.paperName) + ' · ' + scoreTxt(r.score) + '점</option>';
   }).join('') : '<option value="">채점 기록 없음</option>';
   if (RP.resultId && hist.some(function (r) { return r.id === RP.resultId; })) sel.value = RP.resultId;
   RP.resultId = sel.value;
@@ -9143,7 +9148,7 @@ function copySummary() {
   const lines = [];
   lines.push('[위드유수학교습소 학습 결과]');
   lines.push(d.student.name + (d.student.grade ? ' (' + d.student.grade + ')' : '') + ' · ' + c.paperName + ' · ' + fmtDot(c.at));
-  lines.push('점수 ' + c.score + '점 (' + d.graded + '문항 중 ' + c.correct + '문항 정답)');
+  lines.push('점수 ' + scoreTxt(c.score) + '점 (' + d.graded + '문항 중 ' + c.correct + '문항 정답)');
   if (d.strong) lines.push('강점: ' + d.strong.unit + ' ' + d.strong.pct + '%');
   if (d.weak && d.weak.wrong) lines.push('보완: ' + d.weak.unit + ' ' + d.weak.pct + '% (' + d.weak.wrong + '문항)');
   lines.push('오답 유사문제: ' + (d.hw && d.hw.made ? (d.hw.count ? d.hw.count + '문항 ' : '') + (d.hw.done ? '다시 풀기 완료' : '발급 · 다시 풀기 전') : '아직 발급 전'));
@@ -10111,6 +10116,14 @@ function selfTest() {
       const stale = { code: 'WY-M1-01', name: '중1 기말대비 실전 1회', count: 18, src: 'engine', keys: [5, 2, 1, 3, 5, 5, 2, 2, 5, 2, 2, 1, 4, 4, 2, 4, 0, 0] };
       hydrateFixed(stale, FIXED_BY_CODE['WY-M1-01']);
       ok('중1 1회 기존 seed 정답표 덮어쓰기', stale.src === 'fixed' && stale.keys.slice(0, 4).join(',') === '3,3,3,3' && stale.answers[16].indexOf('12') === 4, stale.keys.slice(0, 4).join(','));
+    })();
+    (function () {
+      /* 점수는 0.1점 단위로 계산·표시 (부분점수가 반올림으로 사라지지 않게) */
+      const sc = function (earned, total) { return total ? Math.round(earned / total * 1000) / 10 : 0; };
+      ok('점수 0.1점 단위 계산', sc(72.9, 100) === 72.9 && sc(44.6, 80) === 55.8 && sc(50.1, 100) === 50.1,
+        sc(72.9, 100) + '/' + sc(44.6, 80));
+      ok('점수 표시 형식', scoreTxt(80) === '80' && scoreTxt(61.5) === '61.5' && scoreTxt(72.94) === '72.9' && scoreTxt(72.9) === '72.9',
+        scoreTxt(80) + '/' + scoreTxt(61.5) + '/' + scoreTxt(72.94));
     })();
     const fg1 = fixedPaper('WY-G1-07');
     ok('고1 7회 정답 일치', fg1 && fg1.keys.slice(0, 16).join(',') === '3,2,4,2,5,2,3,1,1,2,3,5,1,3,5,4', fg1 && fg1.keys.slice(0, 16).join(','));
