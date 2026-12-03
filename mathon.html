@@ -9362,7 +9362,12 @@ function updateKeyWarn(code) {
   if (!p) { box.textContent = ''; return; }
   const keys = p.keys || [];
   const missing = [];
-  for (let i = 0; i < p.count; i++) if (!keys[i]) missing.push(i + 1);
+  /* 서술형·단답형은 번호 정답이 없는 것이 정상이라 경고에서 뺍니다(객관식만 확인) */
+  const kds = p.kinds || [];
+  for (let i = 0; i < p.count; i++) {
+    if (kds[i] === 'e' || kds[i] === 's') continue;
+    if (!keys[i]) missing.push(i + 1);
+  }
   box.textContent = missing.length
     ? '정답이 비어 있는 문항 ' + missing.length + '개: ' + missing.slice(0, 12).join(', ') + (missing.length > 12 ? ' …' : '') + ' — 이 문항은 채점에서 빠집니다.'
     : '';
