@@ -10467,6 +10467,7 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
 })();
 </script>
 
+<script src="mathon-sol.js"></script>
 <script>
 /* HI_STUDENT_VIEW */
 /* =====================================================================
@@ -10490,6 +10491,7 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
   var paper = null;
   try { paper = (typeof fixedPaper === 'function') ? fixedPaper(code) : null; } catch (e) { paper = null; }
   var sols = (window.MATHON_SOLS && window.MATHON_SOLS[code]) || null;
+  var solsA = !!(sols && sols.aok);   /* 해설지 정답이 등록 정답표와 모두 맞은 시험지만 정답 글자를 보강 */
 
   /* ----- 교사 화면 흔적 지우기 ----- */
   document.body.classList.add('stu-mode');
@@ -10540,7 +10542,7 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
   for (var j = 0; j < n; j++) {
     var a = String(paper.answers[j] || '');
     var isEssay = kinds[j] === 'e';
-    var sItem = sols && sols.items && sols.items[String(j + 1)];
+    var sItem = solsA && sols && sols.items && sols.items[String(j + 1)];
     var extra = '';
     if (sItem && sItem.a) {
       var sm = String(sItem.a).match(/^[①②③④⑤➀➁➂➃➄]\s*(.*)$/);
@@ -10571,7 +10573,7 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
     var item = sols && sols.items && sols.items[String(no)];
 
     /* 등록된 정답이 기호만 있으면 해설지의 정답 글자(3 : 1 등)를 덧붙입니다 */
-    var solAns = item && item.a ? String(item.a) : '';
+    var solAns = (solsA && item && item.a) ? String(item.a) : '';
     var mm = solAns.match(/^([①②③④⑤➀➁➂➃➄])\s*(.*)$/);
     var solBody = mm ? mm[2] : solAns;
     if (kind === 'm' && solBody && !body) body = solBody;
