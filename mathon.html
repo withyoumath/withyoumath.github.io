@@ -618,7 +618,7 @@ body.stu-mode .wrap{display:none}
 .stu-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;box-shadow:var(--shadow);margin-top:14px}
 .stu-card h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
 .stu-card h2 small{font-weight:600;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:0}
-.stu-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}
+.stu-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:7px}
 .stu-key{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--ivory);border-radius:10px;padding:6px 8px;font-size:13px;font-weight:700;color:var(--ink);text-align:left;min-height:38px;line-height:1.2}
 .stu-key .n{font-size:11px;font-weight:800;color:var(--muted);min-width:14px}
 .stu-key .v{font-size:13.5px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -10550,7 +10550,7 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
     }
     if (!extra) { var am = a.match(/^[①②③④⑤➀➁➂➃➄]\s*(.*)$/); extra = am ? am[1] : ''; }
     var short = isEssay ? '서술형' : (a.replace(/\s+/g, '') + (extra ? ' ' + extra.replace(/\s+/g, '') : ''));
-    if (short.length > 10) short = short.slice(0, 10) + '…';
+    if (short.length > 8) short = short.slice(0, 8) + '…';
     html += '<button type="button" class="stu-key" data-go="q' + (j + 1) + '">' +
       '<span class="n">' + (j + 1) + '</span>' +
       '<span class="v' + (isEssay ? ' essay' : '') + '">' + esc(short) + '</span></button>';
