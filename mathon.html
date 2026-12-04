@@ -596,6 +596,67 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
   .report-print .rpt-tags span,.report-print .rpt-bar .track,.report-print .rpt-trend .bar{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
+
+/* ============================================================
+   학생·공개용 '정답과 풀이' 화면 (?paper=WY-...)
+   교사용 화면(.wrap)과 완전히 분리되어 있고, 재원생 정보는 읽지 않습니다.
+   ============================================================ */
+body.stu-mode{background:#f4f2ea}
+body.stu-mode .wrap{display:none}
+.stu{max-width:780px;margin:0 auto;padding:16px 14px 80px}
+.stu-top{display:flex;align-items:center;gap:10px;padding:4px 2px 12px}
+.stu-mark{width:36px;height:36px;border-radius:11px;background:var(--sage);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:18px;letter-spacing:-.02em}
+.stu-brand{font-weight:900;font-size:15px;letter-spacing:-.01em}
+.stu-brand small{display:block;font-weight:600;font-size:11.5px;color:var(--muted);letter-spacing:0}
+.stu-hero{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;box-shadow:var(--shadow)}
+.stu-grade{display:inline-block;background:var(--sage-soft);color:var(--sage-d);font-weight:800;font-size:12px;padding:3px 9px;border-radius:999px}
+.stu-title{font-size:21px;line-height:1.32;margin:8px 0 6px;letter-spacing:-.02em}
+.stu-range{font-size:13.5px;color:var(--muted);margin:0}
+.stu-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stu-chip{font-size:12px;font-weight:700;color:var(--ink2);background:var(--ivory);border:1px solid var(--line2);border-radius:999px;padding:4px 10px}
+.stu-chip b{color:var(--sage-d)}
+.stu-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 16px 10px;box-shadow:var(--shadow);margin-top:14px}
+.stu-card h2{font-size:15px;margin:0 0 10px;letter-spacing:-.01em}
+.stu-card h2 small{font-weight:600;font-size:12px;color:var(--muted);margin-left:6px;letter-spacing:0}
+.stu-keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px}
+.stu-key{display:flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--ivory);border-radius:10px;padding:6px 8px;font-size:13px;font-weight:700;color:var(--ink);text-align:left;min-height:38px;line-height:1.2}
+.stu-key .n{font-size:11px;font-weight:800;color:var(--muted);min-width:14px}
+.stu-key .v{font-size:13.5px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stu-key .v.essay{font-size:11.5px;color:var(--sage-d)}
+.stu-toolbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:rgba(244,242,234,.96);backdrop-filter:blur(6px);padding:10px 2px;margin-top:8px;border-bottom:1px solid var(--line2)}
+.stu-toggle{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.stu-toggle input{width:18px;height:18px;accent-color:var(--sage)}
+.stu-score{font-size:13px;font-weight:800;color:var(--sage-d);background:var(--sage-soft);border-radius:999px;padding:6px 12px}
+.stu-i{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin-top:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.stu-i h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;font-size:13px;font-weight:700;color:var(--muted)}
+.stu-i .no{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;border-radius:8px;background:var(--sage);color:#fff;font-size:13px;font-weight:900;padding:0 6px}
+.stu-i .pts{font-size:11.5px;font-weight:800;color:var(--sage-d);background:var(--sage-soft);border-radius:999px;padding:3px 8px}
+.stu-i .lbl{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--ivory);border:1px solid var(--line2);border-radius:999px;padding:3px 8px}
+.stu-ans{display:flex;align-items:baseline;gap:9px;padding:9px 11px;background:#f2f6ef;border:1px solid #dbe5d6;border-radius:11px}
+.stu-ans .k{font-size:11.5px;font-weight:800;color:var(--sage-d);letter-spacing:.02em;flex:none}
+.stu-ans .m{font-size:19px;font-weight:900;color:var(--sage-d);line-height:1.1}
+.stu-ans .b{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.45;word-break:keep-all}
+.stu-sol{margin:9px 0 0;font-size:14px;line-height:1.7;color:var(--ink2)}
+.stu-sol p{margin:0 0 5px;word-break:keep-all}
+.stu-sol p:last-child{margin-bottom:0}
+.stu-tip{margin-top:8px;font-size:12.5px;line-height:1.6;color:#5a6b52;background:var(--ivory);border-left:3px solid #cfdbc9;border-radius:0 8px 8px 0;padding:7px 10px;word-break:keep-all}
+.stu-tip b{color:var(--sage-d)}
+.stu-rub{margin-top:8px;font-size:12.5px;color:var(--ink2);background:#fbfaf6;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.stu-rub b{display:block;font-size:11.5px;color:var(--muted);margin-bottom:4px;letter-spacing:.02em}
+.stu-rub span{display:inline-block;margin:2px 10px 2px 0;font-weight:600}
+.stu-pick{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.stu-pick button{min-width:46px;min-height:44px;border-radius:11px;border:1.5px solid var(--line);background:#fff;font-size:16px;font-weight:800;color:var(--ink2);padding:0 10px}
+.stu-pick button:active{transform:scale(.97)}
+.stu-pick button.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.stu-pick button.right{border-color:#2f6b3f;background:#eaf4ea;color:#2f6b3f}
+.stu-pick button.wrong{border-color:#b4554a;background:#fbeeec;color:#8d3b30}
+.stu-i.marked{border-color:#cfdbc9}
+.stu-nosol{margin:9px 0 0;font-size:12.5px;color:var(--muted)}
+.stu-empty{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.stu-empty b{display:block;font-size:16px;margin-bottom:6px}
+.stu-empty p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.6}
+.stu-foot{margin:22px 2px 0;font-size:12px;color:var(--muted);text-align:center;line-height:1.7}
+
 </style>
 </head>
 <body>
@@ -1161,6 +1222,17 @@ table.exam-table td.qr .qcode{font-size:5.6pt;letter-spacing:-.01em;line-height:
     <p class="hint">카메라가 켜지지 않으면 주소창의 자물쇠(사이트 설정)에서 카메라를 <b>허용</b>으로 바꿔 주세요. https 주소에서만 열립니다.</p>
   </div>
 </div>
+<script>
+/* 주소에 ?paper=... 가 붙어 있으면 학생·공개용 '정답과 풀이' 화면으로 갑니다.
+   교사용 화면은 주소에 ?paper= 없이 mathon.html 로 들어옵니다. */
+window.__MATHON_STUDENT_CODE = (function () {
+  var v = '';
+  try { v = new URLSearchParams(location.search).get('paper') || ''; } catch (e) { v = ''; }
+  if (!v) { var m = String(location.hash || '').match(/[?&]paper=([^&]+)/); if (m) { try { v = decodeURIComponent(m[1]); } catch (e2) { v = m[1]; } } }
+  return String(v || '').trim();
+})();
+window.__MATHON_STUDENT = !!window.__MATHON_STUDENT_CODE;
+</script>
 <script>
 /* ===== 1. 문제 엔진 (기존 오답 생성기, 117유형) ===== */
 'use strict';
@@ -10185,7 +10257,7 @@ function selfTest() {
   return out;
 }
 
-if (typeof document !== 'undefined' && document.getElementById('nameList')) init();
+if (typeof document !== 'undefined' && document.getElementById('nameList') && !window.__MATHON_STUDENT) init();
 </script>
 <!-- MATHON-WEBCAM-PATCH -->
 <div class="modal" id="camModal" style="z-index:60">
@@ -10395,5 +10467,191 @@ if (typeof document !== 'undefined' && document.getElementById('nameList')) init
 })();
 </script>
 
+<script>
+/* HI_STUDENT_VIEW */
+/* =====================================================================
+   학생·공개용 '정답과 풀이' 화면  (?paper=WY-... QR 로 들어온 경우)
+   - 재원생 명단·성적·출석·시트 동기화는 이 화면에서 읽지도, 그리지도 않습니다.
+   - 교사용 화면은 주소에 ?paper= 없이 mathon.html 로 들어옵니다.
+   ===================================================================== */
+(function () {
+  if (!window.__MATHON_STUDENT) return;
+
+  var CIRC = ['①', '②', '③', '④', '⑤'];
+  function el(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function scoreTxt(v) { return String(Math.round(Number(v) * 10) / 10); }
+
+  var code = String(window.__MATHON_STUDENT_CODE || '').toUpperCase().replace(/\s+/g, '');
+  var paper = null;
+  try { paper = (typeof fixedPaper === 'function') ? fixedPaper(code) : null; } catch (e) { paper = null; }
+  var sols = (window.MATHON_SOLS && window.MATHON_SOLS[code]) || null;
+
+  /* ----- 교사 화면 흔적 지우기 ----- */
+  document.body.classList.add('stu-mode');
+  var wrap = document.querySelector('.wrap');
+  if (wrap) wrap.parentNode.removeChild(wrap);
+  ['camModal', 'qrModal', 'omrModal', 'omrPrintModal', 'ocrModal', 'probCamModal', 'toast', 'undoBar', 'printArea'].forEach(function (id) {
+    var n = el(id); if (n && n.parentNode) n.parentNode.removeChild(n);
+  });
+  document.title = (paper ? paper.name + ' 정답과 풀이' : '시험지 정답과 풀이') + ' · 위드유수학';
+
+  var root = document.createElement('div');
+  root.className = 'stu';
+  document.body.appendChild(root);
+
+  if (!paper) {
+    root.innerHTML =
+      '<div class="stu-top"><div class="stu-mark">M</div><div class="stu-brand">매쓰온 MathON<small>위드유수학교습소</small></div></div>' +
+      '<div class="stu-empty"><b>시험지를 찾을 수 없습니다</b>' +
+      '<p>주소의 시험지 번호(<b>' + esc(code || '없음') + '</b>)를 확인해 주세요.<br>' +
+      '시험지 1쪽의 QR 코드를 다시 찍으면 정답과 풀이가 열립니다.</p></div>';
+    return;
+  }
+
+  var n = paper.count, kinds = paper.kinds;
+
+  /* ----- 머리 ----- */
+  var html = '';
+  html += '<div class="stu-top"><div class="stu-mark">M</div>' +
+    '<div class="stu-brand">매쓰온 MathON<small>위드유수학교습소 · 정답과 풀이</small></div></div>';
+  html += '<section class="stu-hero">';
+  html += '<span class="stu-grade">' + esc(paper.grade || '') + ' · 수학</span>';
+  html += '<h1 class="stu-title">' + esc(paper.name) + '</h1>';
+  if (paper.range) html += '<p class="stu-range">' + esc(paper.range) + '</p>';
+  var objCnt = 0, essayCnt = 0, total = 0;
+  for (var i = 0; i < n; i++) {
+    total += Number(paper.pts[i] || 0);
+    if (kinds[i] === 'e') essayCnt++; else objCnt++;
+  }
+  html += '<div class="stu-chips">';
+  html += '<span class="stu-chip">고유번호 <b>' + esc(paper.code) + '</b></span>';
+  html += '<span class="stu-chip"><b>' + n + '</b>문항</span>';
+  html += '<span class="stu-chip">객관식·단답 <b>' + objCnt + '</b> · 서술형 <b>' + essayCnt + '</b></span>';
+  html += '<span class="stu-chip">배점 합 <b>' + scoreTxt(total) + '</b>점</span>';
+  html += '</div></section>';
+
+  /* ----- 정답 한눈에 ----- */
+  html += '<section class="stu-card"><h2>정답 한눈에 보기 <small>번호를 누르면 그 문항으로 갑니다</small></h2><div class="stu-keys">';
+  for (var j = 0; j < n; j++) {
+    var a = String(paper.answers[j] || '');
+    var isEssay = kinds[j] === 'e';
+    var short = isEssay ? '서술형' : a.replace(/\s+/g, '');
+    if (short.length > 9) short = short.slice(0, 9) + '…';
+    html += '<button type="button" class="stu-key" data-go="q' + (j + 1) + '">' +
+      '<span class="n">' + (j + 1) + '</span>' +
+      '<span class="v' + (isEssay ? ' essay' : '') + '">' + esc(short) + '</span></button>';
+  }
+  html += '</div></section>';
+
+  /* ----- 채점 도구 + 문항 ----- */
+  html += '<div class="stu-toolbar">' +
+    '<label class="stu-toggle"><input type="checkbox" id="stuCheck"> 내 답으로 채점해 보기</label>' +
+    '<span class="stu-score" id="stuScore" style="display:none"></span></div>';
+  html += '<section id="stuItems">';
+
+  for (var k = 0; k < n; k++) {
+    var no = k + 1;
+    var kind = kinds[k];
+    var ans = String(paper.answers[k] || '');
+    var mark = '', body = ans;
+    var m = ans.match(/^([①②③④⑤➀➁➂➃➄])\s*(.*)$/);
+    if (m && kind !== 'e') { mark = m[1]; body = m[2]; }
+    var item = sols && sols.items && sols.items[String(no)];
+
+    html += '<article class="stu-i" id="q' + no + '">';
+    html += '<h3><span class="no">' + no + '</span>' +
+      '<span class="pts">' + scoreTxt(paper.pts[k]) + '점</span>' +
+      (paper.units[k] ? '<span class="lbl">' + esc(paper.units[k]) + '</span>' : '') +
+      (paper.typeLabels[k] ? '<span class="lbl">' + esc(paper.typeLabels[k]) + '</span>' : '') +
+      '</h3>';
+
+    html += '<div class="stu-ans"><span class="k">정답</span>' +
+      (mark ? '<span class="m">' + esc(mark) + '</span>' : '') +
+      (body ? '<span class="b">' + esc(body) + '</span>' : '') + '</div>';
+
+    if (item && item.s && item.s.length) {
+      html += '<div class="stu-sol">' + item.s.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+    } else if (kind !== 'e') {
+      html += '<p class="stu-nosol">풀이는 해설지에서 확인하세요. 위의 정답과 단원을 먼저 짚어 보세요.</p>';
+    }
+    if (item && item.tip) html += '<div class="stu-tip"><b>핵심</b> ' + esc(item.tip) + '</div>';
+
+    var rub = (paper.rubric || {})[String(no)];
+    if (rub && rub.length) {
+      html += '<div class="stu-rub"><b>채점 기준</b>' +
+        rub.map(function (r) { return '<span>' + esc(r[0]) + ' · ' + scoreTxt(r[1]) + '점</span>'; }).join('') + '</div>';
+    }
+
+    if (kind === 'm') {
+      var ch = Number(paper.choices && paper.choices[k]) || 5;
+      html += '<div class="stu-pick" data-no="' + no + '" style="display:none">';
+      for (var c = 0; c < ch; c++) html += '<button type="button" data-v="' + (c + 1) + '">' + CIRC[c] + '</button>';
+      html += '</div>';
+    }
+    html += '</article>';
+  }
+  html += '</section>';
+  html += '<p class="stu-foot">이 화면은 <b>정답과 풀이만</b> 보여 줍니다 · 위드유수학교습소 · 너와 함께 수학을 켜다</p>';
+  root.innerHTML = html;
+
+  /* ----- 정답 한눈에 → 문항 이동 ----- */
+  root.querySelectorAll('.stu-key').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var t = el(b.dataset.go);
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  });
+
+  /* ----- 자가 채점 ----- */
+  var chosen = {};
+  var checkBox = el('stuCheck');
+  var scoreBox = el('stuScore');
+  function objTotal() {
+    var s = 0;
+    for (var i = 0; i < n; i++) if (kinds[i] === 'm') s += Number(paper.pts[i] || 0);
+    return s;
+  }
+  function paintScore() {
+    var got = 0, right = 0, done = 0, q = 0;
+    for (var i = 0; i < n; i++) {
+      if (kinds[i] !== 'm') continue;
+      q++;
+      var pick = chosen[i + 1];
+      if (!pick) continue;
+      done++;
+      if (pick === Number(paper.keys[i])) { right++; got += Number(paper.pts[i] || 0); }
+    }
+    if (!done) { scoreBox.textContent = '답을 눌러 보세요 · 객관식 ' + q + '문항'; return; }
+    scoreBox.textContent = '객관식 ' + q + '문항 중 ' + right + '문항 정답 · ' + scoreTxt(got) + '점 / ' + scoreTxt(objTotal()) + '점';
+  }
+  if (checkBox) {
+    checkBox.addEventListener('change', function () {
+      root.querySelectorAll('.stu-pick').forEach(function (p) { p.style.display = checkBox.checked ? 'flex' : 'none'; });
+      scoreBox.style.display = checkBox.checked ? '' : 'none';
+      if (checkBox.checked) paintScore();
+    });
+  }
+  root.querySelectorAll('.stu-pick button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = b.parentNode, no = Number(box.dataset.no), v = Number(b.dataset.v);
+      chosen[no] = v;
+      box.querySelectorAll('button').forEach(function (x) { x.className = ''; });
+      var correct = Number(paper.keys[no - 1]);
+      b.className = (v === correct) ? 'right' : 'wrong';
+      box.querySelectorAll('button').forEach(function (x) {
+        if (Number(x.dataset.v) === correct && v !== correct) x.className = 'right';
+      });
+      var card = el('q' + no); if (card) card.classList.add('marked');
+      paintScore();
+    });
+  });
+})();
+
+</script>
 </body>
 </html>
