@@ -10540,8 +10540,15 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
   for (var j = 0; j < n; j++) {
     var a = String(paper.answers[j] || '');
     var isEssay = kinds[j] === 'e';
-    var short = isEssay ? '서술형' : a.replace(/\s+/g, '');
-    if (short.length > 9) short = short.slice(0, 9) + '…';
+    var sItem = sols && sols.items && sols.items[String(j + 1)];
+    var extra = '';
+    if (sItem && sItem.a) {
+      var sm = String(sItem.a).match(/^[①②③④⑤➀➁➂➃➄]\s*(.*)$/);
+      extra = sm ? sm[1] : String(sItem.a);
+    }
+    if (!extra) { var am = a.match(/^[①②③④⑤➀➁➂➃➄]\s*(.*)$/); extra = am ? am[1] : ''; }
+    var short = isEssay ? '서술형' : (a.replace(/\s+/g, '') + (extra ? ' ' + extra.replace(/\s+/g, '') : ''));
+    if (short.length > 10) short = short.slice(0, 10) + '…';
     html += '<button type="button" class="stu-key" data-go="q' + (j + 1) + '">' +
       '<span class="n">' + (j + 1) + '</span>' +
       '<span class="v' + (isEssay ? ' essay' : '') + '">' + esc(short) + '</span></button>';
@@ -10563,11 +10570,21 @@ if (typeof document !== 'undefined' && document.getElementById('nameList') && !w
     if (m && kind !== 'e') { mark = m[1]; body = m[2]; }
     var item = sols && sols.items && sols.items[String(no)];
 
+    /* 등록된 정답이 기호만 있으면 해설지의 정답 글자(3 : 1 등)를 덧붙입니다 */
+    var solAns = item && item.a ? String(item.a) : '';
+    var mm = solAns.match(/^([①②③④⑤➀➁➂➃➄])\s*(.*)$/);
+    var solBody = mm ? mm[2] : solAns;
+    if (kind === 'm' && solBody && !body) body = solBody;
+    if (kind !== 'm' && !body && solBody) body = solBody;
+
+    var tags = [];
+    if (paper.units[k]) tags.push(paper.units[k]);
+    if (paper.typeLabels[k] && paper.typeLabels[k] !== paper.units[k]) tags.push(paper.typeLabels[k]);
+
     html += '<article class="stu-i" id="q' + no + '">';
     html += '<h3><span class="no">' + no + '</span>' +
       '<span class="pts">' + scoreTxt(paper.pts[k]) + '점</span>' +
-      (paper.units[k] ? '<span class="lbl">' + esc(paper.units[k]) + '</span>' : '') +
-      (paper.typeLabels[k] ? '<span class="lbl">' + esc(paper.typeLabels[k]) + '</span>' : '') +
+      tags.map(function (t) { return '<span class="lbl">' + esc(t) + '</span>'; }).join('') +
       '</h3>';
 
     html += '<div class="stu-ans"><span class="k">정답</span>' +
